@@ -1,6 +1,922 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AAO 434 Prep Hub • TNPSC Post Code 3740</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --navy: #0f172a;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
+
+    .pill-stat {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .date-input {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-family: inherit;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+
+    /* Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Bottom Navigation (Mobile-First) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 45;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 8px 2px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn .ico { font-size: 17px; line-height: 1.1; }
+    .tab-btn.active { color: var(--primary); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    .prog-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+    .b-slate { background: #e2e8f0; color: #334155; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      min-height: 38px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; min-height: 30px; border-radius: 8px; }
+    .w-full { width: 100%; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .muted { font-size: 12px; color: var(--muted); }
+    .center { text-align: center; }
+
+    /* Syllabus Subtopics */
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+    }
+    .topic-item:first-child { border-top: none; }
+    .topic-title { font-size: 13px; font-weight: 600; flex: 1; }
+    .status-pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-0 { background: #f8fafc; color: #475569; }
+    .st-1 { background: var(--amber-soft); color: #92400e; border-color: #fcd34d; }
+    .st-2 { background: var(--emerald-soft); color: #065f46; border-color: #6ee7b7; }
+
+    /* Cheat Sheet Tables */
+    .table-wrap { overflow-x: auto; margin-top: 8px; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: var(--surface-2); text-align: left; padding: 8px 10px; font-weight: 800; border-bottom: 1px solid var(--border); color: #334155; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Flashcard Stage */
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+    .fc-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 14px 0 16px;
+      line-height: 1.5;
+    }
+    .fc-ans {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* Checklist & Timer */
+    .slot-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .slot-row:first-child { border-top: none; }
+    .slot-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--emerald); }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    .timer-display {
+      font-size: 36px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin: 8px 0;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="row-between">
+        <div>
+          <div class="brand-title">AAO 434 Prep Hub</div>
+          <div class="brand-sub">TNPSC CTSE • Post Code 3740 (TNPDCL)</div>
+        </div>
+        <div class="row">
+          <span class="pill-stat" id="hdr-xp">⚡ 0 XP</span>
+          <span class="pill-stat" id="hdr-streak">🔥 0d</span>
+        </div>
+      </div>
+      <div class="row-between wrap">
+        <div class="row">
+          <span style="font-size:11.5px;color:#cbd5e1;font-weight:700;">Exam:</span>
+          <input type="date" id="inp-exam-date" class="date-input" aria-label="Exam Target Date" />
+          <span class="pill-stat" id="hdr-days" style="background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.4);">-- days left</span>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-open-sync" class="icon-btn" title="Cloud Sync">☁️ Sync</button>
+          <button type="button" id="btn-export" class="icon-btn" title="Export Backup JSON">⬇️ Backup</button>
+          <label class="icon-btn" title="Restore Backup JSON" style="margin:0;">
+            ⬆️ Restore
+            <input type="file" id="inp-import" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =========================================================
+         TAB 1: SYLLABUS & WEIGHTAGE TRACKER (450 MARKS + TAMIL)
+         ========================================================= -->
+    <section id="panel-track" class="tab-panel active">
+      <div class="grid-4" id="track-kpis" style="margin-bottom:10px;"></div>
+
+      <div class="chips" id="track-filters">
+        <button type="button" class="chip active" data-tf="all">All Units (450m + Tamil)</button>
+        <button type="button" class="chip" data-tf="p2">Paper 2 (300m)</button>
+        <button type="button" class="chip" data-tf="p1">Paper 1 (150m + Tamil)</button>
+        <button type="button" class="chip" data-tf="high">High Weightage</button>
+        <button type="button" class="chip" data-tf="pending">Pending Only</button>
+      </div>
+
+      <div id="track-list"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: CHEAT SHEETS (IND AS, TAX, LAWS, SCENARIO APTITUDE/GS)
+         ========================================================= -->
+    <section id="panel-cheats" class="tab-panel">
+      <div class="card" style="padding:10px;">
+        <input type="search" id="inp-cheat-search" class="input" placeholder="Search Ind AS number/title, Section, GST rule, Aptitude scenario..." />
+        <div class="chips" id="cheat-filters" style="margin-top:8px;margin-bottom:0;">
+          <button type="button" class="chip active" data-cf="all">All Decks</button>
+          <button type="button" class="chip" data-cf="p2_1_5">Ind AS, Accts, Tax & Laws</button>
+          <button type="button" class="chip" data-cf="p2_6_10">FM, Costing & Valuation</button>
+          <button type="button" class="chip" data-cf="p1">Paper 1 Aptitude & GS</button>
+        </div>
+      </div>
+      <div id="cheats-list"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: DUOLINGO-STYLE FLASHCARD & PYQ DRILL
+         ========================================================= -->
+    <section id="panel-drill" class="tab-panel">
+      <div class="card" style="padding:10px;">
+        <div class="row-between wrap" style="margin-bottom:8px;">
+          <div class="row wrap" id="drill-stats"></div>
+          <div class="row">
+            <button type="button" id="btn-open-deck" class="btn btn-navy btn-sm">📦 Load Deck</button>
+            <button type="button" id="btn-open-addcard" class="btn btn-outline btn-sm">➕ Add Card</button>
+          </div>
+        </div>
+        <div class="chips" id="drill-filters" style="margin-bottom:0;">
+          <button type="button" class="chip active" data-df="all">All Cards</button>
+          <button type="button" class="chip" data-df="pyq">★ PYQs Only</button>
+          <button type="button" class="chip" data-df="mistakes">Mistake Bank</button>
+          <button type="button" class="chip" data-df="p2_1_5">Paper 2 (U1–U5)</button>
+          <button type="button" class="chip" data-df="p2_6_10">Paper 2 (U6–U10)</button>
+          <button type="button" class="chip" data-df="p1">Paper 1</button>
+        </div>
+      </div>
+
+      <div id="drill-stage"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: VERIFIED PDF & YOUTUBE LINKS MANAGER
+         ========================================================= -->
+    <section id="panel-links" class="tab-panel">
+      <div class="card" style="padding:10px;">
+        <div class="row" style="margin-bottom:8px;">
+          <input type="search" id="inp-link-search" class="input" placeholder="Search PYQ PDFs, ICAI, GST, YouTube marathons..." />
+          <button type="button" id="btn-open-addlink" class="btn btn-primary btn-sm" style="white-space:nowrap;">➕ Add Link</button>
+        </div>
+        <div class="chips" id="link-filters" style="margin-bottom:0;">
+          <button type="button" class="chip active" data-lf="all">All Links</button>
+          <button type="button" class="chip" data-lf="pyq">PYQ PDFs</button>
+          <button type="button" class="chip" data-lf="icai">ICAI / ICMAI</button>
+          <button type="button" class="chip" data-lf="law">Tax & Laws</button>
+          <button type="button" class="chip" data-lf="yt">YouTube</button>
+          <button type="button" class="chip" data-lf="p1">Paper 1</button>
+          <button type="button" class="chip" data-lf="custom">Custom</button>
+        </div>
+      </div>
+      <div id="links-list"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: WORKING FATHER DAILY PLAN & FOCUS TIMER
+         ========================================================= -->
+    <section id="panel-plan" class="tab-panel">
+      <div class="card center">
+        <div style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;">Deep Work Focus Timer</div>
+        <div class="timer-display" id="timer-disp">25:00</div>
+        <div class="row" style="justify-content:center;margin-bottom:8px;">
+          <button type="button" class="btn btn-outline btn-sm timer-preset" data-min="25">25m</button>
+          <button type="button" class="btn btn-outline btn-sm timer-preset" data-min="45">45m</button>
+          <button type="button" class="btn btn-outline btn-sm timer-preset" data-min="60">60m</button>
+        </div>
+        <div class="row" style="justify-content:center;">
+          <button type="button" id="btn-timer-start" class="btn btn-emerald btn-sm">▶ Start</button>
+          <button type="button" id="btn-timer-pause" class="btn btn-outline btn-sm">⏸ Pause</button>
+          <button type="button" id="btn-timer-reset" class="btn btn-outline btn-sm">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px;">
+          <div>
+            <div style="font-weight:800;font-size:14.5px;">Weekday Schedule (2.5 – 3 Hours)</div>
+            <div class="muted">Split around full-time office & family time</div>
+          </div>
+          <button type="button" id="btn-reset-day" class="btn btn-outline btn-sm">Reset Day</button>
+        </div>
+        <div id="weekday-slots"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:14.5px;margin-bottom:2px;">Weekend Sprint Schedule (5 – 6 Hours)</div>
+        <div class="muted" style="margin-bottom:6px;">Full PYQ mock + weak-unit patching</div>
+        <div id="weekend-slots"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 6: PYQ BLUEPRINT, 9-WEEK ROADMAP & HOSTING GUIDE
+         ========================================================= -->
+    <section id="panel-guide" class="tab-panel">
+      <div class="card">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">🎯 450-Mark Cut-Off Blueprint (3 Vacancies)</div>
+        <div class="muted" style="margin-bottom:8px;">With only 3 vacancies in TNPDCL (Post Code 3740), safe target is <strong>355–375 / 450</strong>:</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Paper / Section</th><th>Questions & Marks</th><th>Safe Target</th><th>CMA Advantage Strategy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Paper 2: Code 434</strong><br><span class="muted">Units I–X (Degree/Final)</span></td><td>200 Qs × 1.5m = <strong>300m</strong></td><td><strong>245 – 260m</strong><br>(165+ correct)</td><td>Units VI–X (65 Qs) + Unit III FM (25 Qs) = 90 Qs are pure CMA core. Lock 85%+ here first.</td></tr>
+              <tr><td><strong>Paper 1: Part B (GS + Apt)</strong><br><span class="muted">75 GS + 25 Aptitude</span></td><td>100 Qs × 1.5m = <strong>150m</strong></td><td><strong>110 – 120m</strong><br>(75+ correct)</td><td>25 Aptitude Qs = 37.5 marks (aim 22/25). Balance from Polity, Economy, TN Unit 8 & 9.</td></tr>
+              <tr><td><strong>Paper 1: Part A (Tamil)</strong><br><span class="muted">SSLC Standard Qualifying</span></td><td>100 Qs × 1.5m = 150m<br><em>(Not ranked)</em></td><td><strong>60+ marks</strong><br>(40% pass bar)</td><td>Must score >= 60/150 or Paper 1 Part B & Paper 2 OMRs will NOT be evaluated!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">🔥 2024–2026 TNPSC Code 434 PYQ Hotspots</div>
+        <ul style="padding-left:18px;font-size:13px;line-height:1.6;color:#1e293b;">
+          <li><strong>Direct Repeat Rate (~25–30%):</strong> Exact concepts and numericals repeat across Nov 2024, 2025, Mar 2026, and Sep 2026 papers (e.g., Learning Curve 80%, Shadow Price, Ind AS matching, CRA-1 to CRA-4 forms, MSMED 15-day rule, Gratuity Form U/5 yrs, Turnover ratios).</li>
+          <li><strong>Unit I & II (60 Qs = 90m):</strong> Ind AS numbers & titles, Schedule III classifications (Calls in advance, Unpaid dividend, NBFC Div III), NPO Subscription cash vs accrual, Branch Stock & Debtors, SAs (SA 230, 300, 315, 500, 505, 580, 701, 705, 706), and Cost Audit Rules.</li>
+          <li><strong>Unit IV Taxation (30 Qs = 45m):</strong> GST Place of Supply (Sec 10 & 12 IGST), Time of Supply RCM, Blocked ITC Sec 17(5), Customs Assessable Value & Baggage Rules, TDS sections (192A, 193, 194B, 194DA), Sec 80P Co-op deductions, and Sec 6 Residential Status.</li>
+          <li><strong>Unit V Laws (20 Qs = 30m):</strong> Factories Act (9h/day, 240d leave, Sec 10 Surgeon, Sec 41A Site Appraisal), Gratuity (5 yrs, Form U), EPF (Excluded employee, Para 32A damages), ESI (Sec 2(22) excluded wages), Bonus (30 days, 67% allocable surplus), IBC Fast-track (90 days).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">🗓️ 9-Week High-Speed Sprint Plan</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Phase</th><th>Weeks</th><th>Focus & Daily Target</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Phase 1</strong></td><td>Weeks 1–3</td><td><strong>CMA Core Refresh (Units III, VI, VII, VIII, IX, X):</strong> 90 Qs (135m). Revise formulas, Marginal Costing, Variances, Capital Budgeting, Valuation & Quality Tools + 20 PYQ cards/day.</td></tr>
+              <tr><td><strong>Phase 2</strong></td><td>Weeks 4–6</td><td><strong>Standards, Audit & Laws (Units I, II, IV, V):</strong> 110 Qs (165m). Memorise Ind AS titles, Schedule III, SA numbers, GST PoS/ITC, IT TDS & Labour Act thresholds.</td></tr>
+              <tr><td><strong>Phase 3</strong></td><td>Weeks 7–8</td><td><strong>Paper 1 Booster + Full PYQ Drills:</strong> Daily 10 Aptitude Qs + Polity/TN Unit 8–9 + Tamil Eligibility mock. Clear entire Flashcard Mistake Bank.</td></tr>
+              <tr><td><strong>Phase 4</strong></td><td>Week 9</td><td><strong>Final Formula & Section Lock:</strong> Re-solve all 400 PYQs, revise Cheat Sheets tab twice, zero new material.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px;">🚀 GitHub Pages & External JSON Decks Setup</div>
+        <div class="muted" style="line-height:1.55;">
+          1. Keep <code>index.html</code> in your GitHub repo's <code>main</code> branch.<br/>
+          2. Create a <code>decks/</code> folder in the same branch containing <code>index.json</code> and your 4 PYQ deck files (<code>pyq-sep2026-part1.json</code>, <code>pyq-sep2026-part2.json</code>, <code>pyq-2025-part1.json</code>, <code>pyq-2025-part2.json</code>).<br/>
+          3. Every time you open your GitHub Pages URL on Desktop or Mobile, the app auto-fetches <code>decks/index.json</code> and merges all 400 PYQ cards automatically.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="tab-btn active" data-tab="track"><span class="ico">📊</span><span>Track</span></button>
+    <button type="button" class="tab-btn" data-tab="cheats"><span class="ico">📑</span><span>Cheats</span></button>
+    <button type="button" class="tab-btn" data-tab="drill"><span class="ico">⚡</span><span>Drill</span></button>
+    <button type="button" class="tab-btn" data-tab="links"><span class="ico">🔗</span><span>Links</span></button>
+    <button type="button" class="tab-btn" data-tab="plan"><span class="ico">⏱️</span><span>Plan</span></button>
+    <button type="button" class="tab-btn" data-tab="guide"><span class="ico">🧭</span><span>Guide</span></button>
+  </nav>
+
+  <!-- MODAL: LOAD DECK (MULTI-FILE / URL / BULK PASTE) -->
+  <div id="modal-deck" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div style="font-weight:800;font-size:15px;">📦 Load Flashcard JSON Deck</div>
+        <button type="button" class="btn btn-outline btn-sm close-modal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Option 1: Upload One or More .json Files</label>
+        <input type="file" id="inp-deck-files" accept=".json,application/json" multiple class="input" />
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Option 2: Fetch Deck from URL</label>
+        <div class="row">
+          <input type="url" id="inp-deck-url" class="input" placeholder="https://.../decks/pyq-2025-part1.json" />
+          <button type="button" id="btn-fetch-deck" class="btn btn-primary btn-sm">Fetch</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="row-between" style="margin-bottom:4px;">
+          <label class="form-lbl" style="margin:0;">Option 3: Bulk Paste JSON Array (or Question[TAB]Answer)</label>
+          <button type="button" id="btn-copy-schema" class="btn btn-outline btn-sm">Copy Schema</button>
+        </div>
+        <textarea id="inp-deck-paste" class="textarea" placeholder='[{"cat":"p2_1_5","pyq":"PYQ","q":"...","a":"...","src":"...","url":"..."}]'></textarea>
+      </div>
+      <div class="row-between">
+        <button type="button" id="btn-clear-ext" class="btn btn-outline btn-sm" style="color:var(--rose);">Clear Imported</button>
+        <button type="button" id="btn-import-paste" class="btn btn-emerald">Import Pasted Cards</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOM FLASHCARD -->
+  <div id="modal-card" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div style="font-weight:800;font-size:15px;">➕ Add Custom Flashcard</div>
+        <button type="button" class="btn btn-outline btn-sm close-modal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Category</label>
+        <select id="fc-in-cat" class="select">
+          <option value="p2_1_5">Paper 2 • Units I–V (Accts, Audit, FM, Tax, Laws)</option>
+          <option value="p2_6_10">Paper 2 • Units VI–X (Mgmt Acct, Cost, Valuation)</option>
+          <option value="p1">Paper 1 • Aptitude & General Studies</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Question / Prompt *</label>
+        <textarea id="fc-in-q" class="textarea" placeholder="Enter question or formula prompt..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Answer *</label>
+        <textarea id="fc-in-a" class="textarea" placeholder="Enter concise correct answer..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Explanation / Shortcut (Optional)</label>
+        <input type="text" id="fc-in-exp" class="input" placeholder="Section number, working note, or trap..." />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-lbl">Source Reference</label>
+          <input type="text" id="fc-in-src" class="input" placeholder="e.g., TNPSC Sep 2026 — Q45" />
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">PDF / Official URL (Optional)</label>
+          <input type="url" id="fc-in-url" class="input" placeholder="https://..." />
+        </div>
+      </div>
+      <button type="button" id="btn-save-card" class="btn btn-primary w-full">Save Flashcard</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT RESOURCE LINK -->
+  <div id="modal-link" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div style="font-weight:800;font-size:15px;" id="modal-link-title">➕ Add Study Resource Link</div>
+        <button type="button" class="btn btn-outline btn-sm close-modal">✕</button>
+      </div>
+      <input type="hidden" id="lk-edit-id" />
+      <div class="form-group">
+        <label class="form-lbl">Title *</label>
+        <input type="text" id="lk-in-title" class="input" placeholder="e.g., Ind AS 115 ICAI Revision Lecture" />
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">URL *</label>
+        <input type="url" id="lk-in-url" class="input" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Category</label>
+        <select id="lk-in-cat" class="select">
+          <option value="pyq">PYQ PDFs</option>
+          <option value="icai">ICAI / ICMAI Material</option>
+          <option value="law">Tax & Commercial Laws</option>
+          <option value="yt">YouTube Video / Playlist</option>
+          <option value="p1">Paper 1 (GS / Aptitude / Tamil)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Note (Optional)</label>
+        <input type="text" id="lk-in-note" class="input" placeholder="Which units or topics this covers..." />
+      </div>
+      <button type="button" id="btn-save-link" class="btn btn-primary w-full">Save Link</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GITHUB GIST CLOUD SYNC (OPTIONAL PROGRESS SYNC) -->
+  <div id="modal-sync" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div style="font-weight:800;font-size:15px;">☁️ Optional Progress Sync (GitHub Gist)</div>
+        <button type="button" class="btn btn-outline btn-sm close-modal">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">
+        Note: Flashcard decks in <code>decks/index.json</code> sync automatically via GitHub Pages. Use Gist only if you also want XP, syllabus ticks, and Mistake Bank synced across devices.
+      </p>
+      <div class="form-group">
+        <label class="form-lbl">GitHub Personal Access Token (<code>gist</code> scope only)</label>
+        <input type="password" id="sync-token" class="input" placeholder="ghp_..." />
+      </div>
+      <div class="form-group">
+        <label class="form-lbl">Gist ID (leave blank on first setup to auto-create)</label>
+        <input type="text" id="sync-gist-id" class="input" placeholder="Auto-filled after first sync" />
+      </div>
+      <div class="row-between wrap" style="gap:6px;">
+        <button type="button" id="btn-sync-push" class="btn btn-primary btn-sm">⬆️ Push to Cloud</button>
+        <button type="button" id="btn-sync-pull" class="btn btn-emerald btn-sm">⬇️ Pull from Cloud</button>
+        <button type="button" id="btn-sync-clear" class="btn btn-outline btn-sm">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Dynamic PWA Manifest
+      try {
+        const manifest = {
+          name: 'AAO 434 Prep Hub',
+          short_name: 'AAO 434',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f1f5f9',
+          theme_color: '#0f172a'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      const STORAGE_KEY = 'aao434_hub_state_v4';
+      const SYNC_KEY = 'aao434_gist_cfg_v1';
+      const TAB_KEY = 'aao434_active_tab_v4';
+      const VALID_TABS = ['track', 'cheats', 'drill', 'links', 'plan', 'guide'];
+
+      const CAT_NAMES = {
+        p2_1_5: 'Paper 2 • Units I–V',
+        p2_6_10: 'Paper 2 • Units VI–X',
+        p1: 'Paper 1 • GS & Aptitude',
+        U1: 'Paper 2 • Unit I (Accts)',
+        U2: 'Paper 2 • Unit II (Audit)',
+        U3: 'Paper 2 • Unit III (FM)',
+        U4: 'Paper 2 • Unit IV (Tax)',
+        U5: 'Paper 2 • Unit V (Laws)',
+        U6: 'Paper 2 • Unit VI (Mgmt Acct)',
+        U7: 'Paper 2 • Unit VII (Cost Mgmt)',
+        U8: 'Paper 2 • Unit VIII (Decision)',
+        U9: 'Paper 2 • Unit IX (Perf Eval)',
+        U10: 'Paper 2 • Unit X (Valuation)'
+      };
+
       // =========================================================================
-      // 3. CHEAT SHEETS (INCLUDING ALL IND AS & SCENARIO-BASED APTITUDE / GS)
+      // 1. SYLLABUS DATA (PAPER 2 CODE 434 + PAPER 1)
+      // =========================================================================
+      const SYLLABUS = [
+        {
+          id: 'p2_u1', paper: 'p2', high: true, qs: 30, marks: 45,
+          title: 'Unit I: Financial Accounting & Ind AS (30 Qs • 45m)',
+          topics: [
+            'GAAP, AS applicability & Ind AS (2, 10, 16, 20, 21, 23, 37, 38, 115)',
+            'Schedule III Financial Statements (Div I, II & III NBFCs), Cash Flow & SOCE',
+            'Accounting of Banking, Electricity (Double Account) & Insurance Companies',
+            'Accounting for Co-operative Societies (Sec 5, 17, 32)',
+            'Branch (Debtors & Stock-Debtors) & Departmental Accounts (Unrealised Profit)',
+            'Non-Profit Organisations (Subscription, Legacy) & Incomplete Records',
+            'Computerized Accounting System & ERP Modules (SAP T-Codes, MM, PP, PM, FA)'
+          ]
+        },
+        {
+          id: 'p2_u2', paper: 'p2', high: true, qs: 30, marks: 45,
+          title: 'Unit II: Auditing & Standards on Auditing (30 Qs • 45m)',
+          topics: [
+            'Nature, Scope & Assurance Engagements (Reasonable vs Limited Assurance)',
+            'Audit Strategy (SA 300), Programme, Working Papers (SA 230) & Evidence (SA 500/505/580)',
+            'Internal Check, Internal Control (SA 315) & Internal Audit (Sec 138 / SA 610)',
+            'Company Audit Reporting (Sec 141, 143, SA 701 KAM, SA 705 Modifications, SA 706 EoM)',
+            'Cost Audit (Sec 148, CRA-1 to CRA-4) & Secretarial Audit (Sec 204, MR-3)',
+            'Special Audits: Hospitals, Cinema Halls, Educational Institutions, Co-ops, Trusts & Local Bodies'
+          ]
+        },
+        {
+          id: 'p2_u3', paper: 'p2', high: true, qs: 25, marks: 37.5,
+          title: 'Unit III: Financial Management (25 Qs • 37.5m)',
+          topics: [
+            'Objectives (Wealth Maximisation), Capital & Money Markets, IFC Masala Bonds',
+            'Financial Analysis: Ratio Analysis, DuPont, Tobin Q, Fund Flow & Cash Flow',
+            'Cost of Capital (Ke, Kp, Kd, WACC), Capital Structure & Leverages (DOL, DFL, DCL)',
+            'Working Capital Management: Cash (Miller-Orr, Lock-box), Receivables (Factoring), Inventory',
+            'Capital Budgeting: Payback, ARR, NPV, IRR, PI & EBIT-EPS Indifference',
+            'Risk Management (VaR, Beta, CoV) & RBI NBFC Capital Adequacy (15% CRAR) / NPA Norms'
+          ]
+        },
+        {
+          id: 'p2_u4', paper: 'p2', high: true, qs: 30, marks: 45,
+          title: 'Unit IV: Direct & Indirect Taxation (30 Qs • 45m)',
+          topics: [
+            'Residential Status (Sec 6, 6(1A)), Heads of Income & Clubbing (Sec 64)',
+            'Assessment of Co-operative Societies (Sec 80P), Trusts & Govt Undertakings',
+            'TDS / TCS Provisions (192A, 193, 194B, 194DA), Advance Tax, ICDS & Penalties (270A, 271B)',
+            'Customs Law: Territorial Waters/EEZ, Valuation (CIF), Baggage Rules & Sec 23 Remission',
+            'GST Basics: Supply (Sch I–III), Composite vs Mixed, Time of Supply (RCM) & Value (Sec 15)',
+            'GST Place of Supply (Sec 10 & 12 IGST), ITC Blocked Credits (Sec 17(5)), E-Way Bill & Returns'
+          ]
+        },
+        {
+          id: 'p2_u5', paper: 'p2', high: false, qs: 20, marks: 30,
+          title: 'Unit V: Commercial, Industrial & Company Law (20 Qs • 30m)',
+          topics: [
+            'MSMED Act 2006 (Classification, 15/45-day Appointed Day, Sec 23 Interest Disallowance)',
+            'IT Act 2000 & Cyber Security / Data Protection (Sec 65–67, PKI Digital Certificates)',
+            'Factories Act 1948 (Sec 10 Certifying Surgeon, Sec 41A Site Appraisal, 9h/day, 240d Leave)',
+            'Payment of Gratuity Act 1972 (5 yrs, Form F & U, Rs. 20L Limit, Sec 8 Interest Cap)',
+            'EPF Act 1952 (Excluded Employee, Damages) & ESI Act 1948 (Sec 2(22) Excluded Wages)',
+            'Payment of Bonus Act 1965 (30 days, Sec 5 Available Surplus, 67% Allocable) & Minimum Wages Act',
+            'Companies Act 2013 (Prospectus, Sec 54 Sweat Equity, Directors, CSR, SFIO) & IBC 2016 (90d Fast-Track)'
+          ]
+        },
+        {
+          id: 'p2_u6', paper: 'p2', high: false, qs: 15, marks: 22.5,
+          title: 'Unit VI: Management Accounting (15 Qs • 22.5m)',
+          topics: [
+            'Scope of Management Accounting vs Cost & Financial Accounting',
+            'Horizontal & Vertical Analysis of Financial Statements',
+            'Learning Curve Theory (80% Cumulative Average Model, Disruption Factors)'
+          ]
+        },
+        {
+          id: 'p2_u7', paper: 'p2', high: false, qs: 10, marks: 15,
+          title: 'Unit VII: Cost Management Techniques (10 Qs • 15m)',
+          topics: [
+            'Life Cycle Costing & Target Costing (Toyota framework)',
+            'Kaizen Costing & Value Analysis / Value Engineering',
+            'Throughput Costing (Bottleneck Return/hr) & Backflush Costing (JIT)',
+            'Business Process Re-engineering (BPR) & Activity Based Costing (ABC)'
+          ]
+        },
+        {
+          id: 'p2_u8', paper: 'p2', high: false, qs: 15, marks: 22.5,
+          title: 'Unit VIII: Decision Making & Variance Analysis (15 Qs • 22.5m)',
+          topics: [
+            'Marginal Costing, CVP, BEP, P/V Ratio, Margin of Safety & Key Factor (Shadow Price)',
+            'Make or Buy, Export Order, Split-off Point & Relevant Costing',
+            'Pricing Decisions (Skimming, Penetration, Dual, Cost-Plus) & Transfer Pricing',
+            'Service / Operating Costing (Passenger-km, Ton-km, Canteens, Hospitals)',
+            'Standard Costing & Variances (Material, Labour, Overhead & Sales Variances)'
+          ]
+        },
+        {
+          id: 'p2_u9', paper: 'p2', high: false, qs: 15, marks: 22.5,
+          title: 'Unit IX: Performance Evaluation & Quality Tools (15 Qs • 22.5m)',
+          topics: [
+            'Balanced Scorecard (4 Perspectives) & KPIs vs Critical Success Factors (CSFs)',
+            'Supply Chain Management (5 Drivers, Upstream vs Downstream) & Benchmarking (Generic/Global)',
+            'Six Sigma (Belts, 3.4 DPMO), Statistical Quality Control (Shewhart) & PDCA Cycle',
+            'MIS vs TPS, TPM (Zero Breakdowns), TQM, SWOT Analysis & EVA / ROI'
+          ]
+        },
+        {
+          id: 'p2_u10', paper: 'p2', high: false, qs: 10, marks: 15,
+          title: 'Unit X: Business & Asset Valuation (10 Qs • 15m)',
+          topics: [
+            'Valuation Approaches: Cost (Replacement/Reproduction), Income (DCF/FCF) & Market',
+            'Bond Valuation (Zero Coupon, Puttable/Callable, Interest Rate Risk) & MVA',
+            'Valuation of Inventory (FIFO/LIFO/Weighted Avg), Investments & Intangibles (Goodwill)',
+            'Human Resource Valuation (Lev & Schwartz, Flamholtz Stochastic Rewards) & Equity Valuation'
+          ]
+        },
+        {
+          id: 'p1_partb', paper: 'p1', high: true, qs: 100, marks: 150,
+          title: 'Paper 1 Part B: General Studies (75 Qs) + Aptitude (25 Qs) [150m]',
+          topics: [
+            'Aptitude & Mental Ability (25 Qs = 37.5m): %, Ratio, SI/CI, Time & Work, Mensuration, HCF/LCM, Reasoning',
+            'Indian Polity & Constitution: Fundamental Rights, Writs, Parliament, Governor, Panchayati Raj',
+            'Indian Economy & Current Affairs: RBI Monetary Policy, Five-Year Plans, Budget & Schemes',
+            'Unit 8 & Unit 9 (Tamil Nadu History, Thirukkural, Justice Party, Periyar, TN Welfare & Reservation)',
+            'General Science, Indian Geography & Indian National Movement'
+          ]
+        },
+        {
+          id: 'p1_parta', paper: 'p1', high: false, qs: 100, marks: 0,
+          title: 'Paper 1 Part A: Tamil Eligibility Test (100 Qs • Qualifying 40%)',
+          topics: [
+            'Samacheer Kalvi Class 6–10 Tamil Grammar (Ilakkanam) & Vocabulary',
+            'Comprehension, Synonyms/Antonyms, Thirukkural & Tamil Scholars (Minimum 60/150 to qualify)'
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 2. CHEAT SHEETS (ALL 39 IND AS + SCENARIO-BASED APTITUDE & GS)
       // =========================================================================
       const CHEATS = [
         {
@@ -54,7 +970,85 @@
             ['Ind AS 41', 'Agriculture', 'IAS 41 (Biological assets)']
           ]
         },
-        // ... existing code ...
+        {
+          id: 'cs1',
+          cat: 'p2_1_5',
+          title: 'Syllabus Ind AS Deep Rules & Schedule III Classifications',
+          tag: 'Unit I • High-Frequency Numericals & Tricky Heads',
+          srcName: 'MCA Schedule III & ICAI',
+          srcUrl: 'https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/acts.html?act=NTk2MQ==',
+          headers: ['Item / Standard', 'Exact Accounting Rule / Head', 'Exam Trap'],
+          rows: [
+            ['Ind AS 2 (Inventories)', 'Lower of Cost or NRV; FIFO or Weighted Avg only', 'LIFO prohibited; deferred payment interest excluded from cost'],
+            ['Ind AS 10 (Events After BS)', 'Cutoff = Date Board approves FS for issue', 'NOT AGM date or ROC filing date'],
+            ['Ind AS 16 (PPE)', 'Excludes biological assets, mineral rights & held-for-sale', 'Cost or Revaluation model; component depreciation mandatory'],
+            ['Ind AS 19 (Employee Benefits)', '4 types: Short-term, Post-emp, Other long-term, Termination', 'VRS = Termination benefit; apply turnover & salary growth'],
+            ['Ind AS 20 (Govt Grants)', 'Recognise when reasonable assurance of compliance & receipt', 'Asset grant: deferred income OR deduct from asset carrying value'],
+            ['Ind AS 21 (Forex)', 'Monetary items -> closing rate; Non-monetary -> historical', 'Extension foreign operation uses parent functional currency'],
+            ['Ind AS 23 (Borrowing Cost)', 'Capitalise only on Qualifying Assets (substantial time)', 'General borrowing uses capitalization rate'],
+            ['Ind AS 37 (Provisions)', 'Present obligation + probable outflow (>50%) + reliable estimate', 'Contingent assets NEVER recognised until virtually certain'],
+            ['Ind AS 38 (Intangibles)', 'Research = Expense; Development = Capitalise if 6 criteria met', 'Internally generated goodwill/mastheads NEVER recognised'],
+            ['Ind AS 115 (Revenue)', '5-Step Model: Contract -> PO -> Price -> Allocate -> Satisfy', 'Recognise when control transfers (point in time / over time)'],
+            ['Schedule III Heads', 'Unpaid Dividend & Calls in Advance = Other Current Liabilities', 'DTL = Non-Current Liability; Software/Mastheads = Intangibles'],
+            ['Special Entities', 'Bank NPA = Cash basis; Rebate on Bills = Sch 5 Other Liab', 'Electricity Contingency Reserve: 0.25%–0.5% up to 5% of FA']
+          ]
+        },
+        {
+          id: 'cs2',
+          cat: 'p2_1_5',
+          title: 'Auditing (SAs, Cost Audit CRA Forms) & Companies Act Limits',
+          tag: 'Unit II & Unit V • Thresholds & Forms',
+          srcName: 'ICAI Auditing Standards',
+          srcUrl: 'https://www.icai.org/post/auditing-review-and-other-standards-complete-text',
+          headers: ['Provision / Form / SA', 'Threshold / Rule', 'Key Detail'],
+          rows: [
+            ['CRA-1 to CRA-4 (Cost Audit)', 'CRA-1 Records | CRA-2 Appt | CRA-3 Report | CRA-4 Govt Filing', 'Appt within 180d of FY start; CRA-3 within 180d of FY end; CRA-4 in 30d'],
+            ['Internal Audit (Sec 138)', 'Listed: All | Unlisted Pub: PSC>=50Cr / TO>=200Cr / Loan>100Cr / Dep>=25Cr', 'Private Co: TO >= 200 Cr OR Loans > 100 Cr (No PSC/Deposit test)'],
+            ['Secretarial Audit (Sec 204)', 'Listed Co OR Public Co with PSC >= 50 Cr OR TO >= 250 Cr (Form MR-3)', 'Also companies with outstanding loans/borrowings >= 100 Cr'],
+            ['SA 230 / 300 / 315', '230 = Documentation | 300 = Planning | 315 = Risk & 5 IC Components', 'Planning is continuous; working papers mandatory'],
+            ['SA 500 / 505 / 580', '500 = Evidence (Appropriateness=Quality, Sufficiency=Qty)', '505 = External Confirm; 580 = Written Rep (necessary, not sufficient)'],
+            ['SA 701 / 705 / 706', '701 = Key Audit Matters | 705 = Modified Opinion | 706 = EoM / OM', 'Qualified (material, not pervasive) vs Adverse (material & pervasive)'],
+            ['Companies Act Sections', 'Sec 52 Sec Prem | Sec 53 No Discount | Sec 54 Sweat Eq | Sec 149(3) Res Dir', 'Resident Director stay >= 182 days in FY; SFIO = Sec 211']
+          ]
+        },
+        {
+          id: 'cs3',
+          cat: 'p2_1_5',
+          title: 'Direct Tax, GST, Customs & Labour Law Cheat Numbers',
+          tag: 'Unit IV & Unit V • Critical Limits & Sections',
+          srcName: 'Income Tax & CBIC GST',
+          srcUrl: 'https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx',
+          headers: ['Act / Section', 'Rule / Rate / Threshold', 'Exam Trap'],
+          rows: [
+            ['IT Residential Status (Sec 6)', 'Basic: >=182d in PY OR (>=60d in PY + >=365d in 4 PYs)', 'Sec 6(1A) Deemed Resident: Indian citizen, >15L Indian income, NOT taxed abroad'],
+            ['IT TDS & Penalties', '192A EPF: 10% | 194B Lottery (>10k): 30% | 115BBJ Online Games: 30%', '270A Under-reporting: 50% tax (200% misreporting); 271B Audit: 0.5% max 1.5L'],
+            ['Capital Gains (post 23.07.24)', 'Listed shares & Zero Coupon Bonds: LTCG > 12 months', 'Other assets (unlisted/immovable): LTCG > 24 months'],
+            ['GST Place of Supply (IGST)', 'Goods on board (Sec 10(1)(e)): Location where loaded on conveyance', 'B2B Training/Appraisal (Sec 12(5)): Recipient location; Event abroad: Recipient'],
+            ['GST RCM Time & Blocked ITC', 'RCM Goods: Earliest of Receipt, Payment, or 30d+1 from Invoice', 'Sec 17(5)(i): Tax paid u/s 74 (fraud) -> ITC strictly blocked'],
+            ['Customs Law', 'Territorial Waters: 12 NM | Contiguous: 24 NM | EEZ: 200 NM', 'Nepal Land Baggage GFA = Nil; Sec 23 = Duty remission on destroyed goods'],
+            ['MSMED Act 2006', 'Appointed day = 15 days after acceptance (Max credit 45 days)', 'Exports excluded from turnover; Sec 23 delayed interest disallowed in IT'],
+            ['Labour & IBC Limits', 'Factories: 9h/day, 48h/wk, 240d leave | Gratuity: 5 yrs, Form U, 20L', 'Bonus: 30d work, 67% allocable surplus | IBC Fast-Track CIRP: 90 days']
+          ]
+        },
+        {
+          id: 'cs4',
+          cat: 'p2_6_10',
+          title: 'FM, Costing, Variance & Business Valuation Formula Bank',
+          tag: 'Units III, VI–X • Quick Calculation Keys',
+          srcName: 'ICMAI Study Material',
+          srcUrl: 'https://icmai.in/studentswebsite/studymaterial.php',
+          headers: ['Topic', 'Exact Formula', 'Exam Shortcut'],
+          rows: [
+            ['CAPM & Dividend Growth', 'Ke = Rf + β(Rm - Rf)  |  Ke = (D1 / P0) + g', 'β < 1 = Defensive (less risky than market)'],
+            ['Redeemable Pref / Debt', 'Kp = [DP + (P - NP)/n] / [(P + NP)/2]', 'Irredeemable Kp = DP / NP (net proceeds)'],
+            ['Leverages & DuPont', 'DOL = Contrib/EBIT | DFL = EBIT/EBT | DCL = DOL × DFL', 'DuPont ROI = Net Profit Ratio × Capital Turnover Ratio'],
+            ['CVP, BEP & MOS', 'BEP(u) = FC / Contrib/u | BEP(Rs) = FC / P/V Ratio', 'MOS = Sales - BEP = Profit / P/V Ratio'],
+            ['Learning Curve (80%)', 'Cumulative avg time drops by 20% every time output doubles', 'Total time for n units = n × Cumulative avg time'],
+            ['Throughput Accounting', 'Throughput = Sales - Direct Material Cost (only)', 'Return/hr = Throughput per unit / Bottleneck hours per unit'],
+            ['Material & Labour Variances', 'MPV = AQ(SP - AP) | MUV = (SQ - AQ)SP | LRV = AH(SR - AR)', 'Positive = Favourable (F); Negative = Adverse (A)'],
+            ['Valuation & MVA', 'MVA = Market Value of Equity - Book Value of Equity', 'Stock Price = (Book Equity + MVA) / No. of Shares']
+          ]
+        },
         {
           id: 'cs8',
           cat: 'p1',
@@ -113,32 +1107,345 @@
           ]
         }
       ];
-// ... existing code ...
-      function autoLoadExternalDecks() {
-        fetch('decks/index.json', { cache: 'no-store' })
-          .then(r => r.ok ? r.json() : null)
-          .then(files => {
-            if (!Array.isArray(files) || !files.length) return;
-            Promise.all(files.map(fn => {
-              const path = (fn.startsWith('decks/') || fn.startsWith('http')) ? fn : ('decks/' + fn);
-              return fetch(path, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
-            }))
-              .then(lists => {
-                const flat = lists.flat();
-                if (flat.length) {
-                  const res = mergeExternalCards(flat);
-                  if (res.added > 0) {
-                    save();
-                    renderAll();
-                    if (typeof restoreSavedTab === 'function') restoreSavedTab();
-                    toast(`Loaded ${res.added} cards from decks/`);
-                  }
-                }
-              });
-          })
-          .catch(() => { /* No external decks folder present — use built-in + localStorage */ });
+
+      // =========================================================================
+      // 3. BUILT-IN STARTER FLASHCARDS (30 CORE CARDS; +400 AUTO-LOADED FROM DECKS)
+      // =========================================================================
+      const DEFAULT_CARDS = [
+        { id: 'b01', cat: 'p2_1_5', pyq: 'Core Ind AS', q: 'Which inventory valuation method is strictly prohibited under Ind AS 2?', a: 'LIFO (Last-In, First-Out).', exp: 'Only Specific Identification, FIFO, and Weighted Average Cost are permitted.', src: 'ICAI Ind AS 2', url: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i' },
+        { id: 'b02', cat: 'p2_1_5', pyq: 'Core Ind AS', q: 'What is the cutoff date for evaluating "Events after the Reporting Period" under Ind AS 10?', a: 'The date when the Board of Directors approves the financial statements for issue.', exp: 'Not the AGM approval date or ROC filing date.', src: 'ICAI Ind AS 10', url: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i' },
+        { id: 'b03', cat: 'p2_1_5', pyq: 'Core Ind AS', q: 'Under Ind AS 38, how are Research costs vs Development costs treated?', a: 'Research costs are always expensed; Development costs are capitalised only if all 6 technical/commercial feasibility criteria are met.', exp: 'Internally generated goodwill and mastheads are never recognised.', src: 'ICAI Ind AS 38', url: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i' },
+        { id: 'b04', cat: 'p2_1_5', pyq: 'Core Audit', q: 'List the 4 Cost Audit Forms (CRA-1 to CRA-4) under Companies (Cost Records & Audit) Rules 2014.', a: 'CRA-1: Cost Records | CRA-2: Appointment of Cost Auditor | CRA-3: Cost Audit Report to Board | CRA-4: Filing Report with Central Govt.', exp: 'CRA-2 within 180d of FY start; CRA-3 within 180d of FY close; CRA-4 within 30d of CRA-3 receipt.', src: 'MCA Cost Audit Rules', url: 'https://www.mca.gov.in' },
+        { id: 'b05', cat: 'p2_1_5', pyq: 'Core Audit', q: 'What is the mandatory Internal Audit threshold (Sec 138) for a Private Limited Company?', a: 'Turnover >= Rs. 200 Crore in preceding FY OR Outstanding loans/borrowings from banks/PFIs > Rs. 100 Crore at any time in preceding FY.', exp: 'Paid-up share capital (50 Cr) and deposits (25 Cr) limits apply only to Unlisted Public Companies.', src: 'Companies Act Sec 138', url: 'https://www.mca.gov.in' },
+        { id: 'b06', cat: 'p2_1_5', pyq: 'Core Tax', q: 'Under Sec 17(5)(i) of CGST Act, can a recipient claim ITC on tax paid by a supplier pursuant to a fraud/suppression demand u/s 74?', a: 'No — ITC is strictly blocked.', exp: 'Covers tax paid under Sections 74, 129, and 130.', src: 'CBIC CGST Act Sec 17(5)', url: 'https://cbic-gst.gov.in' },
+        { id: 'b07', cat: 'p2_1_5', pyq: 'Core Tax', q: 'What is the GST Place of Supply (Sec 10(1)(e) IGST) for goods supplied on board a conveyance (train/aircraft/vessel)?', a: 'The location at which such goods are taken on board the conveyance.', exp: 'E.g., meals loaded in New Delhi for a Delhi–Kolkata flight have PoS = New Delhi.', src: 'IGST Act Sec 10(1)(e)', url: 'https://cbic-gst.gov.in' },
+        { id: 'b08', cat: 'p2_1_5', pyq: 'Core Law', q: 'What is the "Appointed Day" under Sec 2(b) of the MSMED Act, 2006, and how is penal interest treated in Income Tax?', a: '15 days from acceptance/deemed acceptance (max credit period 45 days). Under Sec 23, interest paid/payable to MSMEs is NOT deductible under Income Tax.', exp: 'Compounded monthly at 3x RBI bank rate.', src: 'MSMED Act 2006', url: 'https://www.indiacode.nic.in' },
+        { id: 'b09', cat: 'p2_1_5', pyq: 'Core Law', q: 'What are the key numbers under the Payment of Gratuity Act, 1972 (Service, Wage Days/Month, Nomination Form, Abstract Form, Tax-free Limit)?', a: '5 years continuous service | 26 days/month | Nomination: Form F | Abstract: Form U | Tax-free cap: Rs. 20,00,000.', exp: '5-year rule waived on death or disablement.', src: 'Payment of Gratuity Act', url: 'https://www.indiacode.nic.in' },
+        { id: 'b10', cat: 'p2_1_5', pyq: 'Core Law', q: 'What is the completion timeline for Fast-Track CIRP under Sec 56 of IBC 2016 vs Standard CIRP u/s 12?', a: 'Fast-Track CIRP: 90 days (+ max 45 days extension). Standard CIRP: 180 days (+ max 90 days extension).', exp: 'Applicable to small companies, startups, and unlisted companies with assets <= Rs. 1 Cr.', src: 'IBC 2016 Sec 56', url: 'https://ibclaw.in' },
+        { id: 'b11', cat: 'p2_6_10', pyq: 'Core FM', q: 'What is the RBI minimum Capital to Risk-Weighted Assets Ratio (CRAR) for NBFCs and Tier I requirement for Gold Loan NBFCs?', a: 'Minimum CRAR = 15% (Tier I + Tier II); Gold Loan NBFCs must maintain minimum Tier I capital of 12%.', exp: 'Standard NBFC minimum Tier I capital is 10%.', src: 'RBI Master Direction NBFC', url: 'https://www.rbi.org.in' },
+        { id: 'b12', cat: 'p2_6_10', pyq: 'Core Costing', q: 'What is the Throughput Accounting formula for Throughput and Return per Bottleneck Hour?', a: 'Throughput = Sales Revenue - Direct Material Cost. Return/hr = Throughput per unit / Bottleneck hours per unit.', exp: 'All labour and overhead costs are treated as Total Factory Cost (fixed in short run).', src: 'ICMAI Strategic Cost Mgmt', url: 'https://icmai.in/studentswebsite/studymaterial.php' },
+        { id: 'b13', cat: 'p2_6_10', pyq: 'Core Costing', q: 'In a 80% Learning Curve model, if Unit 1 takes 100 hours, what is the cumulative average time for 4 units and total time for 4 units?', a: 'Cumulative average time for 4 units = 64 hours (100 × 0.8 × 0.8); Total time = 256 hours (4 × 64).', exp: 'Output doubles twice: 1 -> 2 (80h) -> 4 (64h).', src: 'ICMAI Learning Curve', url: 'https://icmai.in/studentswebsite/studymaterial.php' },
+        { id: 'b14', cat: 'p2_6_10', pyq: 'Core Valuation', q: 'Name the two classic Human Resource Valuation models under the Income / Present Value approach.', a: '1) Lev & Schwartz Model (PV of future earnings), and 2) Flamholtz Stochastic Rewards Valuation Model.', exp: 'Both frequently appear in Unit X MCQs.', src: 'ICMAI Business Valuation', url: 'https://icmai.in/studentswebsite/studymaterial.php' },
+        { id: 'b15', cat: 'p2_6_10', pyq: 'Core Perf', q: 'Distinguish between TQM, Kaizen, and Business Process Re-engineering (BPR).', a: 'TQM = Organisation-wide continuous quality focus; Kaizen = Small, gradual, incremental cost/process improvements; BPR = Radical, end-to-end redesign of workflows from scratch.', exp: 'TPM focuses on Zero Breakdowns (equipment maintenance).', src: 'ICMAI SPM & BV', url: 'https://icmai.in/studentswebsite/studymaterial.php' },
+        { id: 'b16', cat: 'p1', pyq: 'Paper 1 Apt', q: 'If the price of a commodity increases by 25%, by what percentage must a household reduce consumption to keep expenditure constant?', a: '20% [Formula: (25 / 125) × 100 = 20%].', exp: 'Never answer 25% — base shifts from 100 to 125.', src: 'TNPSC Paper 1 Aptitude', url: 'https://www.tnpsc.gov.in' },
+        { id: 'b17', cat: 'p1', pyq: 'Paper 1 Apt', q: 'A shopkeeper sells two articles at Rs. 9,900 each — one at 10% profit and the other at 10% loss. What is the overall net profit or loss %?', a: '1% Net Loss [Formula: (x / 10)² = (10 / 10)² = 1% loss].', exp: 'Whenever two items are sold at the SAME selling price with +x% and -x%, it is ALWAYS a net loss of (x/10)²%.', src: 'TNPSC Paper 1 Aptitude', url: 'https://www.tnpsc.gov.in' },
+        { id: 'b18', cat: 'p1', pyq: 'Paper 1 Apt', q: 'What is the shortcut formula for the difference between Compound Interest (CI) and Simple Interest (SI) for 2 years?', a: 'Diff_2 = P × (R / 100)².', exp: 'For 3 years: Diff_3 = P × (R / 100)² × [(300 + R) / 100].', src: 'TNPSC Paper 1 Aptitude', url: 'https://www.tnpsc.gov.in' },
+        { id: 'b19', cat: 'p1', pyq: 'Paper 1 GS', q: 'Which Articles of the Indian Constitution cannot be suspended even during a National Emergency (Article 352)?', a: 'Articles 20 and 21 (44th Constitutional Amendment Act, 1978).', exp: 'Art 20 = Protection in respect of conviction for offences; Art 21 = Protection of life & personal liberty.', src: 'Constitution of India', url: 'https://legislative.gov.in/constitution-of-india/' },
+        { id: 'b20', cat: 'p1', pyq: 'Paper 1 TN', q: 'Which Tamil Nadu Act and Constitutional Amendment protect the 69% reservation policy in Tamil Nadu under the Ninth Schedule?', a: 'Tamil Nadu Backward Classes, SCs & STs Act, 1993 (Act 45 of 1994), placed in the 9th Schedule via the 76th Constitutional Amendment Act, 1994.', exp: 'Frequent Unit 9 question in TNPSC exams.', src: 'TN Samacheer Unit 9', url: 'https://www.tnpsc.gov.in' }
+      ];
+
+      // =========================================================================
+      // 4. VERIFIED RESOURCE LINKS (OFFICIAL PDFS & YOUTUBE MARATHONS)
+      // =========================================================================
+      const DEFAULT_LINKS = [
+        { id: 'lk01', cat: 'pyq', title: 'TNPSC Code 434 PYQ — Sep 9, 2026 (Tentative Key PDF)', url: 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf', note: '200 official MCQs with marked answers (already extracted into your Drill decks).' },
+        { id: 'lk02', cat: 'pyq', title: 'TNPSC Code 434 PYQ — 2025 Exam (Tentative Key PDF)', url: 'https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf', note: '200 official MCQs from 2025 CTSE Non-Interview exam.' },
+        { id: 'lk03', cat: 'pyq', title: 'TNPSC Code 434 PYQ — Mar 2026 Exam (Tentative Key PDF)', url: 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf', note: 'Official TNPSC tentative key repository.' },
+        { id: 'lk04', cat: 'pyq', title: 'TNPSC Official Previous Question Papers Portal', url: 'https://www.tnpsc.gov.in/English/previous-question-papers.html', note: 'Download Paper 1 GS/Aptitude & Paper 2 Code 434 archives.' },
+        { id: 'lk05', cat: 'icai', title: 'ICAI Compendium of Indian Accounting Standards (Ind AS 2025-26)', url: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i', note: 'Official text of all notified Ind AS.' },
+        { id: 'lk06', cat: 'icai', title: 'ICAI Auditing & Assurance Standards (Complete Text of SAs)', url: 'https://www.icai.org/post/auditing-review-and-other-standards-complete-text', note: 'Official SA 200 to SA 720 text for Unit II.' },
+        { id: 'lk07', cat: 'icai', title: 'ICMAI CMA Final Study Material & MCQ Bit Banks', url: 'https://icmai.in/studentswebsite/studymaterial.php', note: 'Best source for Units VI–X (Strategic Cost Mgmt, SPM & Business Valuation).' },
+        { id: 'lk08', cat: 'law', title: 'MCA Companies Act 2013 & Schedule III E-Book', url: 'https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks/acts.html?act=NTk2MQ==', note: 'Official Schedule III Divisions I, II & III and Sec 138/148/204.' },
+        { id: 'lk09', cat: 'law', title: 'CBIC GST Portal — CGST & IGST Acts, Rules & E-Way Bill', url: 'https://cbic-gst.gov.in', note: 'Verify latest GST rates, Place of Supply & ITC rules.' },
+        { id: 'lk10', cat: 'law', title: 'Income Tax India — Official Act & Tax Reckoner', url: 'https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx', note: 'Verify TDS rates, Sec 80P, Sec 115BBJ & capital gains holding periods.' },
+        { id: 'lk11', cat: 'law', title: 'IBC Laws — Insolvency & Bankruptcy Code Quick Referencer', url: 'https://ibclaw.in', note: 'Fast-track CIRP (Sec 56) and CIRP timelines.' },
+        { id: 'lk12', cat: 'yt', title: 'YouTube: Ind AS Complete Revision Marathon (CA/CMA Final)', url: 'https://www.youtube.com/results?search_query=Ind+AS+complete+revision+marathon+CA+Final', note: 'Watch 1.5x speed for Ind AS 2, 10, 16, 19, 20, 21, 23, 37, 38, 115.' },
+        { id: 'lk13', cat: 'yt', title: 'YouTube: Standards on Auditing (SA) Revision Marathon', url: 'https://www.youtube.com/results?search_query=Standards+on+Auditing+complete+revision+marathon', note: 'Covers SA 200–706 & CARO in one sitting.' },
+        { id: 'lk14', cat: 'yt', title: 'YouTube: CMA Final Strategic Cost Mgmt & Decision Making', url: 'https://www.youtube.com/results?search_query=CMA+Final+Strategic+Cost+Management+revision+marathon', note: 'Learning curve, Throughput, Target/Kaizen costing & Variances.' },
+        { id: 'lk15', cat: 'yt', title: 'YouTube: CMA Final Business Valuation & SPM Marathon', url: 'https://www.youtube.com/results?search_query=CMA+Final+SPM+and+Business+Valuation+marathon', note: 'Balanced Scorecard, Six Sigma, TPM, DCF, EVA & HR Valuation.' },
+        { id: 'lk16', cat: 'yt', title: 'YouTube: GST Place of Supply, Time of Supply & ITC Revision', url: 'https://www.youtube.com/results?search_query=GST+Place+of+Supply+Time+of+Supply+ITC+revision', note: 'High-yield Unit IV GST concepts.' },
+        { id: 'lk17', cat: 'p1', title: 'YouTube: TNPSC Aptitude & Mental Ability 25/25 Shortcuts', url: 'https://www.youtube.com/results?search_query=TNPSC+Aptitude+and+Mental+Ability+previous+year+questions+shortcuts', note: 'Target 22+ out of 25 in Paper 1 Aptitude.' },
+        { id: 'lk18', cat: 'p1', title: 'YouTube: TNPSC Unit 8 & Unit 9 (Tamil Nadu Development Admin)', url: 'https://www.youtube.com/results?search_query=TNPSC+Unit+8+and+Unit+9+important+questions+English', note: 'Fastest GS scoring area for Paper 1 Part B.' },
+        { id: 'lk19', cat: 'p1', title: 'Constitution of India — Official Legislative Portal', url: 'https://legislative.gov.in/constitution-of-india/', note: 'Verify Fundamental Rights, Writs, Emergency & Panchayat Articles.' }
+      ];
+
+      // =========================================================================
+      // 5. DAILY SCHEDULE SLOTS (WORKING FATHER)
+      // =========================================================================
+      const WEEKDAY_SLOTS = [
+        { id: 'wd1', time: '06:00 – 07:15 AM (75m)', text: 'Morning Deep Focus: 1 Paper 2 Unit subtopic + Cheat Sheet review' },
+        { id: 'wd2', time: 'Commute / Lunch (30m)', text: 'Mobile Drill: 25 Flashcards + Mistake Bank + NotebookLM Audio' },
+        { id: 'wd3', time: '09:30 – 10:45 PM (75m)', text: 'Night Practice: 30 PYQ MCQs + 10 Paper 1 Aptitude / Tamil questions' }
+      ];
+      const WEEKEND_SLOTS = [
+        { id: 'we1', time: 'Morning Block (2.5 hrs)', text: 'Full 100-Q Timed Paper 2 Section Test + Error Log entry' },
+        { id: 'we2', time: 'Afternoon Block (2.0 hrs)', text: 'Paper 1 GS (Polity / TN Unit 8–9) + Tamil Eligibility Practice' },
+        { id: 'we3', time: 'Night Review (1.0 hr)', text: 'Clear entire Flashcard Mistake Bank + Update Exam Date Countdown' }
+      ];
+
+      // =========================================================================
+      // 6. STATE MANAGEMENT & PERSISTENCE
+      // =========================================================================
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
       }
-// ... existing code ...
+
+      const DEFAULT_STATE = {
+        examDate: '2027-02-20',
+        xp: 0,
+        streak: 0,
+        lastDate: '',
+        todayDate: todayISO(),
+        todayCards: 0,
+        topics: {},       // "p2_u1:0" -> 0 | 1 | 2
+        notes: {},        // "p2_u1" -> string
+        mistakes: [],     // array of card ids
+        externalCards: [],// loaded from decks/ or Load Deck modal
+        customCards: [],  // added manually
+        customLinks: [],  // added manually
+        slots: {}         // "wd1" -> bool
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      let S = loadState();
+      if (S.todayDate !== todayISO()) {
+        S.todayDate = todayISO();
+        S.todayCards = 0;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+        } catch (e) {
+          toast('Storage limit warning — export JSON backup');
+        }
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // =========================================================================
+      // 7. TAB PERSISTENCE ACROSS REFRESHES
+      // =========================================================================
+      let curTab = 'track';
+
+      function getSavedTab() {
+        const h = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+        if (VALID_TABS.includes(h)) return h;
+        try {
+          const ss = sessionStorage.getItem(TAB_KEY);
+          if (VALID_TABS.includes(ss)) return ss;
+          const ls = localStorage.getItem(TAB_KEY);
+          if (VALID_TABS.includes(ls)) return ls;
+        } catch (e) {}
+        return 'track';
+      }
+
+      function setTab(tab) {
+        if (!VALID_TABS.includes(tab)) tab = 'track';
+        curTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tab);
+        });
+        try {
+          sessionStorage.setItem(TAB_KEY, tab);
+          localStorage.setItem(TAB_KEY, tab);
+          history.replaceState(null, '', '#' + tab);
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // 8. HEADER & COUNTDOWN
+      // =========================================================================
+      function renderHeader() {
+        document.getElementById('hdr-xp').textContent = `⚡ ${S.xp} XP`;
+        document.getElementById('hdr-streak').textContent = `🔥 ${S.streak}d`;
+        const inp = document.getElementById('inp-exam-date');
+        inp.value = S.examDate || '2027-02-20';
+        const target = new Date(inp.value + 'T00:00:00');
+        const now = new Date();
+        const diff = Math.ceil((target - now) / 86400000);
+        const daysEl = document.getElementById('hdr-days');
+        if (isNaN(diff)) {
+          daysEl.textContent = 'Set exam date';
+        } else if (diff >= 0) {
+          daysEl.textContent = `${diff} days left`;
+        } else {
+          daysEl.textContent = `${Math.abs(diff)}d past`;
+        }
+      }
+
+      // =========================================================================
+      // 9. TRACKER RENDERER
+      // =========================================================================
+      let curTF = 'all';
+
+      function getTopicStatus(uid, idx) {
+        return Number(S.topics[`${uid}:${idx}`] || 0);
+      }
+
+      function renderTrack() {
+        let p2Marks = 0, p1Marks = 0, masteredUnits = 0;
+
+        SYLLABUS.forEach(u => {
+          const totalT = u.topics.length;
+          let pts = 0;
+          u.topics.forEach((_, idx) => {
+            const st = getTopicStatus(u.id, idx);
+            if (st === 1) pts += 0.5;
+            if (st === 2) pts += 1;
+          });
+          const ratio = totalT ? (pts / totalT) : 0;
+          if (ratio >= 0.99) masteredUnits++;
+          if (u.paper === 'p2') p2Marks += u.marks * ratio;
+          if (u.paper === 'p1' && u.marks > 0) p1Marks += u.marks * ratio;
+        });
+
+        const totalMarks = p2Marks + p1Marks;
+        const pct = Math.round((totalMarks / 450) * 100);
+
+        document.getElementById('track-kpis').innerHTML = `
+          <div class="kpi-box">
+            <div class="kpi-lbl">Total Readiness</div>
+            <div class="kpi-val">${totalMarks.toFixed(0)} / 450</div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Paper 2 (Code 434)</div>
+            <div class="kpi-val">${p2Marks.toFixed(0)} / 300</div>
+            <div class="kpi-sub">Target: 245+ marks</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Paper 1 (GS + Apt)</div>
+            <div class="kpi-val">${p1Marks.toFixed(0)} / 150</div>
+            <div class="kpi-sub">Target: 110+ marks</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Units Mastered</div>
+            <div class="kpi-val">${masteredUnits} / ${SYLLABUS.length}</div>
+            <div class="kpi-sub">Tap pills to cycle status</div>
+          </div>
+        `;
+
+        const list = document.getElementById('track-list');
+        const filtered = SYLLABUS.filter(u => {
+          if (curTF === 'p2' && u.paper !== 'p2') return false;
+          if (curTF === 'p1' && u.paper !== 'p1') return false;
+          if (curTF === 'high' && !u.high) return false;
+          if (curTF === 'pending') {
+            const allDone = u.topics.every((_, i) => getTopicStatus(u.id, i) === 2);
+            if (allDone) return false;
+          }
+          return true;
+        });
+
+        const stLabels = ['To Do', 'Revised', 'MCQs Done'];
+
+        list.innerHTML = filtered.map(u => {
+          const doneCount = u.topics.filter((_, i) => getTopicStatus(u.id, i) === 2).length;
+          const noteVal = S.notes[u.id] || '';
+          return `
+            <div class="card">
+              <div class="row-between wrap" style="margin-bottom:6px;">
+                <div style="font-weight:800;font-size:14px;">${esc(u.title)}</div>
+                <div class="row">
+                  ${u.high ? '<span class="badge b-amber">High Yield</span>' : ''}
+                  <span class="badge b-blue">${doneCount}/${u.topics.length} Done</span>
+                </div>
+              </div>
+              <div>
+                ${u.topics.map((t, idx) => {
+                  const st = getTopicStatus(u.id, idx);
+                  return `
+                    <div class="topic-item">
+                      <div class="topic-title">${esc(t)}</div>
+                      <button type="button" class="status-pill st-${st}" data-uid="${u.id}" data-idx="${idx}">${stLabels[st]}</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <details style="margin-top:8px;">
+                <summary class="muted" style="cursor:pointer;font-weight:700;">📝 Formula & Section Notes ${noteVal ? '(Saved)' : ''}</summary>
+                <textarea class="textarea unit-note" data-uid="${u.id}" style="margin-top:6px;" placeholder="Jot down tricky sections, limits, or formulas for this unit...">${esc(noteVal)}</textarea>
+              </details>
+            </div>
+          `;
+        }).join('') || '<div class="card center muted">No units match this filter.</div>';
+      }
+
+      // =========================================================================
+      // 10. CHEAT SHEETS RENDERER
+      // =========================================================================
+      let curCF = 'all';
+
+      function renderCheats() {
+        const q = (document.getElementById('inp-cheat-search').value || '').trim().toLowerCase();
+        const container = document.getElementById('cheats-list');
+
+        const items = CHEATS.filter(cs => {
+          if (curCF !== 'all' && cs.cat !== curCF) return false;
+          if (!q) return true;
+          const hay = (cs.title + ' ' + cs.tag + ' ' + cs.rows.map(r => r.join(' ')).join(' ')).toLowerCase();
+          return hay.includes(q);
+        });
+
+        container.innerHTML = items.map((cs, i) => {
+          const matchingRows = q
+            ? cs.rows.filter(r => r.join(' ').toLowerCase().includes(q) || cs.title.toLowerCase().includes(q))
+            : cs.rows;
+          const rowsToShow = matchingRows.length ? matchingRows : cs.rows;
+          return `
+            <details class="card" ${i === 0 || q ? 'open' : ''}>
+              <summary style="cursor:pointer;list-style:none;">
+                <div class="row-between wrap">
+                  <div>
+                    <div style="font-weight:800;font-size:14px;">${esc(cs.title)}</div>
+                    <div class="muted">${esc(cs.tag)} • ${rowsToShow.length} rules</div>
+                  </div>
+                  <a href="${esc(cs.srcUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" onclick="event.stopPropagation();">${esc(cs.srcName)} ↗</a>
+                </div>
+              </summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>${cs.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${rowsToShow.map(r => `<tr>${r.map((cell, ci) => `<td>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          `;
+        }).join('') || '<div class="card center muted">No cheat sheet rules match your search.</div>';
+      }
+
+      // =========================================================================
+      // 11. FLASHCARD DRILL, URL NORMALIZATION & EXTERNAL DECK LOADER
+      // =========================================================================
+      let curDF = 'all';
+      let drillQueue = [];
+      let flipped = false;
+
       function normalizeCardUrl(c) {
         const src = String(c.src || '');
         const u = String(c.url || '').trim();
@@ -152,7 +1459,7 @@
       }
 
       function normalizeCard(raw, idx) {
-        const c = {
+        return {
           id: raw.id || ('ext_' + Date.now() + '_' + idx),
           cat: raw.cat || raw.u || 'p2_1_5',
           pyq: raw.pyq || '',
@@ -162,7 +1469,6 @@
           src: String(raw.src || 'Custom / Imported').trim(),
           url: normalizeCardUrl(raw)
         };
-        return c;
       }
 
       function allCards() {
@@ -182,16 +1488,31 @@
         });
         return { added, skipped };
       }
-// ... existing code ...
+
+      function buildQueue() {
+        const cards = allCards();
+        const filtered = cards.filter(c => {
+          if (curDF === 'pyq') return Boolean(c.pyq && c.pyq.toUpperCase().includes('PYQ'));
+          if (curDF === 'mistakes') return S.mistakes.includes(c.id);
+          if (curDF === 'p2_1_5') return ['p2_1_5', 'U1', 'U2', 'U3', 'U4', 'U5'].includes(c.cat);
+          if (curDF === 'p2_6_10') return ['p2_6_10', 'U6', 'U7', 'U8', 'U9', 'U10'].includes(c.cat);
+          if (curDF === 'p1') return c.cat === 'p1';
+          return true;
+        });
+        drillQueue = filtered.map(c => c.id);
+        flipped = false;
+      }
+
       function shuffleDrillDeck() {
-        if (drillQueue.length < 2) { toast('Need at least 2 cards to shuffle'); return; }
+        if (drillQueue.length < 2) {
+          toast('Need at least 2 cards to shuffle');
+          return;
+        }
         for (let i = drillQueue.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
         }
         flipped = false;
-        curCardId = drillQueue[0] || '';
-        saveUI();
         renderDrill();
         toast('Deck shuffled!');
       }
@@ -204,6 +1525,7 @@
           <span class="badge b-emerald">Today: ${S.todayCards}</span>
           <span class="badge ${mCount ? 'b-rose' : 'b-slate'}">Mistakes: ${mCount}</span>
         `;
+
         const stage = document.getElementById('drill-stage');
         if (!drillQueue.length) {
           stage.innerHTML = `
@@ -211,27 +1533,31 @@
               <div style="font-size:28px;margin-bottom:6px;">🎉</div>
               <div style="font-weight:800;font-size:15px;">No cards in this filter!</div>
               <div class="muted" style="margin:6px 0 12px;">Switch filter above, shuffle, or load more PYQ JSON decks.</div>
-              <div class="row" style="justify-content:center;gap:8px;">
-                <button id="btn-reset-drill" class="btn btn-primary btn-sm" type="button">Reset Filter</button>
-              </div>
-            </div>`;
+              <button type="button" id="btn-reset-drill" class="btn btn-primary btn-sm">Reset Filter</button>
+            </div>
+          `;
           return;
         }
+
         const map = new Map(allCards().map(c => [c.id, c]));
         const c = map.get(drillQueue[0]);
-        if (!c) { drillQueue.shift(); renderDrill(); return; }
-        if (c.id !== curCardId) { curCardId = c.id; saveUI(); }
+        if (!c) {
+          drillQueue.shift();
+          renderDrill();
+          return;
+        }
+
         const isM = S.mistakes.includes(c.id);
         const catLabel = CAT_NAMES[c.cat] || c.cat;
 
         stage.innerHTML = `
           <div class="row-between" style="margin-bottom:8px;">
             <span class="muted">Remaining in queue: <strong>${drillQueue.length}</strong></span>
-            <button id="btn-shuffle" class="btn btn-outline btn-sm" style="min-height:32px;padding:4px 10px;font-size:11.5px;" type="button">🔀 Shuffle</button>
+            <button type="button" id="btn-shuffle" class="btn btn-outline btn-sm">🔀 Shuffle</button>
           </div>
           <div class="flashcard">
             <div class="row-between">
-              <div class="row" style="flex-wrap:wrap;">
+              <div class="row wrap">
                 <span class="badge b-blue">${esc(catLabel)}</span>
                 ${c.pyq ? `<span class="badge b-amber">★ ${esc(c.pyq)}</span>` : ''}
                 ${isM ? `<span class="badge b-rose">Mistake Bank</span>` : ''}
@@ -240,47 +1566,296 @@
             </div>
             <div class="fc-q">${esc(c.q)}</div>
             ${!flipped ? `
-              <button id="btn-flip" class="btn btn-primary w-full" type="button">Show Answer</button>
+              <button type="button" id="btn-flip" class="btn btn-primary w-full">Show Answer</button>
             ` : `
               <div class="fc-ans">
                 <div style="font-weight:800;color:#065F46;font-size:14px;margin-bottom:4px;">${esc(c.a)}</div>
                 ${c.exp ? `<div style="font-size:12.5px;color:#334155;line-height:1.45;">${esc(c.exp)}</div>` : ''}
-                <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px dashed #CBD5E1;flex-wrap:wrap;gap:6px;">
+                <div class="row-between wrap" style="margin-top:10px;padding-top:8px;border-top:1px dashed #CBD5E1;gap:6px;">
                   <span class="muted" style="font-weight:700;">📄 Ref: ${esc(c.src)}</span>
-                  ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="min-height:30px;padding:4px 10px;font-size:11px;">Open PDF ↗</a>` : ''}
+                  ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open PDF ↗</a>` : ''}
                 </div>
               </div>
               <div class="grid-2" style="margin-top:10px;">
-                <button id="btn-miss" class="btn btn-rose" type="button">✗ Missed It (Ask Again)</button>
-                <button id="btn-got" class="btn btn-emerald" type="button">✓ Got It (+10 XP)</button>
+                <button type="button" id="btn-miss" class="btn btn-rose">✗ Missed It (Ask Again)</button>
+                <button type="button" id="btn-got" class="btn btn-emerald">✓ Got It (+10 XP)</button>
               </div>
             `}
           </div>
         `;
       }
-// ... existing code ...
-        // Drill events
-        document.getElementById('drill-filters').addEventListener('click', e => {
-          const b = e.target.closest('.chip'); if (!b) return;
-          curDF = b.dataset.df; curCardId = ''; saveUI(); buildQueue(); renderDrill();
+
+      function autoLoadExternalDecks() {
+        fetch('decks/index.json', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(files => {
+            if (!Array.isArray(files) || !files.length) return;
+            return Promise.all(files.map(fn => {
+              const clean = String(fn || '').trim().replace(/^\.?\//, '');
+              const path = (clean.startsWith('decks/') || clean.startsWith('http://') || clean.startsWith('https://'))
+                ? clean
+                : ('decks/' + clean);
+              return fetch(path, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+            }));
+          })
+          .then(lists => {
+            if (!lists) return;
+            const flat = lists.flat();
+            if (flat.length) {
+              const res = mergeExternalCards(flat);
+              if (res.added > 0) {
+                save();
+                buildQueue();
+                renderDrill();
+                setTab(curTab);
+                toast(`Loaded ${res.added} PYQ cards from decks/`);
+              }
+            }
+          })
+          .catch(() => {});
+      }
+
+      // =========================================================================
+      // 12. LINKS RENDERER
+      // =========================================================================
+      let curLF = 'all';
+
+      function renderLinks() {
+        const q = (document.getElementById('inp-link-search').value || '').trim().toLowerCase();
+        const combined = [
+          ...S.customLinks.map(l => Object.assign({}, l, { isCustom: true })),
+          ...DEFAULT_LINKS.map(l => Object.assign({}, l, { isCustom: false }))
+        ];
+
+        const items = combined.filter(l => {
+          if (curLF === 'custom' && !l.isCustom) return false;
+          if (curLF !== 'all' && curLF !== 'custom' && l.cat !== curLF) return false;
+          if (!q) return true;
+          return (l.title + ' ' + (l.note || '') + ' ' + l.cat).toLowerCase().includes(q);
         });
+
+        document.getElementById('links-list').innerHTML = items.map(l => `
+          <div class="card">
+            <div class="row-between wrap" style="margin-bottom:4px;">
+              <div style="font-weight:800;font-size:13.5px;flex:1;">${esc(l.title)}</div>
+              <span class="badge ${l.isCustom ? 'b-emerald' : 'b-slate'}">${esc(l.isCustom ? 'Custom' : l.cat.toUpperCase())}</span>
+            </div>
+            ${l.note ? `<div class="muted" style="margin-bottom:8px;">${esc(l.note)}</div>` : ''}
+            <div class="row-between">
+              <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
+              ${l.isCustom ? `
+                <div class="row">
+                  <button type="button" class="btn btn-outline btn-sm btn-edit-link" data-id="${esc(l.id)}">Edit</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-del-link" data-id="${esc(l.id)}" style="color:var(--rose);">Delete</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `).join('') || '<div class="card center muted">No resource links match your filter.</div>';
+      }
+
+      // =========================================================================
+      // 13. DAILY PLAN & FOCUS TIMER
+      // =========================================================================
+      let timerSec = 25 * 60;
+      let timerInterval = null;
+
+      function updateTimerDisp() {
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('timer-disp').textContent = `${m}:${s}`;
+      }
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 660;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+
+      function renderPlan() {
+        const renderSlotList = (arr, targetId) => {
+          document.getElementById(targetId).innerHTML = arr.map(sl => {
+            const checked = Boolean(S.slots[sl.id]);
+            return `
+              <label class="slot-row">
+                <input type="checkbox" class="slot-chk" data-sid="${sl.id}" ${checked ? 'checked' : ''} />
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:var(--primary);">${esc(sl.time)}</div>
+                  <div style="font-size:13px;" class="${checked ? 'done-text' : ''}">${esc(sl.text)}</div>
+                </div>
+              </label>
+            `;
+          }).join('');
+        };
+        renderSlotList(WEEKDAY_SLOTS, 'weekday-slots');
+        renderSlotList(WEEKEND_SLOTS, 'weekend-slots');
+      }
+
+      // =========================================================================
+      // 14. EVENT LISTENERS & MODALS
+      // =========================================================================
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+      }
+
+      function parseBulkCards(raw) {
+        const text = raw.trim();
+        if (!text) return [];
+        if (text.startsWith('[') || text.startsWith('{')) {
+          const parsed = JSON.parse(text);
+          return Array.isArray(parsed) ? parsed : [parsed];
+        }
+        return text.split(/\r?\n/).map(line => {
+          const parts = line.split('\t');
+          if (parts.length < 2) return null;
+          return {
+            cat: 'p2_1_5',
+            q: parts[0].trim(),
+            a: parts[1].trim(),
+            src: (parts[2] || 'Bulk Imported').trim(),
+            url: (parts[3] || '').trim()
+          };
+        }).filter(Boolean);
+      }
+
+      function init() {
+        renderHeader();
+        renderTrack();
+        renderCheats();
+        buildQueue();
+        renderDrill();
+        renderLinks();
+        renderPlan();
+        setTab(getSavedTab());
+
+        // Bottom Nav Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => setTab(btn.dataset.tab));
+        });
+        window.addEventListener('hashchange', () => setTab(getSavedTab()));
+
+        // Exam Date
+        document.getElementById('inp-exam-date').addEventListener('change', e => {
+          S.examDate = e.target.value;
+          save();
+          renderHeader();
+          toast('Exam target date updated');
+        });
+
+        // Backup & Restore
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `AAO434_Backup_${todayISO()}.json`;
+          a.click();
+          toast('Backup JSON downloaded');
+        });
+
+        document.getElementById('inp-import').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              S = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), data);
+              save();
+              renderHeader();
+              renderTrack();
+              buildQueue();
+              renderDrill();
+              renderLinks();
+              renderPlan();
+              toast('Backup restored successfully');
+            } catch (err) {
+              toast('Invalid JSON backup file');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Tracker Events
+        document.getElementById('track-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curTF = b.dataset.tf;
+          document.querySelectorAll('#track-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderTrack();
+        });
+
+        document.getElementById('track-list').addEventListener('click', e => {
+          const pill = e.target.closest('.status-pill');
+          if (!pill) return;
+          const key = `${pill.dataset.uid}:${pill.dataset.idx}`;
+          const next = ((Number(S.topics[key] || 0)) + 1) % 3;
+          S.topics[key] = next;
+          if (next === 2) S.xp += 5;
+          save();
+          renderHeader();
+          renderTrack();
+        });
+
+        document.getElementById('track-list').addEventListener('input', e => {
+          const ta = e.target.closest('.unit-note');
+          if (!ta) return;
+          S.notes[ta.dataset.uid] = ta.value;
+          save();
+        });
+
+        // Cheat Sheet Events
+        document.getElementById('inp-cheat-search').addEventListener('input', renderCheats);
+        document.getElementById('cheat-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curCF = b.dataset.cf;
+          document.querySelectorAll('#cheat-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderCheats();
+        });
+
+        // Drill Events
+        document.getElementById('drill-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curDF = b.dataset.df;
+          document.querySelectorAll('#drill-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          buildQueue();
+          renderDrill();
+        });
+
         document.getElementById('drill-stage').addEventListener('click', e => {
           if (e.target.closest('#btn-shuffle')) { shuffleDrillDeck(); return; }
           if (e.target.closest('#btn-reset-drill')) {
-            curDF = 'all'; curCardId = ''; saveUI();
+            curDF = 'all';
             document.querySelectorAll('#drill-filters .chip').forEach(x => x.classList.toggle('active', x.dataset.df === 'all'));
-            buildQueue(); renderDrill(); return;
+            buildQueue();
+            renderDrill();
+            return;
           }
           if (e.target.closest('#btn-flip')) { flipped = true; renderDrill(); return; }
           if (e.target.closest('#btn-miss')) {
             const id = drillQueue.shift();
             if (id) {
               if (!S.mistakes.includes(id)) S.mistakes.push(id);
-              const pos = Math.min(2, drillQueue.length);
-              drillQueue.splice(pos, 0, id);
+              drillQueue.splice(Math.min(2, drillQueue.length), 0, id);
               save();
             }
-            flipped = false; renderDrill();
+            flipped = false;
+            renderDrill();
             toast('Added to Mistake Bank — will re-ask shortly');
             return;
           }
@@ -300,75 +1875,315 @@
               save();
               renderHeader();
             }
-            flipped = false; renderDrill();
+            flipped = false;
+            renderDrill();
             return;
           }
         });
 
-        // Persist & restore active tab across refreshes (URL hash + sessionStorage + localStorage)
-        const VALID_TABS = ['track', 'cheats', 'drill', 'links', 'plan', 'guide'];
-        const TAB_KEY = 'aao434_active_tab_v1';
-
-        function getSavedTab() {
-          const fromHash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
-          if (VALID_TABS.includes(fromHash)) return fromHash;
-          try {
-            const fromSess = sessionStorage.getItem(TAB_KEY);
-            if (VALID_TABS.includes(fromSess)) return fromSess;
-            const fromLoc = localStorage.getItem(TAB_KEY);
-            if (VALID_TABS.includes(fromLoc)) return fromLoc;
-          } catch (e) {}
-          return null;
-        }
-
-        function persistTab(tab) {
-          if (!VALID_TABS.includes(tab)) return;
-          try {
-            sessionStorage.setItem(TAB_KEY, tab);
-            localStorage.setItem(TAB_KEY, tab);
-          } catch (e) {}
-          if (window.location.hash !== '#' + tab) {
-            try { history.replaceState(null, '', '#' + tab); } catch (e) { window.location.hash = tab; }
+        // Deck Loader Modal
+        document.getElementById('btn-open-deck').addEventListener('click', () => openModal('modal-deck'));
+        document.getElementById('inp-deck-files').addEventListener('change', async e => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          let totalAdded = 0;
+          for (const f of files) {
+            try {
+              const txt = await f.text();
+              const arr = parseBulkCards(txt);
+              totalAdded += mergeExternalCards(arr).added;
+            } catch (err) {}
           }
-        }
-
-        function activateTab(tab, shouldPersist = true) {
-          if (!VALID_TABS.includes(tab)) return;
-          if (typeof curTab !== 'undefined') curTab = tab;
-          document.querySelectorAll('[data-tab]').forEach(b => {
-            const isMatch = b.dataset.tab === tab;
-            b.classList.toggle('active', isMatch);
-            b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-          });
-          document.querySelectorAll('[data-panel], .tab-panel, .page-sec').forEach(sec => {
-            const secTab = sec.dataset.panel || (sec.id || '').replace(/^(tab-|sec-|panel-)/, '');
-            if (VALID_TABS.includes(secTab)) {
-              const show = secTab === tab;
-              sec.classList.toggle('active', show);
-              sec.style.display = show ? '' : 'none';
-            }
-          });
-          if (shouldPersist) persistTab(tab);
-          if (typeof saveUI === 'function') saveUI();
-        }
-
-        function restoreSavedTab() {
-          const saved = getSavedTab();
-          if (saved) activateTab(saved, true);
-        }
-
-        document.addEventListener('click', e => {
-          const btn = e.target.closest('[data-tab]');
-          if (btn && VALID_TABS.includes(btn.dataset.tab)) {
-            persistTab(btn.dataset.tab);
-            queueMicrotask(() => activateTab(btn.dataset.tab, true));
-          }
-        }, true);
-
-        window.addEventListener('hashchange', () => {
-          const h = (window.location.hash || '').replace('#', '').trim().toLowerCase();
-          if (VALID_TABS.includes(h)) activateTab(h, false);
+          save();
+          buildQueue();
+          renderDrill();
+          closeAllModals();
+          toast(`Imported ${totalAdded} new cards`);
+          e.target.value = '';
         });
 
-        restoreSavedTab();
-        setTimeout(restoreSavedTab, 50);
+        document.getElementById('btn-fetch-deck').addEventListener('click', async () => {
+          const url = document.getElementById('inp-deck-url').value.trim();
+          if (!url) { toast('Enter a JSON URL first'); return; }
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            const data = await res.json();
+            const added = mergeExternalCards(Array.isArray(data) ? data : [data]).added;
+            save();
+            buildQueue();
+            renderDrill();
+            closeAllModals();
+            toast(`Fetched ${added} new cards`);
+          } catch (err) {
+            toast('Failed to fetch JSON URL');
+          }
+        });
+
+        document.getElementById('btn-copy-schema').addEventListener('click', () => {
+          const sample = JSON.stringify([
+            { cat: 'p2_1_5', pyq: 'PYQ Sep 26', q: '[Q1] Sample question?', a: 'Sample answer.', exp: 'Short note.', src: 'TNPSC Sep 2026 PDF — Q1', url: 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf' }
+          ], null, 2);
+          navigator.clipboard?.writeText(sample);
+          toast('Sample JSON schema copied');
+        });
+
+        document.getElementById('btn-import-paste').addEventListener('click', () => {
+          try {
+            const arr = parseBulkCards(document.getElementById('inp-deck-paste').value);
+            if (!arr.length) { toast('No valid cards found'); return; }
+            const added = mergeExternalCards(arr).added;
+            save();
+            buildQueue();
+            renderDrill();
+            document.getElementById('inp-deck-paste').value = '';
+            closeAllModals();
+            toast(`Imported ${added} new cards`);
+          } catch (err) {
+            toast('Invalid JSON or Tab-separated format');
+          }
+        });
+
+        document.getElementById('btn-clear-ext').addEventListener('click', () => {
+          S.externalCards = [];
+          save();
+          buildQueue();
+          renderDrill();
+          toast('Cleared external imported cards');
+        });
+
+        // Add Custom Flashcard Modal
+        document.getElementById('btn-open-addcard').addEventListener('click', () => openModal('modal-card'));
+        document.getElementById('btn-save-card').addEventListener('click', () => {
+          const q = document.getElementById('fc-in-q').value.trim();
+          const a = document.getElementById('fc-in-a').value.trim();
+          if (!q || !a) { toast('Question and Answer are required'); return; }
+          S.customCards.unshift({
+            id: 'cust_' + Date.now(),
+            cat: document.getElementById('fc-in-cat').value,
+            pyq: 'Custom',
+            q,
+            a,
+            exp: document.getElementById('fc-in-exp').value.trim(),
+            src: document.getElementById('fc-in-src').value.trim() || 'My Note',
+            url: document.getElementById('fc-in-url').value.trim()
+          });
+          save();
+          buildQueue();
+          renderDrill();
+          ['fc-in-q', 'fc-in-a', 'fc-in-exp', 'fc-in-src', 'fc-in-url'].forEach(id => { document.getElementById(id).value = ''; });
+          closeAllModals();
+          toast('Custom flashcard saved');
+        });
+
+        // Links Events
+        document.getElementById('inp-link-search').addEventListener('input', renderLinks);
+        document.getElementById('link-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curLF = b.dataset.lf;
+          document.querySelectorAll('#link-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderLinks();
+        });
+
+        document.getElementById('btn-open-addlink').addEventListener('click', () => {
+          document.getElementById('lk-edit-id').value = '';
+          document.getElementById('modal-link-title').textContent = '➕ Add Study Resource Link';
+          ['lk-in-title', 'lk-in-url', 'lk-in-note'].forEach(id => { document.getElementById(id).value = ''; });
+          openModal('modal-link');
+        });
+
+        document.getElementById('btn-save-link').addEventListener('click', () => {
+          const title = document.getElementById('lk-in-title').value.trim();
+          const url = document.getElementById('lk-in-url').value.trim();
+          if (!title || !url) { toast('Title and URL are required'); return; }
+          const editId = document.getElementById('lk-edit-id').value;
+          const obj = {
+            id: editId || ('clk_' + Date.now()),
+            title,
+            url,
+            cat: document.getElementById('lk-in-cat').value,
+            note: document.getElementById('lk-in-note').value.trim()
+          };
+          if (editId) {
+            const idx = S.customLinks.findIndex(x => x.id === editId);
+            if (idx >= 0) S.customLinks[idx] = obj;
+          } else {
+            S.customLinks.unshift(obj);
+          }
+          save();
+          renderLinks();
+          closeAllModals();
+          toast('Resource link saved');
+        });
+
+        document.getElementById('links-list').addEventListener('click', e => {
+          const ed = e.target.closest('.btn-edit-link');
+          if (ed) {
+            const item = S.customLinks.find(x => x.id === ed.dataset.id);
+            if (!item) return;
+            document.getElementById('lk-edit-id').value = item.id;
+            document.getElementById('modal-link-title').textContent = '✏️ Edit Resource Link';
+            document.getElementById('lk-in-title').value = item.title;
+            document.getElementById('lk-in-url').value = item.url;
+            document.getElementById('lk-in-cat').value = item.cat;
+            document.getElementById('lk-in-note').value = item.note || '';
+            openModal('modal-link');
+            return;
+          }
+          const del = e.target.closest('.btn-del-link');
+          if (del) {
+            S.customLinks = S.customLinks.filter(x => x.id !== del.dataset.id);
+            save();
+            renderLinks();
+            toast('Link removed');
+          }
+        });
+
+        // Plan & Focus Timer Events
+        document.getElementById('panel-plan').addEventListener('change', e => {
+          const chk = e.target.closest('.slot-chk');
+          if (!chk) return;
+          S.slots[chk.dataset.sid] = chk.checked;
+          if (chk.checked) S.xp += 15;
+          save();
+          renderHeader();
+          renderPlan();
+        });
+
+        document.getElementById('btn-reset-day').addEventListener('click', () => {
+          S.slots = {};
+          save();
+          renderPlan();
+          toast('Daily checklist reset');
+        });
+
+        document.querySelectorAll('.timer-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSec = Number(btn.dataset.min) * 60;
+            updateTimerDisp();
+          });
+        });
+
+        document.getElementById('btn-timer-start').addEventListener('click', () => {
+          if (timerInterval) return;
+          timerInterval = setInterval(() => {
+            if (timerSec > 0) {
+              timerSec--;
+              updateTimerDisp();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              S.xp += 25;
+              save();
+              renderHeader();
+              playChime();
+              toast('Focus session complete! +25 XP');
+            }
+          }, 1000);
+        });
+
+        document.getElementById('btn-timer-pause').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        });
+
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerSec = 25 * 60;
+          updateTimerDisp();
+        });
+
+        // GitHub Gist Sync Modal
+        document.getElementById('btn-open-sync').addEventListener('click', () => {
+          try {
+            const cfg = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
+            document.getElementById('sync-token').value = cfg.token || '';
+            document.getElementById('sync-gist-id').value = cfg.gistId || '';
+          } catch (e) {}
+          openModal('modal-sync');
+        });
+
+        document.getElementById('btn-sync-push').addEventListener('click', async () => {
+          const token = document.getElementById('sync-token').value.trim();
+          let gistId = document.getElementById('sync-gist-id').value.trim();
+          if (!token) { toast('Enter GitHub Gist token'); return; }
+          try {
+            const payload = {
+              description: 'AAO 434 Prep Hub Progress Sync',
+              public: false,
+              files: { 'aao434-state.json': { content: JSON.stringify(S) } }
+            };
+            const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+            const res = await fetch(url, {
+              method: gistId ? 'PATCH' : 'POST',
+              headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Sync failed');
+            const data = await res.json();
+            gistId = data.id;
+            document.getElementById('sync-gist-id').value = gistId;
+            localStorage.setItem(SYNC_KEY, JSON.stringify({ token, gistId }));
+            toast('Pushed progress to Gist!');
+          } catch (err) {
+            toast('Gist push failed — check token scope');
+          }
+        });
+
+        document.getElementById('btn-sync-pull').addEventListener('click', async () => {
+          const token = document.getElementById('sync-token').value.trim();
+          const gistId = document.getElementById('sync-gist-id').value.trim();
+          if (!token || !gistId) { toast('Token and Gist ID required'); return; }
+          try {
+            const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+              headers: { 'Authorization': `token ${token}` }
+            });
+            if (!res.ok) throw new Error('Pull failed');
+            const data = await res.json();
+            const content = data.files && data.files['aao434-state.json'] && data.files['aao434-state.json'].content;
+            if (!content) throw new Error('Empty gist');
+            S = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(content));
+            localStorage.setItem(SYNC_KEY, JSON.stringify({ token, gistId }));
+            save();
+            renderHeader();
+            renderTrack();
+            buildQueue();
+            renderDrill();
+            renderLinks();
+            renderPlan();
+            closeAllModals();
+            toast('Pulled progress from Gist!');
+          } catch (err) {
+            toast('Gist pull failed');
+          }
+        });
+
+        document.getElementById('btn-sync-clear').addEventListener('click', () => {
+          localStorage.removeItem(SYNC_KEY);
+          document.getElementById('sync-token').value = '';
+          document.getElementById('sync-gist-id').value = '';
+          toast('Cloud sync disconnected');
+        });
+
+        // Close modals
+        document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
+        document.querySelectorAll('.modal-backdrop').forEach(bg => {
+          bg.addEventListener('click', e => { if (e.target === bg) closeAllModals(); });
+        });
+
+        // Auto-load external decks from decks/index.json
+        autoLoadExternalDecks();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
