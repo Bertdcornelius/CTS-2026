@@ -1,902 +1,102 @@
 [
-  {
-    "id": "p25-101",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q101] According to Kaplan and Norton, which stakeholders among vendors, employees, distributors, customers, stockholders, and society should be represented on the Balanced Scorecard?",
-    "a": "Only those that are vital for achieving the company strategy.",
-    "src": "TNPSC Code 434 (2025) Q101",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-102",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q102] What is the significance of Return on Invested Capital (ROIC) for investors?",
-    "a": "It shows how well a company generates profit from the capital provided.",
-    "src": "TNPSC Code 434 (2025) Q102",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-103",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q103] Choose the odd one out: Profitability of an entity is measured in relation to (1) Sales (2) Valuation of firm (3) Purchase (4) Firm's investment.",
-    "a": "(3) In relation to purchase.",
-    "src": "TNPSC Code 434 (2025) Q103",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-104",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q104] Which of the following is NOT a use of the PDCA (Plan-Do-Check-Act) cycle?",
-    "a": "For intermittent improvement (PDCA is meant for continuous improvement).",
-    "src": "TNPSC Code 434 (2025) Q104",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-105",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q105] Which of the following could be a Threat in SWOT analysis (Changes in technology / Ineffective competitor / Location of business / Lack of marketing expertise)?",
-    "a": "Changes in technology (external threat; lack of expertise/location are internal factors).",
-    "src": "TNPSC Code 434 (2025) Q105",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-106",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q106] How often should a SWOT analysis be performed?",
-    "a": "At least once per year.",
-    "src": "TNPSC Code 434 (2025) Q106",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-107",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q107] Management Information System (MIS) usually does NOT serve managers interested in ____ results.",
-    "a": "Day-to-day results (operational day-to-day data is handled by Transaction Processing Systems, TPS).",
-    "src": "TNPSC Code 434 (2025) Q107",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-108",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q108] Which are the core concepts of Total Quality Management (TQM): (i) Quality control (ii) Quality assurance (iii) Quality design (iv) Quality management?",
-    "a": "(i) Quality control, (ii) Quality assurance, and (iv) Quality management.",
-    "src": "TNPSC Code 434 (2025) Q108",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-109",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q109] In TQM, from whose perspective is the term 'quality' viewed?",
-    "a": "Customer.",
-    "src": "TNPSC Code 434 (2025) Q109",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-110",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q110] Global Benchmarking is an extension of ____ to include benchmarking partners on a global scale.",
-    "a": "Strategic benchmarking.",
-    "src": "TNPSC Code 434 (2025) Q110",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-111",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q111] Key Performance Indicators (KPIs) and Critical Success Factors (CSFs) are of crucial importance and are ____ to each other.",
-    "a": "Complementary to each other.",
-    "src": "TNPSC Code 434 (2025) Q111",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-112",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q112] Which statements are FALSE? (i) KPIs and CSFs denote the same thing (ii) KPIs are critical to business success (iii) KPIs do not measure whether CSFs are working (iv) Number of environmental lawsuits is a social KPI.",
-    "a": "(i) and (iii) are false.",
-    "src": "TNPSC Code 434 (2025) Q112",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-113",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q113] At the novice level of Six Sigma, which belt provides the most basic introduction to the principles and methodologies of the program?",
-    "a": "White belt.",
-    "src": "TNPSC Code 434 (2025) Q113",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-114",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q114] What are the five key drivers/components of Supply Chain Management?",
-    "a": "Production, Inventory, Location, Transportation, and Information.",
-    "src": "TNPSC Code 434 (2025) Q114",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-115",
-    "u": "U9",
-    "pyq": "2025",
-    "q": "[Q115] Which statements about Supply Chain are FALSE? (i) Links are participating companies (ii) Participating companies are supporting companies (iii) Participating & supporting companies are distinct and do not form part of group (iv) Upstream side of material flow is the customer.",
-    "a": "(iii) and (iv) only (upstream is supplier side; downstream is customer side).",
-    "src": "TNPSC Code 434 (2025) Q115",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-116",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q116] Cash receipts from futures and forward contracts (except when held for dealing/trading purposes) are classified under which Cash Flow activity?",
-    "a": "Investing activities (AS 3 / Ind AS 7).",
-    "src": "TNPSC Code 434 (2025) Q116",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-117",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q117] When ratios are calculated from the financial statements of a single year, what is it called?",
-    "a": "Vertical analysis (cross-sectional/single-period analysis).",
-    "src": "TNPSC Code 434 (2025) Q117",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-118",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q118] Equity capital (Rs.10 each) = Rs.10,00,000; 9% Pref capital = Rs.5,00,000; PBT = Rs.4,00,000; Tax rate = 50%. Calculate EPS.",
-    "a": "Rs. 1.55 per share (PAT Rs.2,00,000 - Pref Div Rs.45,000 = Rs.1,55,000 / 1,00,000 equity shares).",
-    "src": "TNPSC Code 434 (2025) Q118",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-119",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q119] What does the Turnover Ratio help management in doing?",
-    "a": "Evaluating performance (efficiency of asset/resource utilization).",
-    "src": "TNPSC Code 434 (2025) Q119",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-120",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q120] In long-run analysis of financial statements, what is the primary stress on?",
-    "a": "Stability and accounting potential of the concern (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q120",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-121",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q121] When German psychologist Dr. Hermann Ebbinghaus discovered the learning curve concept (1885), what did he name it?",
-    "a": "Forgetting curve.",
-    "src": "TNPSC Code 434 (2025) Q121",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-122",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q122] Which of the following is NOT a limitation of Learning Curve Analysis?",
-    "a": "The analysis of cost to make the product will be affected by the learning curve effect (that is a core application, not a limitation).",
-    "src": "TNPSC Code 434 (2025) Q122",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-123",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q123] True/False: (1) Disruption of learning curve is possible if crew members are changed. (2) The steeper the learning curve, the faster the decrease in time.",
-    "a": "Both (1) and (2) are True.",
-    "src": "TNPSC Code 434 (2025) Q123",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-124",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q124] Transfer prices based on full cost are appropriate if top management treats the supplying division like a ____.",
-    "a": "Cost centre.",
-    "src": "TNPSC Code 434 (2025) Q124",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-125",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q125] Material and labour (ratio 3:2, VOH nil) rise by 5% and 10% respectively. What % increase in selling price keeps P/V ratio at 20%?",
-    "a": "7% (Weighted VC rise = (3×5% + 2×10%)/5 = 7%; to preserve 20% P/V ratio, SP must also rise by 7%).",
-    "src": "TNPSC Code 434 (2025) Q125",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-126",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q126] In cost-plus pricing (on total cost), what does the mark-up consist of?",
-    "a": "Desired Return on Investment.",
-    "src": "TNPSC Code 434 (2025) Q126",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-127",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q127] Disadvantages of market value transfer price: (1) Market price might be ____ induced by adverse economic conditions. (2) There might be ____ external market.",
-    "a": "(1) temporary, (2) imperfect.",
-    "src": "TNPSC Code 434 (2025) Q127",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-128",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q128] In a Fund Flow Statement, how is an increase in the Share Premium account treated?",
-    "a": "Source of funds (brings in long-term funds/working capital).",
-    "src": "TNPSC Code 434 (2025) Q128",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-129",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q129] Which accounting standard made Cash Flow Statements mandatory w.e.f. 1.4.2001 for listed companies and companies with turnover > Rs. 50 crores?",
-    "a": "AS-3 (Revised).",
-    "src": "TNPSC Code 434 (2025) Q129",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-130",
-    "u": "U6",
-    "pyq": "2025",
-    "q": "[Q130] True/False: (1) Maintaining management accounts is a statutory requirement for all limited companies. (2) All tools of management accounting are concerned with forecast of future.",
-    "a": "(1) False and (2) True (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q130",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-131",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q131] Sales Volume Variance: Product A (Budget 600 @ Rs.10, Actual 600 @ Rs.8); Product B (Budget 1000 @ Rs.4, Actual 800 @ Rs.5).",
-    "a": "A: Nil; B: Rs. 800 (Adverse) [(800 - 1000) × Rs. 4].",
-    "src": "TNPSC Code 434 (2025) Q131",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-132",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q132] Calculate Labour Yield Variance: Actual production = 90 units, Standard production = 100 units, Standard wage rate = Rs.10/hr, Standard time = 2 hrs/unit.",
-    "a": "Rs. 200 Adverse [(90 - 100) units × Rs. 20 standard labour cost per unit].",
-    "src": "TNPSC Code 434 (2025) Q132",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-133",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q133] What are the possible causes of an adverse Sales Volume Variance: (A) Unexpected competition (B) Ineffective sales promotion (C) High efficiency supervision of salesmen?",
-    "a": "(A) Unexpected competition and (B) Ineffective sales promotion only.",
-    "src": "TNPSC Code 434 (2025) Q133",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-134",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q134] Batch = 100 pcs; Setup = 64 min; Per piece: Fixing 2 min, Cutting 10 min, Removing 3 min. Allow 10% of total operation time for inspection. Standard labour time?",
-    "a": "1,714 minutes [Operation = 100×15 = 1,500 + 10% (150) + Setup 64 = 1,714 min].",
-    "src": "TNPSC Code 434 (2025) Q134",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-135",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q135] Which are pre-requisites of Inter-firm Comparison: (1) Adoption of uniform costing (2) Responsible organisation (3) Collection of relevant info (4) Methods of collection?",
-    "a": "All the above (1, 2, 3, and 4).",
-    "src": "TNPSC Code 434 (2025) Q135",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-136",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q136] Margin of Safety = 37.5%, P/V ratio = 40%, Fixed Cost = Rs. 5,00,000. Calculate Total Sales.",
-    "a": "Rs. 20,00,000 [BEP = 5,00,000/0.40 = 12,50,000; BEP% = 62.5%; Total Sales = 12,50,000 / 0.625].",
-    "src": "TNPSC Code 434 (2025) Q136",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-137",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q137] Available hours = 2,500. Machine A: 100 units/hr, SP 9, MC 5. Machine B: 150 units/hr, SP 9, MC 6. Which machine is more profitable?",
-    "a": "Machine B (Contribution/hr: Machine B = 150 × Rs.3 = Rs.450/hr vs Machine A = 100 × Rs.4 = Rs.400/hr).",
-    "src": "TNPSC Code 434 (2025) Q137",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-138",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q138] Fixed costs = Rs. 4,00,000; Variable cost = 75% of SP. To earn Rs. 1,00,000 profit from 5,00,000 units, what must the selling price per unit be?",
-    "a": "Rs. 4 [Required Sales = (4,00,000 + 1,00,000) / 0.25 = Rs. 20,00,000; SP = 20,00,000 / 5,00,000].",
-    "src": "TNPSC Code 434 (2025) Q138",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-139",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q139] What is the opportunity cost of making a component part in a factory when there is NO alternative use of the capacity?",
-    "a": "Zero.",
-    "src": "TNPSC Code 434 (2025) Q139",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-140",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q140] At 3,000 units, AC = Rs.4; at 4,000 units, AC = Rs.3.50. BEP = 5,000 units. Find P/V ratio.",
-    "a": "37.5% [VC = (14,000-12,000)/1,000 = Rs.2; FC = Rs.6,000; SP at BEP = (6,000 + 10,000)/5,000 = Rs.3.20; P/V = 1.20/3.20].",
-    "src": "TNPSC Code 434 (2025) Q140",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-141",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q141] Arbitrated transfer price for intra-company transfer is fixed by management in which situation?",
-    "a": "When the product contains a secret ingredient not to be disclosed to outsiders (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q141",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-142",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q142] True/False: (1) For a library, the best method of costing is operating costing. (2) Service industries should make use of process costing.",
-    "a": "(1) True and (2) False (service industries use operating/service costing).",
-    "src": "TNPSC Code 434 (2025) Q142",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-143",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q143] ____ refers to the opportunity cost of one unit of a scarce resource for the organisation.",
-    "a": "Shadow price.",
-    "src": "TNPSC Code 434 (2025) Q143",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-144",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q144] March: 1,000 units, semi-variable cost Rs. 10,000. April: 2,000 units, semi-variable cost Rs. 12,000. Calculate monthly fixed cost.",
-    "a": "Rs. 8,000 [VC/unit = (12,000 - 10,000)/(2,000 - 1,000) = Rs. 2; FC = 10,000 - 2,000 = Rs. 8,000].",
-    "src": "TNPSC Code 434 (2025) Q144",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-145",
-    "u": "U8",
-    "pyq": "2025",
-    "q": "[Q145] When the initial trial price of a new product is fixed at a very high level, what is that pricing strategy called?",
-    "a": "Skimming price.",
-    "src": "TNPSC Code 434 (2025) Q145",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-146",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q146] What is the helpline set up by the Ministry of MSME, GoI in 2010 to work as a single-point facility for MSMEs called?",
-    "a": "Udyami (Udyami Helpline).",
-    "src": "TNPSC Code 434 (2025) Q146",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-147",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q147] As per MSMED Act, 2006 (Sec 2(b)), 'appointed day' means the day following immediately after the expiry of ____ days from acceptance/deemed acceptance.",
-    "a": "15 days.",
-    "src": "TNPSC Code 434 (2025) Q147",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-148",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q148] What is the collective name given to software used to infiltrate systems, including spyware, ransomware, and trojans?",
-    "a": "Malware.",
-    "src": "TNPSC Code 434 (2025) Q148",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-149",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q149] What does OSBI stand for?",
-    "a": "Open Source Business Intelligence.",
-    "src": "TNPSC Code 434 (2025) Q149",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-150",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q150] Hacking a person's email account and sending vulgar emails to unknown persons to lower their dignity is called?",
-    "a": "Defamation (Cyber defamation).",
-    "src": "TNPSC Code 434 (2025) Q150",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-151",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q151] Under Section 54 of the Factories Act, 1948, no adult worker shall be allowed or required to work in a factory for more than ____ hours in any day.",
-    "a": "9 hours.",
-    "src": "TNPSC Code 434 (2025) Q151",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-152",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q152] Under Section 67 of the Factories Act, 1948, a child who has not completed his ____ year shall not be allowed to work in any factory.",
-    "a": "14th year.",
-    "src": "TNPSC Code 434 (2025) Q152",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-153",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q153] Under which provision of the Payment of Gratuity Act, 1972 shall the interest recovered by the Collector NOT exceed the amount of gratuity payable?",
-    "a": "Section 8, Second Proviso (Sec 8 - proviso 2).",
-    "src": "TNPSC Code 434 (2025) Q153",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-154",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q154] To what extent is the amount of gratuity payable to an employee taxable?",
-    "a": "Over and above the maximum gratuity prescribed by the Act (currently Rs. 20 lakhs u/s 10(10)).",
-    "src": "TNPSC Code 434 (2025) Q154",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-155",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q155] Under EPF Scheme 1952, an employee who withdrew full accumulation on retirement or joins with pay exceeding Rs. 15,000/month is called?",
-    "a": "Excluded employee (Para 2(f) of EPF Scheme, 1952).",
-    "src": "TNPSC Code 434 (2025) Q155",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-156",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q156] Employee's contribution made under the EPF Act, 1952 is eligible for deduction under which section of the Income Tax Act?",
-    "a": "Section 80C.",
-    "src": "TNPSC Code 434 (2025) Q156",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-157",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q157] What is the monthly wage ceiling under the ESI Act, 1948 as per TNPSC 2025 paper (and current Rule 50)?",
-    "a": "Rs. 15,000 (as per TNPSC 2025 key based on older statutory text; note: current notified ESI wage ceiling under Rule 50 is Rs. 21,000/month).",
-    "src": "TNPSC Code 434 (2025) Q157",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-158",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q158] Which items are excluded from 'wages' under Section 2(22) of the ESI Act, 1948?",
-    "a": "All the above: employer contribution to pension/PF, travelling allowance/concession, sum paid to defray special expenses, and gratuity on discharge.",
-    "src": "TNPSC Code 434 (2025) Q158",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-159",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q159] As per Section 2(4) of the Payment of Bonus Act, 1965, what % of Available Surplus is 'Allocable Surplus' for a company (other than a banking company)?",
-    "a": "67% (60% for banking companies and non-corporate employers).",
-    "src": "TNPSC Code 434 (2025) Q159",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-160",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q160] Under Sec 2(5) of Payment of Bonus Act, 1965: (I) For establishments where Central Govt is appropriate govt under ID Act, it is Central Govt. (II) For any other establishment, State Govt.",
-    "a": "Both (I) and (II) are true.",
-    "src": "TNPSC Code 434 (2025) Q160",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-161",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q161] A prospectus issued by any financial institution or bank for one or more issues of securities specified therein is known as?",
-    "a": "Shelf prospectus (Section 31 of Companies Act, 2013).",
-    "src": "TNPSC Code 434 (2025) Q161",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-162",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q162] What does SFIO stand for under the Companies Act, 2013 (Section 211)?",
-    "a": "Serious Fraud Investigation Office.",
-    "src": "TNPSC Code 434 (2025) Q162",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-163",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q163] Under Section 149(3) of the Companies Act, 2013, a director who has stayed in India for at least 182 days during the financial year is called?",
-    "a": "Resident Director.",
-    "src": "TNPSC Code 434 (2025) Q163",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-164",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q164] Under Sec 8 of Minimum Wages Act, 1948, Central Govt appoints Central Advisory Board for: (I) Advising Central & State Govts on fixing/revising minimum wages (II) Coordinating Advisory Boards.",
-    "a": "Both (I) and (II) are true.",
-    "src": "TNPSC Code 434 (2025) Q164",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-165",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q165] Who can be appointed to preside over the Central Advisory Board constituted by the Central Government under the Minimum Wages Act, 1948?",
-    "a": "An independent person appointed by the Central Government (Section 8(2)).",
-    "src": "TNPSC Code 434 (2025) Q165",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-166",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q166] Which method of financing involves a firm selling its trade debts at a discount to a financial institution (management of book debts)?",
-    "a": "Factoring.",
-    "src": "TNPSC Code 434 (2025) Q166",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-167",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q167] When a firm advises its customers to mail their payments to special post office collection centers, what is the system called?",
-    "a": "Lock box system.",
-    "src": "TNPSC Code 434 (2025) Q167",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-168",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q168] Spontaneous financing consists of: (i) Line of credit (ii) Short-term loan (iii) Accounts receivable (iv) Accounts payable.",
-    "a": "(iv) Accounts payable (trade credit and accrued expenses arising naturally from daily operations).",
-    "src": "TNPSC Code 434 (2025) Q168",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-169",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q169] In risk-return trade-off, if a security's Beta value is less than 1, then the security is ____.",
-    "a": "Less risky than the market portfolio (defensive security).",
-    "src": "TNPSC Code 434 (2025) Q169",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-170",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q170] Under portfolio management, which common strategies are applied by passive investors of fixed-income portfolios?",
-    "a": "(1) Buy and hold strategy, (2) Indexation strategy, and (3) Immunization.",
-    "src": "TNPSC Code 434 (2025) Q170",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-171",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q171] Responses to risk include: (a) Risk avoidance (b) Risk reduction (c) Risk transfer.",
-    "a": "All of the above (Risk avoidance, Risk reduction, and Risk transfer).",
-    "src": "TNPSC Code 434 (2025) Q171",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-172",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q172] How can the risk of two securities having different expected returns be compared?",
-    "a": "Co-efficient of variation (Standard Deviation / Expected Return).",
-    "src": "TNPSC Code 434 (2025) Q172",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-173",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q173] Find NPV: Year 0 = -10,000; Year 1 = 5,000 (PVF 0.91); Year 2 = 5,000 (PVF 0.83); Year 3 = 5,000 (PVF 0.75).",
-    "a": "Rs. 2,450 [PV of inflows = 5,000 × (0.91 + 0.83 + 0.75) = Rs. 12,450; NPV = 12,450 - 10,000].",
-    "src": "TNPSC Code 434 (2025) Q173",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-174",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q174] Assertion [A]: NPV method takes interest rate as a known factor. Reason [R]: IRR takes interest rate as an unknown factor.",
-    "a": "Both [A] and [R] are true, but [R] is not the correct explanation of [A].",
-    "src": "TNPSC Code 434 (2025) Q174",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-175",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q175] What is an EBIT-EPS indifference analysis chart used for?",
-    "a": "Examining EPS results for alternative financial plans at varying EBIT levels.",
-    "src": "TNPSC Code 434 (2025) Q175",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-176",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q176] What is the act of buying a security in one market at a lower price and selling it in another market at a higher price called?",
-    "a": "Arbitrage.",
-    "src": "TNPSC Code 434 (2025) Q176",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-177",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q177] According to the ____ approach, an investor arrives at the market price of an equity share by capitalising the set of expected dividend payments.",
-    "a": "Dividend price approach (Dividend Discount Model).",
-    "src": "TNPSC Code 434 (2025) Q177",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-178",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q178] What is the formula to find the cost of redeemable preference shares (Kp) redeemed after n years when issued with flotation cost?",
-    "a": "Kp = [DP + (P - NP)/n] / [(P + NP)/2], where DP = Preference Dividend, P = Redemption Value, NP = Net Proceeds.",
-    "src": "TNPSC Code 434 (2025) Q178",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-179",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q179] Mutual fund beginning NAV = Rs. 20, ending NAV = Rs. 24, income distribution = Rs. 2, capital gain distribution = Rs. 2. Calculate monthly return.",
-    "a": "0.4 (40%) [((24 - 20) + 2 + 2) / 20 = 8 / 20 = 0.4].",
-    "src": "TNPSC Code 434 (2025) Q179",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-180",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q180] What was LIBOR's most commonly quoted rate?",
-    "a": "Three-month, U.S. dollar rate (3-month USD LIBOR).",
-    "src": "TNPSC Code 434 (2025) Q180",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-181",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q181] Which statements are NOT true? (i) Individuals deal in secondary market only (ii) NSE is a PSU (iii) Capital market includes money & forex markets (iv) SEBI protects investors.",
-    "a": "(i), (ii) and (iii) are not true.",
-    "src": "TNPSC Code 434 (2025) Q181",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-182",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q182] What does 'Short selling' refer to?",
-    "a": "Selling shares without owning them (borrowing shares to sell and buying them back later at a lower price).",
-    "src": "TNPSC Code 434 (2025) Q182",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-183",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q183] What does CAGR stand for in investment analysis?",
-    "a": "Compounded Annual Growth Rate.",
-    "src": "TNPSC Code 434 (2025) Q183",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-184",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q184] Gross profit ratio remains the same, but Net profit ratio is declining. What is the most likely reason?",
-    "a": "Increase in other expenses (indirect/operating expenses).",
-    "src": "TNPSC Code 434 (2025) Q184",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-185",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q185] In a Fund Flow Statement, what does 'Fund' denote?",
-    "a": "Current Assets - Current Liabilities (Net Working Capital).",
-    "src": "TNPSC Code 434 (2025) Q185",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-186",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q186] Capital Gearing ratio is the fraction of ____.",
-    "a": "Preference share capital and debentures (fixed-cost bearing funds) to Equity share capital and reserves & surplus.",
-    "src": "TNPSC Code 434 (2025) Q186",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-187",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q187] Calculate the amount at the end of 3rd year when Rs. 1,000 is compounded annually at 10% p.a.",
-    "a": "Rs. 1,331 [1,000 × (1.10)^3].",
-    "src": "TNPSC Code 434 (2025) Q187",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-188",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q188] What is Financial Re-engineering?",
-    "a": "Revisiting the capital structure of the company with a view to recommending the appropriate level of debt and equity.",
-    "src": "TNPSC Code 434 (2025) Q188",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-189",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q189] What is the basic overarching objective of Financial Management?",
-    "a": "Maximisation of shareholders' wealth.",
-    "src": "TNPSC Code 434 (2025) Q189",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-190",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q190] Which risks are systematic/macro risks related to investment: (a) Political risk (b) Regulatory risk (c) Economic risk (d) Dividend risk?",
-    "a": "(a) Political risk, (b) Regulatory risk, and (c) Economic risk.",
-    "src": "TNPSC Code 434 (2025) Q190",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-191",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q191] Correct statements on Value Analysis: (i) Informal/unsystematic (ii) Deals with recoverable costs (iii) Indifferent to value (iv) Phases start with project identification.",
-    "a": "(ii) and (iv) are correct.",
-    "src": "TNPSC Code 434 (2025) Q191",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-192",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q192] A company automated one portion of its manufacturing process using Robotics Industrial Automation Technology. This is an example of?",
-    "a": "Process Innovation (whereas BPR is a complete, end-to-end redesign of workflows).",
-    "src": "TNPSC Code 434 (2025) Q192",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-193",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q193] Activity Based Costing (ABC) is an alternative method of?",
-    "a": "Overhead absorption.",
-    "src": "TNPSC Code 434 (2025) Q193",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-194",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q194] What is the formula for Life Cycle Costing?",
-    "a": "Initial cost + PV of all recurring costs - PV of residual value.",
-    "src": "TNPSC Code 434 (2025) Q194",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-195",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q195] Asset life cycle cost of any item represents costs of its ____.",
-    "a": "Acquisition, operation, maintenance, and disposal (cradle-to-grave).",
-    "src": "TNPSC Code 434 (2025) Q195",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-196",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q196] In Backflush costing, what is the journal entry to record direct labour costs incurred?",
-    "a": "Debit to Conversion Cost (credit to Wages/Accrued Payroll).",
-    "src": "TNPSC Code 434 (2025) Q196",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-197",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q197] ____ refers to the system of cost reduction based on a series of gradual and small improvements rather than drastic changes in manufacturing.",
-    "a": "Kaizen costing.",
-    "src": "TNPSC Code 434 (2025) Q197",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-198",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q198] What is the Throughput formula for a specific product under Theory of Constraints?",
-    "a": "Throughput = Sales revenue from the product - Direct material costs.",
-    "src": "TNPSC Code 434 (2025) Q198",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-199",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q199] Which techniques fit into the framework of Target Costing: (i) Value analysis & value engineering (ii) JIT & TQM (iii) Kaizen (iv) DuPont analysis?",
-    "a": "(i), (ii) and (iii) (Value analysis/engineering, JIT/TQM, and Kaizen).",
-    "src": "TNPSC Code 434 (2025) Q199",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-200",
-    "u": "U7",
-    "pyq": "2025",
-    "q": "[Q200] True/False: (1) Life cycle costing establishes total cost of ownership. (2) Akio Morita is credited with pioneering target costing.",
-    "a": "(1) True and (2) False (Target costing was pioneered by Toyota in Japan in the 1960s, not Akio Morita).",
-    "src": "TNPSC Code 434 (2025) Q200",
-    "url": "https://tnpsc.gov.in"
-  }
+{"id":"p25-101","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q101] According to Kaplan and Norton, which stakeholders among vendors, employees, distributors, customers, stockholders, and society should be represented on the Balanced Scorecard?","a":"Only those that are vital for achieving the company strategy.","src":"TNPSC 2025 PDF — Q101","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-102","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q102] What is the significance of Return on Invested Capital (ROIC) for investors?","a":"It shows how well a company generates profit from the capital provided.","src":"TNPSC 2025 PDF — Q102","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-103","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q103] Choose the odd one out: Profitability of an entity is measured in relation to (1) Sales (2) Valuation of firm (3) Purchase (4) Firm's investment.","a":"(3) In relation to purchase.","src":"TNPSC 2025 PDF — Q103","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-104","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q104] Which of the following is NOT a use of the PDCA (Plan-Do-Check-Act) cycle?","a":"For intermittent improvement (PDCA is meant for continuous improvement).","src":"TNPSC 2025 PDF — Q104","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-105","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q105] Which of the following could be a Threat in SWOT analysis (Changes in technology / Ineffective competitor / Location of business / Lack of marketing expertise)?","a":"Changes in technology (external threat; lack of expertise/location are internal factors).","src":"TNPSC 2025 PDF — Q105","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-106","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q106] How often should a SWOT analysis be performed?","a":"At least once per year.","src":"TNPSC 2025 PDF — Q106","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-107","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q107] Management Information System (MIS) usually does NOT serve managers interested in ____ results.","a":"Day-to-day results (operational day-to-day data is handled by Transaction Processing Systems, TPS).","src":"TNPSC 2025 PDF — Q107","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-108","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q108] Which are the core concepts of Total Quality Management (TQM): (i) Quality control (ii) Quality assurance (iii) Quality design (iv) Quality management?","a":"(i) Quality control, (ii) Quality assurance, and (iv) Quality management.","src":"TNPSC 2025 PDF — Q108","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-109","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q109] In TQM, from whose perspective is the term 'quality' viewed?","a":"Customer.","src":"TNPSC 2025 PDF — Q109","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-110","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q110] Global Benchmarking is an extension of ____ to include benchmarking partners on a global scale.","a":"Strategic benchmarking.","src":"TNPSC 2025 PDF — Q110","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-111","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q111] Key Performance Indicators (KPIs) and Critical Success Factors (CSFs) are of crucial importance and are ____ to each other.","a":"Complementary to each other.","src":"TNPSC 2025 PDF — Q111","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-112","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q112] Which statements are FALSE? (i) KPIs and CSFs denote the same thing (ii) KPIs are critical to business success (iii) KPIs do not measure whether CSFs are working (iv) Number of environmental lawsuits is a social KPI.","a":"(i) and (iii) are false.","src":"TNPSC 2025 PDF — Q112","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-113","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q113] At the novice level of Six Sigma, which belt provides the most basic introduction to the principles and methodologies of the program?","a":"White belt.","src":"TNPSC 2025 PDF — Q113","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-114","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q114] What are the five key drivers/components of Supply Chain Management?","a":"Production, Inventory, Location, Transportation, and Information.","src":"TNPSC 2025 PDF — Q114","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-115","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q115] Which statements about Supply Chain are FALSE? (i) Links are participating companies (ii) Participating companies are supporting companies (iii) Participating & supporting companies are distinct and do not form part of group (iv) Upstream side of material flow is the customer.","a":"(iii) and (iv) only (upstream is supplier side; downstream is customer side).","src":"TNPSC 2025 PDF — Q115","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-116","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q116] Cash receipts from futures and forward contracts (except when held for dealing/trading purposes) are classified under which Cash Flow activity?","a":"Investing activities (AS 3 / Ind AS 7).","src":"TNPSC 2025 PDF — Q116","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-117","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q117] When ratios are calculated from the financial statements of a single year, what is it called?","a":"Vertical analysis (cross-sectional/single-period analysis).","src":"TNPSC 2025 PDF — Q117","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-118","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q118] Equity capital (Rs.10 each) = Rs.10,00,000; 9% Pref capital = Rs.5,00,000; PBT = Rs.4,00,000; Tax rate = 50%. Calculate EPS.","a":"Rs. 1.55 per share (PAT Rs.2,00,000 - Pref Div Rs.45,000 = Rs.1,55,000 / 1,00,000 equity shares).","src":"TNPSC 2025 PDF — Q118","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-119","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q119] What does the Turnover Ratio help management in doing?","a":"Evaluating performance (efficiency of asset/resource utilization).","src":"TNPSC 2025 PDF — Q119","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-120","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q120] In long-run analysis of financial statements, what is the primary stress on?","a":"Stability and accounting potential of the concern (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q120","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-121","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q121] When German psychologist Dr. Hermann Ebbinghaus discovered the learning curve concept (1885), what did he name it?","a":"Forgetting curve.","src":"TNPSC 2025 PDF — Q121","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-122","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q122] Which of the following is NOT a limitation of Learning Curve Analysis?","a":"The analysis of cost to make the product will be affected by the learning curve effect (that is a core application, not a limitation).","src":"TNPSC 2025 PDF — Q122","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-123","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q123] True/False: (1) Disruption of learning curve is possible if crew members are changed. (2) The steeper the learning curve, the faster the decrease in time.","a":"Both (1) and (2) are True.","src":"TNPSC 2025 PDF — Q123","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-124","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q124] Transfer prices based on full cost are appropriate if top management treats the supplying division like a ____.","a":"Cost centre.","src":"TNPSC 2025 PDF — Q124","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-125","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q125] Material and labour (ratio 3:2, VOH nil) rise by 5% and 10% respectively. What % increase in selling price keeps P/V ratio at 20%?","a":"7% (Weighted VC rise = (3×5% + 2×10%)/5 = 7%; to preserve 20% P/V ratio, SP must also rise by 7%).","src":"TNPSC 2025 PDF — Q125","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-126","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q126] In cost-plus pricing (on total cost), what does the mark-up consist of?","a":"Desired Return on Investment.","src":"TNPSC 2025 PDF — Q126","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-127","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q127] Disadvantages of market value transfer price: (1) Market price might be ____ induced by adverse economic conditions. (2) There might be ____ external market.","a":"(1) temporary, (2) imperfect.","src":"TNPSC 2025 PDF — Q127","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-128","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q128] In a Fund Flow Statement, how is an increase in the Share Premium account treated?","a":"Source of funds (brings in long-term funds/working capital).","src":"TNPSC 2025 PDF — Q128","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-129","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q129] Which accounting standard made Cash Flow Statements mandatory w.e.f. 1.4.2001 for listed companies and companies with turnover > Rs. 50 crores?","a":"AS-3 (Revised).","src":"TNPSC 2025 PDF — Q129","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-130","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q130] True/False: (1) Maintaining management accounts is a statutory requirement for all limited companies. (2) All tools of management accounting are concerned with forecast of future.","a":"(1) False and (2) True (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q130","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-131","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q131] Sales Volume Variance: Product A (Budget 600 @ Rs.10, Actual 600 @ Rs.8); Product B (Budget 1000 @ Rs.4, Actual 800 @ Rs.5).","a":"A: Nil; B: Rs. 800 (Adverse) [(800 - 1000) × Rs. 4].","src":"TNPSC 2025 PDF — Q131","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-132","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q132] Calculate Labour Yield Variance: Actual production = 90 units, Standard production = 100 units, Standard wage rate = Rs.10/hr, Standard time = 2 hrs/unit.","a":"Rs. 200 Adverse [(90 - 100) units × Rs. 20 standard labour cost per unit].","src":"TNPSC 2025 PDF — Q132","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-133","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q133] What are the possible causes of an adverse Sales Volume Variance: (A) Unexpected competition (B) Ineffective sales promotion (C) High efficiency supervision of salesmen?","a":"(A) Unexpected competition and (B) Ineffective sales promotion only.","src":"TNPSC 2025 PDF — Q133","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-134","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q134] Batch = 100 pcs; Setup = 64 min; Per piece: Fixing 2 min, Cutting 10 min, Removing 3 min. Allow 10% of total operation time for inspection. Standard labour time?","a":"1,714 minutes [Operation = 100×15 = 1,500 + 10% (150) + Setup 64 = 1,714 min].","src":"TNPSC 2025 PDF — Q134","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-135","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q135] Which are pre-requisites of Inter-firm Comparison: (1) Adoption of uniform costing (2) Responsible organisation (3) Collection of relevant info (4) Methods of collection?","a":"All the above (1, 2, 3, and 4).","src":"TNPSC 2025 PDF — Q135","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-136","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q136] Margin of Safety = 37.5%, P/V ratio = 40%, Fixed Cost = Rs. 5,00,000. Calculate Total Sales.","a":"Rs. 20,00,000 [BEP = 5,00,000/0.40 = 12,50,000; BEP% = 62.5%; Total Sales = 12,50,000 / 0.625].","src":"TNPSC 2025 PDF — Q136","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-137","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q137] Available hours = 2,500. Machine A: 100 units/hr, SP 9, MC 5. Machine B: 150 units/hr, SP 9, MC 6. Which machine is more profitable?","a":"Machine B (Contribution/hr: Machine B = 150 × Rs.3 = Rs.450/hr vs Machine A = 100 × Rs.4 = Rs.400/hr).","src":"TNPSC 2025 PDF — Q137","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-138","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q138] Fixed costs = Rs. 4,00,000; Variable cost = 75% of SP. To earn Rs. 1,00,000 profit from 5,00,000 units, what must the selling price per unit be?","a":"Rs. 4 [Required Sales = (4,00,000 + 1,00,000) / 0.25 = Rs. 20,00,000; SP = 20,00,000 / 5,00,000].","src":"TNPSC 2025 PDF — Q138","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-139","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q139] What is the opportunity cost of making a component part in a factory when there is NO alternative use of the capacity?","a":"Zero.","src":"TNPSC 2025 PDF — Q139","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-140","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q140] At 3,000 units, AC = Rs.4; at 4,000 units, AC = Rs.3.50. BEP = 5,000 units. Find P/V ratio.","a":"37.5% [VC = (14,000-12,000)/1,000 = Rs.2; FC = Rs.6,000; SP at BEP = (6,000 + 10,000)/5,000 = Rs.3.20; P/V = 1.20/3.20].","src":"TNPSC 2025 PDF — Q140","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-141","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q141] Arbitrated transfer price for intra-company transfer is fixed by management in which situation?","a":"When the product contains a secret ingredient not to be disclosed to outsiders (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q141","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-142","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q142] True/False: (1) For a library, the best method of costing is operating costing. (2) Service industries should make use of process costing.","a":"(1) True and (2) False (service industries use operating/service costing).","src":"TNPSC 2025 PDF — Q142","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-143","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q143] ____ refers to the opportunity cost of one unit of a scarce resource for the organisation.","a":"Shadow price.","src":"TNPSC 2025 PDF — Q143","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-144","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q144] March: 1,000 units, semi-variable cost Rs. 10,000. April: 2,000 units, semi-variable cost Rs. 12,000. Calculate monthly fixed cost.","a":"Rs. 8,000 [VC/unit = (12,000 - 10,000)/(2,000 - 1,000) = Rs. 2; FC = 10,000 - 2,000 = Rs. 8,000].","src":"TNPSC 2025 PDF — Q144","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-145","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q145] When the initial trial price of a new product is fixed at a very high level, what is that pricing strategy called?","a":"Skimming price.","src":"TNPSC 2025 PDF — Q145","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-146","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q146] What is the helpline set up by the Ministry of MSME, GoI in 2010 to work as a single-point facility for MSMEs called?","a":"Udyami (Udyami Helpline).","src":"TNPSC 2025 PDF — Q146","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-147","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q147] As per MSMED Act, 2006 (Sec 2(b)), 'appointed day' means the day following immediately after the expiry of ____ days from acceptance/deemed acceptance.","a":"15 days.","src":"TNPSC 2025 PDF — Q147","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-148","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q148] What is the collective name given to software used to infiltrate systems, including spyware, ransomware, and trojans?","a":"Malware.","src":"TNPSC 2025 PDF — Q148","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-149","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q149] What does OSBI stand for?","a":"Open Source Business Intelligence.","src":"TNPSC 2025 PDF — Q149","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-150","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q150] Hacking a person's email account and sending vulgar emails to unknown persons to lower their dignity is called?","a":"Defamation (Cyber defamation).","src":"TNPSC 2025 PDF — Q150","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-151","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q151] Under Section 54 of the Factories Act, 1948, no adult worker shall be allowed or required to work in a factory for more than ____ hours in any day.","a":"9 hours.","src":"TNPSC 2025 PDF — Q151","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-152","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q152] Under Section 67 of the Factories Act, 1948, a child who has not completed his ____ year shall not be allowed to work in any factory.","a":"14th year.","src":"TNPSC 2025 PDF — Q152","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-153","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q153] Under which provision of the Payment of Gratuity Act, 1972 shall the interest recovered by the Collector NOT exceed the amount of gratuity payable?","a":"Section 8, Second Proviso (Sec 8 - proviso 2).","src":"TNPSC 2025 PDF — Q153","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-154","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q154] To what extent is the amount of gratuity payable to an employee taxable?","a":"Over and above the maximum gratuity prescribed by the Act (currently Rs. 20 lakhs u/s 10(10)).","src":"TNPSC 2025 PDF — Q154","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-155","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q155] Under EPF Scheme 1952, an employee who withdrew full accumulation on retirement or joins with pay exceeding Rs. 15,000/month is called?","a":"Excluded employee (Para 2(f) of EPF Scheme, 1952).","src":"TNPSC 2025 PDF — Q155","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-156","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q156] Employee's contribution made under the EPF Act, 1952 is eligible for deduction under which section of the Income Tax Act?","a":"Section 80C.","src":"TNPSC 2025 PDF — Q156","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-157","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q157] What is the monthly wage ceiling under the ESI Act, 1948 as per TNPSC 2025 paper (and current Rule 50)?","a":"Rs. 15,000 (as per TNPSC 2025 key based on older statutory text; current notified ESI wage ceiling under Rule 50 is Rs. 21,000/month).","src":"TNPSC 2025 PDF — Q157","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-158","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q158] Which items are excluded from 'wages' under Section 2(22) of the ESI Act, 1948?","a":"All the above: employer contribution to pension/PF, travelling allowance/concession, sum paid to defray special expenses, and gratuity on discharge.","src":"TNPSC 2025 PDF — Q158","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-159","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q159] As per Section 2(4) of the Payment of Bonus Act, 1965, what % of Available Surplus is 'Allocable Surplus' for a company (other than a banking company)?","a":"67% (60% for banking companies and non-corporate employers).","src":"TNPSC 2025 PDF — Q159","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-160","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q160] Under Sec 2(5) of Payment of Bonus Act, 1965: (I) For establishments where Central Govt is appropriate govt under ID Act, it is Central Govt. (II) For any other establishment, State Govt.","a":"Both (I) and (II) are true.","src":"TNPSC 2025 PDF — Q160","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-161","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q161] A prospectus issued by any financial institution or bank for one or more issues of securities specified therein is known as?","a":"Shelf prospectus (Section 31 of Companies Act, 2013).","src":"TNPSC 2025 PDF — Q161","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-162","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q162] What does SFIO stand for under the Companies Act, 2013 (Section 211)?","a":"Serious Fraud Investigation Office.","src":"TNPSC 2025 PDF — Q162","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-163","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q163] Under Section 149(3) of the Companies Act, 2013, a director who has stayed in India for at least 182 days during the financial year is called?","a":"Resident Director.","src":"TNPSC 2025 PDF — Q163","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-164","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q164] Under Sec 8 of Minimum Wages Act, 1948, Central Govt appoints Central Advisory Board for: (I) Advising Central & State Govts on fixing/revising minimum wages (II) Coordinating Advisory Boards.","a":"Both (I) and (II) are true.","src":"TNPSC 2025 PDF — Q164","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-165","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q165] Who can be appointed to preside over the Central Advisory Board constituted by the Central Government under the Minimum Wages Act, 1948?","a":"An independent person appointed by the Central Government (Section 8(2)).","src":"TNPSC 2025 PDF — Q165","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-166","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q166] Which method of financing involves a firm selling its trade debts at a discount to a financial institution (management of book debts)?","a":"Factoring.","src":"TNPSC 2025 PDF — Q166","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-167","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q167] When a firm advises its customers to mail their payments to special post office collection centers, what is the system called?","a":"Lock box system.","src":"TNPSC 2025 PDF — Q167","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-168","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q168] Spontaneous financing consists of: (i) Line of credit (ii) Short-term loan (iii) Accounts receivable (iv) Accounts payable.","a":"(iv) Accounts payable (trade credit and accrued expenses arising naturally from daily operations).","src":"TNPSC 2025 PDF — Q168","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-169","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q169] In risk-return trade-off, if a security's Beta value is less than 1, then the security is ____.","a":"Less risky than the market portfolio (defensive security).","src":"TNPSC 2025 PDF — Q169","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-170","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q170] Under portfolio management, which common strategies are applied by passive investors of fixed-income portfolios?","a":"(1) Buy and hold strategy, (2) Indexation strategy, and (3) Immunization.","src":"TNPSC 2025 PDF — Q170","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-171","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q171] Responses to risk include: (a) Risk avoidance (b) Risk reduction (c) Risk transfer.","a":"All of the above (Risk avoidance, Risk reduction, and Risk transfer).","src":"TNPSC 2025 PDF — Q171","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-172","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q172] How can the risk of two securities having different expected returns be compared?","a":"Co-efficient of variation (Standard Deviation / Expected Return).","src":"TNPSC 2025 PDF — Q172","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-173","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q173] Find NPV: Year 0 = -10,000; Year 1 = 5,000 (PVF 0.91); Year 2 = 5,000 (PVF 0.83); Year 3 = 5,000 (PVF 0.75).","a":"Rs. 2,450 [PV of inflows = 5,000 × (0.91 + 0.83 + 0.75) = Rs. 12,450; NPV = 12,450 - 10,000].","src":"TNPSC 2025 PDF — Q173","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-174","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q174] Assertion [A]: NPV method takes interest rate as a known factor. Reason [R]: IRR takes interest rate as an unknown factor.","a":"Both [A] and [R] are true, but [R] is not the correct explanation of [A].","src":"TNPSC 2025 PDF — Q174","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-175","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q175] What is an EBIT-EPS indifference analysis chart used for?","a":"Examining EPS results for alternative financial plans at varying EBIT levels.","src":"TNPSC 2025 PDF — Q175","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-176","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q176] What is the act of buying a security in one market at a lower price and selling it in another market at a higher price called?","a":"Arbitrage.","src":"TNPSC 2025 PDF — Q176","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-177","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q177] According to the ____ approach, an investor arrives at the market price of an equity share by capitalising the set of expected dividend payments.","a":"Dividend price approach (Dividend Discount Model).","src":"TNPSC 2025 PDF — Q177","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-178","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q178] What is the formula to find the cost of redeemable preference shares (Kp) redeemed after n years when issued with flotation cost?","a":"Kp = [DP + (P - NP)/n] / [(P + NP)/2], where DP = Preference Dividend, P = Redemption Value, NP = Net Proceeds.","src":"TNPSC 2025 PDF — Q178","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-179","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q179] Mutual fund beginning NAV = Rs. 20, ending NAV = Rs. 24, income distribution = Rs. 2, capital gain distribution = Rs. 2. Calculate monthly return.","a":"0.4 (40%) [((24 - 20) + 2 + 2) / 20 = 8 / 20 = 0.4].","src":"TNPSC 2025 PDF — Q179","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-180","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q180] What was LIBOR's most commonly quoted rate?","a":"Three-month, U.S. dollar rate (3-month USD LIBOR).","src":"TNPSC 2025 PDF — Q180","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-181","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q181] Which statements are NOT true? (i) Individuals deal in secondary market only (ii) NSE is a PSU (iii) Capital market includes money & forex markets (iv) SEBI protects investors.","a":"(i), (ii) and (iii) are not true.","src":"TNPSC 2025 PDF — Q181","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-182","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q182] What does 'Short selling' refer to?","a":"Selling shares without owning them (borrowing shares to sell and buying them back later at a lower price).","src":"TNPSC 2025 PDF — Q182","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-183","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q183] What does CAGR stand for in investment analysis?","a":"Compounded Annual Growth Rate.","src":"TNPSC 2025 PDF — Q183","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-184","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q184] Gross profit ratio remains the same, but Net profit ratio is declining. What is the most likely reason?","a":"Increase in other expenses (indirect/operating expenses).","src":"TNPSC 2025 PDF — Q184","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-185","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q185] In a Fund Flow Statement, what does 'Fund' denote?","a":"Current Assets - Current Liabilities (Net Working Capital).","src":"TNPSC 2025 PDF — Q185","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-186","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q186] Capital Gearing ratio is the fraction of ____.","a":"Preference share capital and debentures (fixed-cost bearing funds) to Equity share capital and reserves & surplus.","src":"TNPSC 2025 PDF — Q186","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-187","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q187] Calculate the amount at the end of 3rd year when Rs. 1,000 is compounded annually at 10% p.a.","a":"Rs. 1,331 [1,000 × (1.10)^3].","src":"TNPSC 2025 PDF — Q187","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-188","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q188] What is Financial Re-engineering?","a":"Revisiting the capital structure of the company with a view to recommending the appropriate level of debt and equity.","src":"TNPSC 2025 PDF — Q188","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-189","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q189] What is the basic overarching objective of Financial Management?","a":"Maximisation of shareholders' wealth.","src":"TNPSC 2025 PDF — Q189","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-190","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q190] Which risks are systematic/macro risks related to investment: (a) Political risk (b) Regulatory risk (c) Economic risk (d) Dividend risk?","a":"(a) Political risk, (b) Regulatory risk, and (c) Economic risk.","src":"TNPSC 2025 PDF — Q190","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-191","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q191] Correct statements on Value Analysis: (i) Informal/unsystematic (ii) Deals with recoverable costs (iii) Indifferent to value (iv) Phases start with project identification.","a":"(ii) and (iv) are correct.","src":"TNPSC 2025 PDF — Q191","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-192","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q192] A company automated one portion of its manufacturing process using Robotics Industrial Automation Technology. This is an example of?","a":"Process Innovation (whereas BPR is a complete, end-to-end redesign of workflows).","src":"TNPSC 2025 PDF — Q192","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-193","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q193] Activity Based Costing (ABC) is an alternative method of?","a":"Overhead absorption.","src":"TNPSC 2025 PDF — Q193","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-194","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q194] What is the formula for Life Cycle Costing?","a":"Initial cost + PV of all recurring costs - PV of residual value.","src":"TNPSC 2025 PDF — Q194","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-195","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q195] Asset life cycle cost of any item represents costs of its ____.","a":"Acquisition, operation, maintenance, and disposal (cradle-to-grave).","src":"TNPSC 2025 PDF — Q195","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-196","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q196] In Backflush costing, what is the journal entry to record direct labour costs incurred?","a":"Debit to Conversion Cost (credit to Wages/Accrued Payroll).","src":"TNPSC 2025 PDF — Q196","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-197","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q197] ____ refers to the system of cost reduction based on a series of gradual and small improvements rather than drastic changes in manufacturing.","a":"Kaizen costing.","src":"TNPSC 2025 PDF — Q197","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-198","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q198] What is the Throughput formula for a specific product under Theory of Constraints?","a":"Throughput = Sales revenue from the product - Direct material costs.","src":"TNPSC 2025 PDF — Q198","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-199","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q199] Which techniques fit into the framework of Target Costing: (i) Value analysis & value engineering (ii) JIT & TQM (iii) Kaizen (iv) DuPont analysis?","a":"(i), (ii) and (iii) (Value analysis/engineering, JIT/TQM, and Kaizen).","src":"TNPSC 2025 PDF — Q199","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-200","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q200] True/False: (1) Life cycle costing establishes total cost of ownership. (2) Akio Morita is credited with pioneering target costing.","a":"(1) True and (2) False (Target costing was pioneered by Toyota in Japan in the 1960s, not Akio Morita).","src":"TNPSC 2025 PDF — Q200","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"}
 ]
