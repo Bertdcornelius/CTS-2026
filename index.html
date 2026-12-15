@@ -1,1999 +1,374 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AAO 434 Prep Hub — TNPSC 14/2026</title>
-  <!-- Privacy & Deploy-Ready PWA Meta Tags -->
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#1E3A8A" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AAO 434" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231E3A8A'/%3E%3Ctext x='50' y='62' font-family='system-ui,sans-serif' font-size='40' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E434%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231E3A8A'/%3E%3Ctext x='50' y='62' font-family='system-ui,sans-serif' font-size='40' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E434%3C/text%3E%3C/svg%3E" />
-  <style>
-    /* ==================== DESIGN TOKENS & RESET ==================== */
-    :root {
-      --bg: #F8FAFC;
-      --bg-outer: #E2E8F0;
-      --card: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --primary: #4F46E5;
-      --primary-dark: #1E3A8A;
-      --primary-soft: #EEF2FF;
-      --emerald: #10B981;
-      --emerald-soft: #ECFDF5;
-      --amber: #D97706;
-      --amber-soft: #FFFBEB;
-      --rose: #E11D48;
-      --rose-soft: #FFF1F2;
-      --radius: 14px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-outer);
-      color: var(--ink);
-      line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-
-    @media (max-width: 500px) { body { background: var(--bg); } }
-
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 28px rgba(15, 23, 42, 0.08);
-    }
-
-    /* ==================== STICKY TOP HEADER ==================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: linear-gradient(135deg, #1E3A8A 0%, #4F46E5 100%);
-      color: #FFFFFF;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.22);
-    }
-
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand-badge {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 12px; flex-shrink: 0;
-    }
-    .brand-title { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 10px; opacity: 0.85; white-space: nowrap; }
-
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .pill-btn {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 6px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.16); color: #FFFFFF;
-      font-size: 11px; font-weight: 700; cursor: pointer; min-height: 32px;
-    }
-    .pill-btn:active { transform: scale(0.97); }
-    .pill-xp { background: rgba(16, 185, 129, 0.24); border-color: rgba(16, 185, 129, 0.5); }
-
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14); color: #FFFFFF;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 14px;
-    }
-
-    /* ==================== MAIN CONTENT ==================== */
-    main {
-      flex: 1;
-      padding: 12px 12px 86px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tab-panel { display: none; flex-direction: column; gap: 12px; }
-    .tab-panel.active { display: flex; }
-
-    /* ==================== CARDS & TYPOGRAPHY ==================== */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-title { font-size: 14px; font-weight: 800; color: var(--ink); }
-    .muted { color: var(--muted); font-size: 11px; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-
-    /* ==================== PROGRESS BARS ==================== */
-    .pbar { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-    .pbar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
-    .pbar-fill.emerald { background: var(--emerald); }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
-    .stat-box {
-      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; padding: 8px;
-    }
-    .stat-box.amber { background: var(--amber-soft); border-color: #FDE68A; }
-    .stat-label { font-size: 10px; font-weight: 700; color: var(--muted); }
-    .stat-val { font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 2px; }
-
-    /* ==================== SWITCHERS, CHIPS & INPUTS ==================== */
-    .segmented {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      background: #E2E8F0; padding: 4px; border-radius: 12px;
-    }
-    .seg-btn {
-      border: none; background: transparent; padding: 9px 6px; border-radius: 9px;
-      font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; min-height: 38px;
-    }
-    .seg-btn.active { background: #FFFFFF; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-
-    .chips {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-
-    .chip {
-      flex-shrink: 0; border: 1px solid var(--border); background: #FFFFFF;
-      color: #475569; border-radius: 999px; padding: 7px 12px;
-      font-size: 11px; font-weight: 700; cursor: pointer; min-height: 34px;
-    }
-    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
-    .chip.rose-active { background: var(--rose); color: #FFFFFF; border-color: var(--rose); }
-
-    .input, .select, .textarea {
-      width: 100%; border: 1px solid #CBD5E1; background: #F8FAFC;
-      border-radius: 11px; padding: 10px 12px; font-size: 12px; color: var(--ink);
-      font-family: inherit; outline: none;
-    }
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--primary); background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 11px; padding: 10px 14px;
-      font-size: 12px; font-weight: 700; cursor: pointer; min-height: 44px;
-      font-family: inherit; transition: transform 0.1s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-sm { padding: 7px 11px; font-size: 11px; min-height: 36px; border-radius: 9px; }
-    .btn-primary { background: var(--primary); color: #FFFFFF; }
-    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
-    .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #FECDD3; }
-    .btn-outline { background: #FFFFFF; color: var(--ink); border: 1px solid #CBD5E1; }
-
-    /* ==================== BADGES ==================== */
-    .badge {
-      display: inline-flex; align-items: center; padding: 2px 8px;
-      border-radius: 999px; font-size: 10px; font-weight: 700;
-    }
-    .b-indigo { background: var(--primary-soft); color: var(--primary); }
-    .b-emerald { background: var(--emerald-soft); color: #047857; }
-    .b-amber { background: var(--amber-soft); color: #B45309; border: 1px solid #FDE68A; }
-    .b-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #FECDD3; }
-    .b-slate { background: #F1F5F9; color: #475569; }
-
-    /* ==================== TRACKER ACCORDION ==================== */
-    .unit-card {
-      background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
-    }
-    .unit-card.mastered { border-color: #6EE7B7; }
-    .unit-head {
-      width: 100%; border: none; background: transparent; text-align: left;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; cursor: pointer;
-    }
-    .unit-body { border-top: 1px solid #F1F5F9; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; }
-    .sub-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #F8FAFC; padding: 8px 10px; border-radius: 10px;
-    }
-    .sub-text { font-size: 11.5px; font-weight: 500; color: var(--ink); flex: 1; }
-    .sub-text.done { text-decoration: line-through; color: #94A3B8; }
-    .cycle-btn {
-      flex-shrink: 0; min-width: 78px; min-height: 34px; border-radius: 8px;
-      font-size: 10px; font-weight: 800; cursor: pointer; border: 1px solid #CBD5E1;
-      background: #FFFFFF; color: #475569;
-    }
-    .cycle-btn.st-1 { background: var(--amber-soft); color: #B45309; border-color: #FCD34D; }
-    .cycle-btn.st-2 { background: var(--emerald); color: #FFFFFF; border-color: var(--emerald); }
-
-    /* ==================== CHEATS TABLES ==================== */
-    .cheat-card {
-      background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
-    }
-    .cheat-head {
-      width: 100%; border: none; background: #FFFFFF; padding: 13px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      text-align: left; cursor: pointer;
-    }
-    .cheat-body { border-top: 1px solid #F1F5F9; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .cheat-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .cheat-table th, .cheat-table td {
-      text-align: left; padding: 7px 6px; border-bottom: 1px solid #F1F5F9; vertical-align: top;
-    }
-    .cheat-table th { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 800; background: #F8FAFC; }
-    .cheat-table td:first-child { font-weight: 700; color: var(--primary-dark); width: 32%; }
-
-    /* ==================== DRILL FLASHCARD ==================== */
-    .flashcard {
-      background: #FFFFFF; border: 1.5px solid var(--border);
-      border-radius: 18px; padding: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .flashcard.mistake-ring { border-color: #FDA4AF; }
-    .fc-q { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.5; padding: 6px 0; cursor: pointer; }
-    .fc-ans-box {
-      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
-      padding: 12px; font-size: 12.5px; color: #1E293B; line-height: 1.55;
-    }
-    .verify-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--primary-soft); color: var(--primary);
-      padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* ==================== LINKS LIST ==================== */
-    .link-card {
-      background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 11px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      box-shadow: var(--shadow);
-    }
-    .link-main { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
-    .link-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.35; }
-    .link-actions { display: flex; gap: 4px; flex-shrink: 0; }
-    .mini-icon {
-      width: 34px; height: 34px; border-radius: 8px; border: 1px solid #E2E8F0;
-      background: #F8FAFC; color: #475569; cursor: pointer; font-size: 13px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    /* ==================== PLAN & TIMER ==================== */
-    .slot-btn {
-      width: 100%; text-align: left; background: #FFFFFF; border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 12px; display: flex; align-items: flex-start;
-      gap: 10px; cursor: pointer; box-shadow: var(--shadow);
-    }
-    .slot-btn.checked { border-color: #6EE7B7; background: #F0FDF4; }
-    .chk-box {
-      width: 22px; height: 22px; border-radius: 6px; border: 2px solid #CBD5E1;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 12px; font-weight: 800; margin-top: 2px;
-    }
-    .slot-btn.checked .chk-box { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
-    .timer-digits { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; text-align: center; font-variant-numeric: tabular-nums; margin: 6px 0; }
-
-    /* ==================== BOTTOM 6-TAB NAV ==================== */
-    .bottom-nav {
-      position: fixed; bottom: 0; width: 100%; max-width: 480px; z-index: 30;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .nav-btn {
-      border: none; background: transparent; height: 60px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; color: #64748B; font-size: 10px; font-weight: 700; cursor: pointer;
-      position: relative;
-    }
-    .nav-btn.active { color: var(--primary); }
-    .nav-icon { font-size: 17px; line-height: 1; }
-    .nav-dot {
-      position: absolute; top: 8px; right: 14px; width: 7px; height: 7px;
-      border-radius: 50%; background: var(--rose); display: none;
-    }
-    .nav-dot.show { display: block; }
-
-    /* ==================== MODALS & TOAST ==================== */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: flex-end; justify-content: center; padding: 0;
-    }
-    .modal-backdrop.open { display: flex; }
-    @media (min-width: 500px) { .modal-backdrop { align-items: center; padding: 16px; } }
-    .modal-box {
-      width: 100%; max-width: 480px; background: #FFFFFF;
-      border-radius: 20px 20px 0 0; padding: 18px; max-height: 88vh; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    @media (min-width: 500px) { .modal-box { border-radius: 18px; } }
-    .field-label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; }
-
-    .toast {
-      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
-      background: #0F172A; color: #FFFFFF; padding: 8px 16px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; z-index: 60; opacity: 0; pointer-events: none;
-      transition: opacity 0.2s ease; white-space: nowrap;
-    }
-    .toast.show { opacity: 1; }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-
-    <!-- ==================== STICKY COMPACT TOP BAR ==================== -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">434</div>
-        <div style="min-width:0;">
-          <div class="brand-title">AAO 434 Prep Hub</div>
-          <div class="brand-sub">TNPSC 14/2026 • TNPDCL</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button id="btn-date" class="pill-btn" type="button" title="Edit Exam Target Date">📅 <span id="hdr-days">--d</span></button>
-        <div class="pill-btn pill-xp" title="Daily Streak & XP">🔥<span id="hdr-streak">0</span> ⚡<span id="hdr-xp">0</span></div>
-        <button id="btn-backup" class="icon-btn" type="button" title="Backup / Restore JSON">💾</button>
-      </div>
-    </header>
-
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main>
-
-      <!-- ==================== TAB 1: TRACK ==================== -->
-      <section id="tab-track" class="tab-panel active">
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <div>
-              <div class="muted" style="font-weight:700;text-transform:uppercase;">450-Mark Ranking Readiness</div>
-              <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px;">
-                <span id="stat-total-marks" style="font-size:24px;font-weight:800;color:var(--primary);">0.0</span>
-                <span class="muted" style="font-weight:700;">/ 450m</span>
-                <span id="stat-total-pct" class="badge b-indigo">0%</span>
-              </div>
-            </div>
-            <span class="badge b-emerald">No Neg. Marking</span>
-          </div>
-          <div class="pbar"><div id="stat-total-bar" class="pbar-fill" style="width:0%"></div></div>
-          <div class="grid-3">
-            <div class="stat-box">
-              <div class="stat-label">Paper 2 (300m)</div>
-              <div id="stat-p2" class="stat-val">0 / 300m</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Paper 1 (150m)</div>
-              <div id="stat-p1" class="stat-val">0 / 150m</div>
-            </div>
-            <div class="stat-box amber">
-              <div class="stat-label" style="color:#B45309;">Tamil Qualify</div>
-              <div id="stat-tamil" class="stat-val" style="color:#78350F;">0% (≥60m)</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="segmented" id="paper-switcher">
-          <button class="seg-btn active" data-paper="p2" type="button">Paper 2: Code 434 (300m)</button>
-          <button class="seg-btn" data-paper="p1" type="button">Paper 1: GS, Apt & Tamil</button>
-        </div>
-
-        <div class="chips" id="track-filters">
-          <button class="chip active" data-tf="all" type="button">All</button>
-          <button class="chip" data-tf="high" type="button">High Weight</button>
-          <button class="chip" data-tf="fast" type="button">CMA Fast-Win</button>
-          <button class="chip" data-tf="pending" type="button">Pending Only</button>
-        </div>
-
-        <div id="units-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </section>
-
-      <!-- ==================== TAB 2: CHEATS ==================== -->
-      <section id="tab-cheats" class="tab-panel">
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="row-between">
-            <div>
-              <div class="section-title">Built-In Cheat Sheets</div>
-              <div class="muted">Zero books needed — formulas, limits & sections</div>
-            </div>
-            <span class="badge b-indigo">8 Master Decks</span>
-          </div>
-          <input id="cheat-search" class="input" type="search" placeholder="Search Ind AS 2, 148, Gratuity, E-Way, EVA, BEP, Article..." />
-        </div>
-
-        <div class="chips" id="cheat-filters">
-          <button class="chip active" data-cf="all" type="button">All</button>
-          <button class="chip" data-cf="Ind AS & Accts" type="button">Ind AS & Accts</button>
-          <button class="chip" data-cf="Audit & Law" type="button">Audit & Law</button>
-          <button class="chip" data-cf="Tax & GST" type="button">Tax & GST</button>
-          <button class="chip" data-cf="FM & Valuation" type="button">FM & Valuation</button>
-          <button class="chip" data-cf="Costing & SCM" type="button">Costing & SCM</button>
-          <button class="chip" data-cf="Paper 1 GS/Apt" type="button">Paper 1 GS/Apt</button>
-        </div>
-
-        <div id="cheats-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </section>
-
-      <!-- ==================== TAB 3: DRILL ==================== -->
-      <section id="tab-drill" class="tab-panel">
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <div class="row-wrap">
-              <span class="badge b-amber">🔥 <span id="d-streak">0</span>d</span>
-              <span class="badge b-indigo">⚡ <span id="d-xp">0</span> XP</span>
-              <span class="badge b-rose">🔁 <span id="d-mistakes">0</span> Mistakes</span>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button id="btn-load-deck" class="btn btn-outline btn-sm" type="button">📦 Load Deck</button>
-              <button id="btn-add-card" class="btn btn-primary btn-sm" type="button">+ Card</button>
-            </div>
-          </div>
-          <div class="row-between" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:7px 10px;">
-            <span id="d-bank-stats" class="muted" style="font-weight:700;color:var(--ink);">75 Cards Loaded • 0 External • 0 Custom</span>
-            <button id="btn-clear-extra" class="btn btn-outline btn-sm hidden" style="min-height:26px;padding:3px 8px;font-size:10px;color:var(--rose);border-color:#FECDD3;" type="button">Clear Added</button>
-          </div>
-          <div>
-            <div class="row-between" style="margin-bottom:4px;">
-              <span class="muted" style="font-weight:700;">Daily Goal (15 cards)</span>
-              <span id="d-goal-txt" style="font-size:11px;font-weight:800;color:var(--emerald);">0 / 15</span>
-            </div>
-            <div class="pbar"><div id="d-goal-bar" class="pbar-fill emerald" style="width:0%"></div></div>
-          </div>
-        </div>
-
-        <div class="chips" id="drill-filters">
-          <button class="chip active" data-df="all" type="button">All (<span id="df-allcount">75</span>)</button>
-          <button class="chip" data-df="mistakes" type="button">Mistake Bank (<span id="df-mcount">0</span>)</button>
-          <button class="chip" data-df="pyq" type="button">PYQ Verified</button>
-          <button class="chip" data-df="p2_1_5" type="button">P2: U1–U5</button>
-          <button class="chip" data-df="p2_6_10" type="button">P2: U6–U10</button>
-          <button class="chip" data-df="p1" type="button">Paper 1</button>
-        </div>
-
-        <div id="drill-stage"></div>
-      </section>
-
-      <!-- ==================== TAB 4: LINKS ==================== -->
-      <section id="tab-links" class="tab-panel">
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="row-between">
-            <div>
-              <div class="section-title">Verified Study Vault</div>
-              <div class="muted">31 direct PYQ PDFs, ICAI/ICMAI & YouTube marathons</div>
-            </div>
-            <button id="btn-add-link" class="btn btn-primary btn-sm" type="button">+ Add Link</button>
-          </div>
-          <input id="link-search" class="input" type="search" placeholder="Search PYQ PDF, Ind AS 2, GST, Costing, Aptitude..." />
-        </div>
-
-        <div class="chips" id="link-filters">
-          <button class="chip active" data-lf="all" type="button">All</button>
-          <button class="chip" data-lf="TNPSC PYQ PDFs" type="button">TNPSC PYQ PDFs</button>
-          <button class="chip" data-lf="Ind AS & ICAI/ICMAI" type="button">Ind AS & ICAI/ICMAI</button>
-          <button class="chip" data-lf="YouTube Marathons" type="button">YouTube Marathons</button>
-          <button class="chip" data-lf="Paper 1" type="button">Paper 1</button>
-          <button class="chip" data-lf="Custom" type="button">Custom</button>
-        </div>
-
-        <div id="links-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-      </section>
-
-      <!-- ==================== TAB 5: PLAN ==================== -->
-      <section id="tab-plan" class="tab-panel">
-        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <div>
-              <div class="section-title">Working Father Daily Plan</div>
-              <div class="muted">Zero wasted minutes — morning, commute & night</div>
-            </div>
-            <button id="btn-reset-day" class="btn btn-outline btn-sm" type="button">Reset Day</button>
-          </div>
-          <div class="segmented" id="day-switcher">
-            <button class="seg-btn active" data-day="weekday" type="button">Weekday (2.5–3 hrs)</button>
-            <button class="seg-btn" data-day="weekend" type="button">Weekend (5–6 hrs)</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="pbar" style="flex:1;"><div id="plan-bar" class="pbar-fill emerald" style="width:0%"></div></div>
-            <span id="plan-txt" style="font-size:11px;font-weight:800;color:var(--muted);">0/3</span>
-          </div>
-        </div>
-
-        <div id="plan-slots" style="display:flex;flex-direction:column;gap:8px;"></div>
-
-        <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;">
-          <div class="row-between">
-            <span class="muted" style="font-weight:800;text-transform:uppercase;">Focus Timer</span>
-            <div style="display:flex;gap:6px;">
-              <button class="chip timer-preset active" data-min="25" type="button">25m</button>
-              <button class="chip timer-preset" data-min="45" type="button">45m</button>
-              <button class="chip timer-preset" data-min="60" type="button">60m</button>
-            </div>
-          </div>
-          <div id="timer-display" class="timer-digits">25:00</div>
-          <div class="pbar"><div id="timer-bar" class="pbar-fill" style="width:100%"></div></div>
-          <div style="display:flex;justify-content:center;gap:8px;">
-            <button id="timer-toggle" class="btn btn-primary" style="min-width:120px;" type="button">Start</button>
-            <button id="timer-reset" class="btn btn-outline" type="button">Reset</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 6: GUIDE ==================== -->
-      <section id="tab-guide" class="tab-panel">
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="row-between">
-            <div class="section-title">1. Realistic Exam Date Gap Analysis</div>
-            <span class="badge b-indigo">75–88 Days</span>
-          </div>
-          <table class="cheat-table">
-            <thead><tr><th>TNPSC CTSE Notification</th><th>Notif → Exam</th><th>Gap</th></tr></thead>
-            <tbody>
-              <tr><td>Notif 09/2024</td><td>26 Jul 24 → 14 Oct 24</td><td><strong>80 days</strong></td></tr>
-              <tr><td>Notif 09/2025</td><td>21 May 25 → 04 Aug 25</td><td><strong>75 days</strong></td></tr>
-              <tr><td>Notif 19/2025</td><td>22 Dec 25 → 07 Mar 26</td><td><strong>75 days</strong></td></tr>
-              <tr><td>Notif 04/2026</td><td>20 May 26 → 16 Aug 26</td><td><strong>88 days</strong></td></tr>
-            </tbody>
-          </table>
-          <div style="background:var(--amber-soft);border:1px solid #FDE68A;border-radius:10px;padding:10px;font-size:11.5px;color:#78350F;">
-            <strong>Target for 14/2026 (Dec 4, 2026):</strong> Exam window is <strong>Feb 17 – Mar 2, 2027</strong>. Default countdown is locked to <strong>Feb 20, 2027</strong>.
-          </div>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="section-title">2. 450-Mark Cut-Off Strategy (3 Vacancies)</div>
-          <div class="grid-2">
-            <div class="stat-box" style="background:var(--primary-soft);border-color:#C7D2FE;">
-              <div class="stat-label" style="color:var(--primary);">Paper 2 Target</div>
-              <div class="stat-val" style="font-size:15px;">250+ / 300m</div>
-              <div class="muted">167+ / 200 Qs (CBT)</div>
-            </div>
-            <div class="stat-box" style="background:var(--emerald-soft);border-color:#A7F3D0;">
-              <div class="stat-label" style="color:#047857;">Paper 1 Target</div>
-              <div class="stat-val" style="font-size:15px;">115+ / 150m</div>
-              <div class="muted">77+ / 100 Qs (OMR)</div>
-            </div>
-          </div>
-          <ul style="padding-left:16px;font-size:12px;color:#334155;display:flex;flex-direction:column;gap:5px;">
-            <li><strong>Safe Combined Target:</strong> <strong>365+ / 450</strong> to beat the 3-vacancy TNPDCL cut-off.</li>
-            <li><strong>Tamil Eligibility Gate (Part A):</strong> Must score <strong>≥60 / 150 (40%)</strong> or Paper 2 is NOT evaluated.</li>
-            <li><strong>Zero Negative Marking:</strong> Attempt 100% of questions in both papers.</li>
-          </ul>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="section-title">3. 9-Week No-Fluff Sprint (CMA Comeback)</div>
-          <div style="display:flex;flex-direction:column;gap:7px;font-size:11.5px;">
-            <div style="padding:9px;border-radius:10px;background:var(--primary-soft);border:1px solid #C7D2FE;">
-              <strong>Weeks 1–3 (Core Heavyweights — 135m):</strong> Paper 2 Units I (Ind AS/Accts), II (Auditing), IV (Tax & GST) + Paper 1 Aptitude (25 Qs) & Tamil Part A qualifying check.
-            </div>
-            <div style="padding:9px;border-radius:10px;background:var(--amber-soft);border:1px solid #FDE68A;">
-              <strong>Weeks 4–6 (FM, Laws & High-Weight GS — 112.5m):</strong> Paper 2 Units III (FM), V (Labour/Co. Law), VI & VIII (Marginal/Variance) + Paper 1 Polity, TN Unit 8 & Unit 9.
-            </div>
-            <div style="padding:9px;border-radius:10px;background:var(--emerald-soft);border:1px solid #A7F3D0;">
-              <strong>Weeks 7–8 (CMA Fast-Win + 4 Official PYQ PDFs):</strong> Paper 2 Units VII, IX, X (52.5m) + Paper 1 History/Eco/Science + solve all 4 official 2024–2026 Code 434 PYQ PDFs.
-            </div>
-            <div style="padding:9px;border-radius:10px;background:#F1F5F9;border:1px solid #CBD5E1;">
-              <strong>Week 9 (Peak Revision):</strong> Zero out your Mistake Bank in the Drill tab + memorize every table in the Cheats tab + 2 full 450-mark timed mocks.
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div class="row-between">
-            <div class="section-title">4. Host on Vercel / GitHub Pages & Add 1,000 Cards</div>
-            <span class="badge b-emerald">PWA Ready</span>
-          </div>
-          <ol style="padding-left:16px;font-size:11.5px;color:#334155;display:flex;flex-direction:column;gap:5px;">
-            <li><strong>Deploy in 2 mins:</strong> Push this <code>index.html</code> to a private GitHub repo and connect to <strong>Vercel</strong> (or enable <strong>GitHub Pages</strong>). Search engines are blocked via <code>noindex</code>.</li>
-            <li><strong>Pin to Phone:</strong> Open the HTTPS link in Chrome (Android) or Safari (iOS) → tap <strong>Add to Home Screen</strong> for a full-screen offline-capable app with reliable storage.</li>
-            <li><strong>Auto-Load 1,000 Cards:</strong> Create a <code>decks/</code> folder next to <code>index.html</code> with an <code>index.json</code> file (e.g. <code>["pyq-2025.json","unit1.json"]</code>). The app auto-fetches & deduplicates them on startup.</li>
-            <li><strong>Instant Local Import:</strong> Or tap <strong>📦 Load Deck</strong> in the Drill tab to upload <code>.json</code> files directly from your phone or paste a raw GitHub URL.</li>
-          </ol>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ==================== FIXED 6-TAB BOTTOM NAVIGATION ==================== -->
-    <nav class="bottom-nav" aria-label="Main Navigation">
-      <button class="nav-btn active" data-tab="track" type="button"><span class="nav-icon">📊</span><span>Track</span></button>
-      <button class="nav-btn" data-tab="cheats" type="button"><span class="nav-icon">📑</span><span>Cheats</span></button>
-      <button class="nav-btn" data-tab="drill" type="button"><span class="nav-icon">⚡</span><span>Drill</span><span id="nav-dot" class="nav-dot"></span></button>
-      <button class="nav-btn" data-tab="links" type="button"><span class="nav-icon">🔗</span><span>Links</span></button>
-      <button class="nav-btn" data-tab="plan" type="button"><span class="nav-icon">⏱️</span><span>Plan</span></button>
-      <button class="nav-btn" data-tab="guide" type="button"><span class="nav-icon">🧭</span><span>Guide</span></button>
-    </nav>
-  </div>
-
-  <!-- ==================== MODALS ==================== -->
-  <!-- 1. Exam Date Modal -->
-  <div id="modal-date" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="row-between"><div class="section-title">Set Exam Target Date</div><button class="mini-icon" data-close="modal-date" type="button">✕</button></div>
-      <input id="inp-date" class="input" type="date" />
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn btn-outline btn-sm" data-close="modal-date" type="button">Cancel</button>
-        <button id="save-date" class="btn btn-primary btn-sm" type="button">Save Date</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Backup / Restore Modal -->
-  <div id="modal-backup" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="row-between"><div class="section-title">Backup & Restore (JSON)</div><button class="mini-icon" data-close="modal-backup" type="button">✕</button></div>
-      <p class="muted" style="font-size:12px;">Export your progress, notes, Mistake Bank, XP, custom cards, and custom links to a JSON file, or restore from a previous backup.</p>
-      <div class="grid-2">
-        <button id="btn-export" class="btn btn-primary" type="button">Export JSON</button>
-        <label class="btn btn-outline" style="cursor:pointer;">
-          Import JSON
-          <input id="inp-import" type="file" accept="application/json" class="hidden" />
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Add Flashcard Modal -->
-  <div id="modal-card" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="row-between"><div class="section-title">Add Custom Flashcard</div><button class="mini-icon" data-close="modal-card" type="button">✕</button></div>
-      <form id="form-card" style="display:flex;flex-direction:column;gap:10px;">
-        <div>
-          <label class="field-label">Deck Category</label>
-          <select id="fc-cat" class="select">
-            <option value="p2_1_5">Paper 2: Units I–V</option>
-            <option value="p2_6_10">Paper 2: Units VI–X</option>
-            <option value="p1">Paper 1: GS, Aptitude & Tamil</option>
-          </select>
-        </div>
-        <div><label class="field-label">Question</label><textarea id="fc-q" class="textarea" rows="2" required placeholder="e.g., What is the gratuity ceiling?"></textarea></div>
-        <div><label class="field-label">Answer</label><textarea id="fc-a" class="textarea" rows="2" required placeholder="e.g., Rs. 20 Lakh"></textarea></div>
-        <div><label class="field-label">Short Explanation (Optional)</label><input id="fc-e" class="input" type="text" placeholder="Formula or section reference" /></div>
-        <div class="grid-2">
-          <div><label class="field-label">Source Label</label><input id="fc-sl" class="input" type="text" placeholder="e.g., ICAI Ind AS 2" /></div>
-          <div><label class="field-label">Source URL (Optional)</label><input id="fc-su" class="input" type="url" placeholder="https://..." /></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button class="btn btn-outline btn-sm" data-close="modal-card" type="button">Cancel</button>
-          <button class="btn btn-primary btn-sm" type="submit">Save Card</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. Load Deck Modal (Upload JSON / Fetch URL / Bulk Paste) -->
-  <div id="modal-deck" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="row-between"><div class="section-title">📦 Load External Deck (500–1,000+ Cards)</div><button class="mini-icon" data-close="modal-deck" type="button">✕</button></div>
-
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;">
-        <div style="font-size:11.5px;font-weight:800;color:var(--primary-dark);">1. Upload .json File(s) from Device</div>
-        <div class="muted">Select one or multiple JSON deck files at once. Duplicates are auto-skipped.</div>
-        <label class="btn btn-primary btn-sm" style="cursor:pointer;width:100%;">
-          Choose .json File(s)
-          <input id="deck-file-input" type="file" accept=".json,application/json" multiple class="hidden" />
-        </label>
-      </div>
-
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;">
-        <div style="font-size:11.5px;font-weight:800;color:var(--primary-dark);">2. Fetch Deck from URL (GitHub Raw / Vercel)</div>
-        <div style="display:flex;gap:6px;">
-          <input id="deck-url-input" class="input" type="url" placeholder="https://raw.githubusercontent.com/.../deck.json" />
-          <button id="btn-fetch-deck" class="btn btn-primary btn-sm" type="button">Fetch</button>
-        </div>
-      </div>
-
-      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;">
-        <div class="row-between">
-          <div style="font-size:11.5px;font-weight:800;color:var(--primary-dark);">3. Bulk Paste (JSON Array or TSV)</div>
-          <button id="btn-copy-schema" class="btn btn-outline btn-sm" style="min-height:28px;padding:4px 8px;font-size:10px;" type="button">Copy JSON Schema</button>
-        </div>
-        <textarea id="bulk-input" class="textarea" rows="4" placeholder='[{"id":"u1-01","cat":"Unit I: Accounting","q":"Question...","a":"Answer...","src":"ICAI Ind AS 2","url":"https://...","pyq":"PYQ 2025"}]'></textarea>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button class="btn btn-outline btn-sm" data-close="modal-deck" type="button">Close</button>
-          <button id="btn-run-bulk" class="btn btn-emerald btn-sm" type="button">Import Pasted Cards</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Add / Edit Link Modal -->
-  <div id="modal-link" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="row-between"><div id="ml-title" class="section-title">Add Study Link</div><button class="mini-icon" data-close="modal-link" type="button">✕</button></div>
-      <form id="form-link" style="display:flex;flex-direction:column;gap:10px;">
-        <input id="lk-id" type="hidden" />
-        <div><label class="field-label">Title</label><input id="lk-title" class="input" type="text" required placeholder="e.g., Ind AS 115 Notes PDF" /></div>
-        <div><label class="field-label">URL</label><input id="lk-url" class="input" type="url" required placeholder="https://..." /></div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label">Category</label>
-            <select id="lk-cat" class="select">
-              <option value="Custom">Custom</option>
-              <option value="TNPSC PYQ PDFs">TNPSC PYQ PDFs</option>
-              <option value="Ind AS & ICAI/ICMAI">Ind AS & ICAI/ICMAI</option>
-              <option value="YouTube Marathons">YouTube Marathons</option>
-              <option value="Paper 1">Paper 1</option>
-            </select>
-          </div>
-          <div><label class="field-label">Tag</label><input id="lk-tag" class="input" type="text" placeholder="e.g., Unit I" /></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button class="btn btn-outline btn-sm" data-close="modal-link" type="button">Cancel</button>
-          <button class="btn btn-primary btn-sm" type="submit">Save Link</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="toast">Saved</div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      // Dynamic Blob PWA Manifest for clean "Add to Home Screen" on Android/iOS
-      (function injectManifest() {
-        try {
-          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231E3A8A'/%3E%3Ctext x='96' y='118' font-family='system-ui,sans-serif' font-size='76' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E434%3C/text%3E%3C/svg%3E";
-          const manifest = {
-            name: 'AAO 434 Prep Hub — TNPSC 14/2026',
-            short_name: 'AAO 434',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#F8FAFC',
-            theme_color: '#1E3A8A',
-            icons: [{ src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
-          };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = URL.createObjectURL(blob);
-          document.head.appendChild(link);
-        } catch (e) { /* ignore */ }
-      })();
-
+<!-- ... existing code ... -->
       // =========================================================================
-      // VERIFIED URL CONSTANTS (STRICTLY FROM USER-VERIFIED LIST)
+      // 3. CHEAT SHEETS (INCLUDING ALL IND AS & SCENARIO-BASED APTITUDE / GS)
       // =========================================================================
-      const U = {
-        PYQ_SEP26: 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf',
-        PYQ_MAR26: 'https://www.tnpsc.gov.in/Tentative/Document/Financial_and_Cost_Accountancy_434.pdf',
-        PYQ_2025:  'https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf',
-        PYQ_NOV24: 'https://tnpsc.gov.in/Tentative/Document/12_2024_Financial%20and%20Cost%20Accountancy_434.pdf',
-        SYLLABUS:  'https://tnpsc.gov.in/static_pdf/syllabus/FINANCIAL&COST_ACCOUNTANCY_PG_STD-434.pdf',
-        ICAI_FR:   'https://www.icai.org/post/19165',
-        INDAS16:   'https://live.icai.org/bos/vcc-2nd-batch-recorded-lectures/pdf/Ind%20AS%2016_PPT.pdf',
-        INDAS_CMP: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i',
-        INDAS115:  'https://www.icai.org/post/educational-material-on-indian-accounting-standard-ind-as-115-revenue-from-contracts-with-customers-17-08-2018',
-        ICMAI_FMQ: 'https://icmai.in/ClntStudents/MCQBankPaper',
-        ICMAI_IMQ: 'https://icmai.in/ClntStudents/MCQBankPaper/3',
-        ICMAI_SM:  'https://icmai.in/ClntStudents/StudyMaterials',
-        CBIC_EWB:  'https://cbic-gst.gov.in/ewaybill-rules.html',
-        CBIC_C64:  'https://cbic-gst.gov.in/pdf/Circular_64_38_Eway_Bill.pdf',
-        YT_IND2_1: 'https://www.youtube.com/watch?v=WLDYtX0G_sY',
-        YT_IND2_2: 'https://www.youtube.com/watch?v=AlUQKFJBWSU',
-        YT_IND2_3: 'https://www.youtube.com/watch?v=pQNOQuP4vRI',
-        YT_IND115: 'https://www.youtube.com/watch?v=goU3Rp-7YKc',
-        YT_STD1:   'https://www.youtube.com/watch?v=4gX0a5-4poY',
-        YT_STD2:   'https://www.youtube.com/watch?v=j8VGjmG4w8A',
-        YT_GST1:   'https://www.youtube.com/watch?v=uvYBMpmYWS0',
-        YT_GST2:   'https://www.youtube.com/watch?v=3M9SM3jXKzI',
-        YT_GST3:   'https://www.youtube.com/watch?v=cnXW1Nb3SRc',
-        YT_DT1:    'https://www.youtube.com/watch?v=d22SJxGFkws',
-        YT_DT2:    'https://www.youtube.com/watch?v=QIlRGeTitFs',
-        YT_AUD:    'https://www.youtube.com/watch?v=6-DgX4ifAvs',
-        YT_LAW:    'https://www.youtube.com/watch?v=x49vwjG0qNU',
-        YT_CAPB:   'https://www.youtube.com/watch?v=kc2eoMNNaLg',
-        YT_DERIV:  'https://www.youtube.com/watch?v=WzoOHm86KhE',
-        YT_APT1:   'https://www.youtube.com/watch?v=pDA1TV085Ps',
-        YT_APT2:   'https://www.youtube.com/watch?v=c1QI1G0QYLA'
-      };
-
-      // =========================================================================
-      // 1. SYLLABUS DATA (PAPER 2: 300m + PAPER 1: 150m RANKING + TAMIL QUAL)
-      // =========================================================================
-      const SYLLABUS = [
-        { id:'p2_u1', paper:'p2', rank:true, high:true, fast:false, code:'Unit I', title:'Accounting', qs:30, marks:45, subs:[
-          'AS & Ind AS (2, 10, 16, 20, 21, 23, 37, 38, 115)',
-          'Schedule III (Companies Act 2013) & Cash Flow Statement',
-          'Banking, Electricity & Insurance Company Accounts',
-          'Accounting for Cooperative Societies',
-          'Branch (incl. Foreign) & Departmental Accounts',
-          'NPO & Incomplete Records',
-          'Computerized Accounting System (ERP, RBAC, CRM)'
-        ]},
-        { id:'p2_u2', paper:'p2', rank:true, high:true, fast:false, code:'Unit II', title:'Auditing', qs:30, marks:45, subs:[
-          'Nature, Scope, Engagement, Programme, Working Papers & Evidence',
-          'Internal Check, Internal Control & Internal Audit',
-          'Companies Act Reporting (Sec 139, 141, 143; Report vs Certificate)',
-          'Cost Audit (Sec 148: CRA-1 to CRA-4) & Secretarial Audit (Sec 204)',
-          'Auditing of Education, Hospitals, Co-ops & Trusts'
-        ]},
-        { id:'p2_u3', paper:'p2', rank:true, high:true, fast:true, code:'Unit III', title:'Financial Management', qs:25, marks:37.5, subs:[
-          'Sources of Funds, Capital & Money Markets',
-          'Financial Analysis (Ratios, Funds Flow, Cash Flow)',
-          'Cost of Capital (CAPM/Gordon/WACC), Capital Structure & Leverages',
-          'Working Capital Mgmt (EOQ, Cash, Receivables, Payables)',
-          'Capital Budgeting (NPV, IRR, PI)',
-          'Risk Mgmt (VaR), Capital Adequacy & NPA Norms in NBFCs'
-        ]},
-        { id:'p2_u4', paper:'p2', rank:true, high:true, fast:false, code:'Unit IV', title:'Taxation (Direct & Indirect)', qs:30, marks:45, subs:[
-          'Direct Tax: Residential Status, 5 Heads & Total Income',
-          'TDS/TCS, Advance Tax, ICDS Basics, Tax Audit (44AB) & Penalties',
-          'Taxation of Govt Undertakings & Co-op Societies',
-          'Customs Law & Canons of Taxation',
-          'GST Core: Supply, Registration, Time/Value/Place of Supply',
-          'GST Compliance: E-Invoicing, E-Way Bill, ITC (17(5)), RCM & Penalties'
-        ]},
-        { id:'p2_u5', paper:'p2', rank:true, high:false, fast:false, code:'Unit V', title:'Commercial, Industrial & Company Law', qs:20, marks:30, subs:[
-          'MSMED Act 2006 & Cyber Security / Data Protection Laws',
-          'Factories Act 1948 & Payment of Gratuity Act 1972',
-          'EPF Act 1952, ESI Act 1948, Bonus Act 1965 & Min Wages Act 1948',
-          'Companies Act 2013 (Formation, Directors, Loans/Deposits, CSR 135)',
-          'Salient Features of Insolvency & Bankruptcy Code (IBC 2016)'
-        ]},
-        { id:'p2_u6', paper:'p2', rank:true, high:false, fast:true, code:'Unit VI', title:'Management Accounting', qs:15, marks:22.5, subs:[
-          'Management vs Cost Accounting & Decision Tools',
-          'Analysis & Interpretation of Financial Statements (Horizontal/Vertical)',
-          'Learning Curve Concepts & Applications'
-        ]},
-        { id:'p2_u7', paper:'p2', rank:true, high:false, fast:true, code:'Unit VII', title:'Cost Management', qs:10, marks:15, subs:[
-          'Life Cycle, Target & Kaizen Costing',
-          'Value Analysis/Engineering, Throughput Costing & BPR',
-          'Backflush Costing & Activity Based Costing (ABC)'
-        ]},
-        { id:'p2_u8', paper:'p2', rank:true, high:false, fast:true, code:'Unit VIII', title:'Decision Making Techniques', qs:15, marks:22.5, subs:[
-          'Marginal Costing, CVP Analysis, BEP & Margin of Safety',
-          'Make/Buy, Special Orders & Limiting Factor Decisions',
-          'Pricing, Transfer Pricing & Service Sector Costing',
-          'Variance Analysis (Material, Labour, Overheads, Sales/Profit)'
-        ]},
-        { id:'p2_u9', paper:'p2', rank:true, high:false, fast:true, code:'Unit IX', title:'Performance Evaluation & Improvement', qs:15, marks:22.5, subs:[
-          'Balanced Scorecard, Supply Chain Mgmt (ATP) & KPIs (ROI, EVA)',
-          'Benchmarking, Six Sigma (DMAIC), SQC & PDCA',
-          'MIS, TPM, TQM, SWOT & Profitability Analysis'
-        ]},
-        { id:'p2_u10', paper:'p2', rank:true, high:false, fast:true, code:'Unit X', title:'Business Valuation', qs:10, marks:15, subs:[
-          'Non-DCF & DCF Methods (FCF, NPV, PI, IRR)',
-          'Valuation of Inventory (Retail Method), Investments & Intangibles',
-          'Valuation of Human Resources & Equity'
-        ]},
-
-        // PAPER 1
-        { id:'p1_tamil', paper:'p1', rank:false, high:true, fast:false, code:'Part A (Qualifying)', title:'Tamil Eligibility Test (Min 60/150)', qs:100, marks:150, subs:[
-          'Grammar (Ilakkanam) & Vocabulary',
-          'Writing Skills, Technical Terms & Translation',
-          'Reading Comprehension & Tamil Literature/Scholars'
-        ]},
-        { id:'p1_apt', paper:'p1', rank:true, high:true, fast:true, code:'Part B • Aptitude', title:'Aptitude & Mental Ability', qs:25, marks:37.5, subs:[
-          'Simplification, %, HCF/LCM, Ratio & Proportion',
-          'Simple & Compound Interest, Area/Volume, Time & Work',
-          'Logical Reasoning, Puzzles, Dice, Visual & Number Series'
-        ]},
-        { id:'p1_pol', paper:'p1', rank:true, high:true, fast:false, code:'Part B • Polity', title:'Indian Polity', qs:15, marks:22.5, subs:[
-          'Constitution, Preamble, FR, FD & DPSP',
-          'Union & State Executive, Parliament, Local Bodies & Judiciary',
-          'Constitutional Bodies (CAG, ECI, FC), RTI & Anti-Corruption'
-        ]},
-        { id:'p1_u8', paper:'p1', rank:true, high:true, fast:false, code:'Part B • Unit 8', title:'TN History, Culture & Thirukkural', qs:18, marks:27, subs:[
-          'Sangam Age, Tamil Society & Archaeological Discoveries',
-          'Thirukkural (1330 Couplets, Secular Ethics & Governance)',
-          'Freedom Struggle in TN, Justice Party & Self-Respect Movement'
-        ]},
-        { id:'p1_u9', paper:'p1', rank:true, high:true, fast:false, code:'Part B • Unit 9', title:'TN Development Administration', qs:14, marks:21, subs:[
-          'HDI Indicators, Social Justice & 69% Reservation Policy',
-          'TN Welfare Schemes, Education, Health & e-Governance'
-        ]},
-        { id:'p1_his', paper:'p1', rank:true, high:false, fast:false, code:'Part B • History', title:'Indian History & National Movement', qs:10, marks:15, subs:[
-          'Indus Valley, Guptas, Delhi Sultanate, Mughals & Marathas',
-          'Indian National Movement (1857 to 1947) & Key Leaders'
-        ]},
-        { id:'p1_eco', paper:'p1', rank:true, high:false, fast:true, code:'Part B • Eco/Geo', title:'Indian Economy & Geography', qs:10, marks:15, subs:[
-          'Five-Year Plans, NITI Aayog, RBI, Fiscal Policy & GST Basics',
-          'Indian Monsoon, Rivers, Soils, Minerals & Transport'
-        ]},
-        { id:'p1_sci', paper:'p1', rank:true, high:false, fast:false, code:'Part B • Sci/CA', title:'General Science & Current Affairs', qs:8, marks:12, subs:[
-          'Physics, Chemistry, Biology (Human Body, Diseases, Environment)',
-          'Recent TN & National Current Affairs, Awards & Appointments'
-        ]}
-      ];
-
-      // =========================================================================
-      // 2. BUILT-IN CHEAT SHEETS (8 MASTER DECKS)
-      // =========================================================================
-      const CHEAT_SHEETS = [
+      const CHEATS = [
         {
-          id: 'cs1', cat: 'Ind AS & Accts', title: '1. Ind AS Master Cheat Table (Unit I)',
-          verifyLabel: 'ICAI FR Chapter PDFs', verifyUrl: U.ICAI_FR,
+          id: 'cs0',
+          cat: 'p2_1_5',
+          title: 'Complete Ind AS Directory (All 39 Notified Standards & Exact Titles)',
+          tag: 'Paper 2 • Must-Memorise Match List',
+          srcName: 'ICAI Ind AS Compendium',
+          srcUrl: 'https://www.icai.org/post/compendium-of-indian-accounting-standards-year-2025-26-volume-i',
+          headers: ['Ind AS No.', 'Exact Official Title', 'Exam Status / Note'],
           rows: [
-            ['Ind AS 2 (Inventories)', 'Lower of Cost & NRV; FIFO/Weighted Avg only (LIFO prohibited). Deferred credit beyond normal terms = cash price equivalent; excess = interest expense.'],
-            ['Ind AS 10 (Events After BS)', 'Adjusting (conditions existed at BS date) vs Non-adjusting (disclose if material). Dividends declared AFTER BS date = Non-adjusting.'],
-            ['Ind AS 16 (PPE)', 'Cost vs Revaluation model (for entire class). Major inspection cost capitalized & old carrying amount derecognized. Deferred credit = cash price.'],
-            ['Ind AS 20 (Govt Grants)', 'Income approach ONLY (never credit directly to equity). Asset grant = Deferred Income OR deduct from carrying amount of asset.'],
-            ['Ind AS 21 (Forex)', 'Functional vs Presentation currency. Monetary items translated at closing rate -> P&L. Non-monetary at historical cost -> transaction date rate.'],
-            ['Ind AS 23 (Borrowing Cost)', 'Capitalize for qualifying assets; suspend during extended pause in active dev; cease when substantially ready for intended use/sale.'],
-            ['Ind AS 37 (Provisions)', 'Recognize if: Present obligation + Probable outflow (>50%) + Reliable estimate. Contingent Assets are NEVER recognized.'],
-            ['Ind AS 38 (Intangibles)', 'Research = Expense always. Development = Capitalize ONLY when 6 criteria met. Internally generated goodwill = NEVER recognized.'],
-            ['Ind AS 115 (Revenue)', '5-Step Model: (1) Identify contract -> (2) Performance obligations -> (3) Transaction price -> (4) Allocate -> (5) Recognize on transfer of control.']
+            ['Ind AS 101', 'First-time Adoption of Indian Accounting Standards', 'IFRS 1 equivalent'],
+            ['Ind AS 102', 'Share-based Payment', 'IFRS 2 equivalent'],
+            ['Ind AS 103', 'Business Combinations', 'IFRS 3 equivalent'],
+            ['Ind AS 104', 'Insurance Contracts', 'Superseded by Ind AS 117'],
+            ['Ind AS 105', 'Non-current Assets Held for Sale and Discontinued Operations', 'IFRS 5 equivalent'],
+            ['Ind AS 106', 'Exploration for and Evaluation of Mineral Resources', 'IFRS 6 equivalent'],
+            ['Ind AS 107', 'Financial Instruments: Disclosures', 'IFRS 7 equivalent'],
+            ['Ind AS 108', 'Operating Segments', 'IFRS 8 equivalent'],
+            ['Ind AS 109', 'Financial Instruments', 'IFRS 9 equivalent'],
+            ['Ind AS 110', 'Consolidated Financial Statements', 'IFRS 10 equivalent'],
+            ['Ind AS 111', 'Joint Arrangements', 'IFRS 11 equivalent'],
+            ['Ind AS 112', 'Disclosure of Interests in Other Entities', 'IFRS 12 equivalent'],
+            ['Ind AS 113', 'Fair Value Measurement', 'IFRS 13 equivalent'],
+            ['Ind AS 114', 'Regulatory Deferral Accounts', 'IFRS 14 equivalent'],
+            ['Ind AS 115', 'Revenue from Contracts with Customers', 'Core Syllabus (5-step model)'],
+            ['Ind AS 116', 'Leases', 'Replaced Ind AS 17'],
+            ['Ind AS 117', 'Insurance Contracts', 'Notified by MCA (Aug 2024)'],
+            ['Ind AS 1', 'Presentation of Financial Statements', 'IAS 1 equivalent'],
+            ['Ind AS 2', 'Inventories', 'Core Syllabus (Cost or NRV)'],
+            ['Ind AS 7', 'Statement of Cash Flows', 'IAS 7 equivalent'],
+            ['Ind AS 8', 'Accounting Policies, Changes in Accounting Estimates and Errors', 'IAS 8 equivalent'],
+            ['Ind AS 10', 'Events after the Reporting Period', 'Core Syllabus (Board approval cutoff)'],
+            ['Ind AS 12', 'Income Taxes', 'IAS 12 (Ind AS 11 omitted -> 115)'],
+            ['Ind AS 16', 'Property, Plant and Equipment', 'Core Syllabus (Ind AS 17, 18 omitted)'],
+            ['Ind AS 19', 'Employee Benefits', 'Frequent PYQ (VRS, Gratuity, Bonus)'],
+            ['Ind AS 20', 'Accounting for Government Grants and Disclosure of Government Assistance', 'Core Syllabus'],
+            ['Ind AS 21', 'The Effects of Changes in Foreign Exchange Rates', 'Core Syllabus (Functional currency)'],
+            ['Ind AS 23', 'Borrowing Costs', 'Core Syllabus (Qualifying asset)'],
+            ['Ind AS 24', 'Related Party Disclosures', 'IAS 24 equivalent'],
+            ['Ind AS 27', 'Separate Financial Statements', 'IAS 27 equivalent'],
+            ['Ind AS 28', 'Investments in Associates and Joint Ventures', 'IAS 28 equivalent'],
+            ['Ind AS 29', 'Financial Reporting in Hyperinflationary Economies', 'IAS 29 (Ind AS 30, 31 omitted)'],
+            ['Ind AS 32', 'Financial Instruments: Presentation', 'IAS 32 equivalent'],
+            ['Ind AS 33', 'Earnings per Share', 'Frequent PYQ (Basic & Diluted EPS)'],
+            ['Ind AS 34', 'Interim Financial Reporting', 'Frequent PYQ (Trap: not Impairment)'],
+            ['Ind AS 36', 'Impairment of Assets', 'Frequent PYQ (Recoverable amount)'],
+            ['Ind AS 37', 'Provisions, Contingent Liabilities and Contingent Assets', 'Core Syllabus'],
+            ['Ind AS 38', 'Intangible Assets', 'Core Syllabus (Ind AS 39 omitted)'],
+            ['Ind AS 40', 'Investment Property', 'IAS 40 (Cost model only in India)'],
+            ['Ind AS 41', 'Agriculture', 'IAS 41 (Biological assets)']
+          ]
+        },
+        // ... existing code ...
+        {
+          id: 'cs8',
+          cat: 'p1',
+          title: 'Paper 1 Aptitude: Scenario-to-Formula Decision Matrix (25 Qs)',
+          tag: 'Paper 1 • Which Scenario = Which Formula',
+          srcName: 'TNPSC Syllabus',
+          srcUrl: 'https://www.tnpsc.gov.in',
+          headers: ['When You See This Scenario', 'Use This Exact Formula / Method', 'Exam Trap / Quick Example'],
+          rows: [
+            ['Price rises by x%, keep expenditure unchanged', 'Consumption reduction % = [x / (100 + x)] × 100', '+25% price -> 25/125 = 20% drop (NOT 25%)'],
+            ['Two successive % changes (a% and b%) or area change', 'Net % change = a + b + (ab / 100)', '+20% & -10% -> 20 - 10 - 2 = +8%'],
+            ['Two items sold at SAME SP: one +x% gain, one -x% loss', 'Always Net Loss % = (x / 10)²', 'Same SP +20% & -20% -> 4% Net Loss'],
+            ['MP, Discount d%, and Profit p% given together', 'CP / MP = (100 - d) / (100 + p)', 'Directly links CP & MP without assuming 100'],
+            ['Dishonest dealer uses false weight (gives W_actual for W_true)', 'Profit % = [Error / (W_true - Error)] × 100', 'Gives 800g for 1kg -> 200/800 = 25% profit'],
+            ['SI: Money becomes n times in T1 yrs -> when m times?', 'T2 / T1 = (m - 1) / (n - 1)', 'Doubles in 6 yrs -> triples in 6×(2/1) = 12 yrs'],
+            ['CI: Money becomes n times in T yrs -> when n^k times?', 'Time = k × T years (exponential)', 'Doubles in 6 yrs -> 8× (2³) in 3×6 = 18 yrs'],
+            ['Difference between CI and SI for 2 years given', 'Diff_2 = P × (R / 100)²', 'Fastest way to find P or R in 10 seconds'],
+            ['Difference between CI and SI for 3 years given', 'Diff_3 = P × (R / 100)² × [(300 + R) / 100]', 'Use only for 3-year CI - SI problems'],
+            ['A takes x days, B takes y days -> work together', 'Days = (x × y) / (x + y) [or LCM total units]', 'A=10d, B=15d -> 150/25 = 6 days'],
+            ['Worker A leaves k days BEFORE work finishes', 'Add A’s k days work to Total Work, divide by (A+B)', 'Treats A as working till the final day'],
+            ['Men, Days, Hours, Work comparison (M1, D1, H1, W1)', '(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2', 'Work (W) always goes in denominator'],
+            ['Inlet fills in x hrs, Leak empties in y hrs', 'Net time to fill = (x × y) / (y - x) hrs', 'If y < x, tank empties instead of filling'],
+            ['Equal distance covered at two speeds u and v', 'Average Speed = (2uv) / (u + v)', 'Never use arithmetic mean (u+v)/2'],
+            ['Train crosses pole/man vs platform/bridge of length Lp', 'Pole: Dist = L_train | Bridge: Dist = L_train + Lp', 'Convert km/hr to m/s by multiplying 5/18'],
+            ['Two trains moving Opposite vs Same direction', 'Opposite: S1 + S2 | Same: |S1 - S2|', 'Distance is ALWAYS L1 + L2 in both cases'],
+            ['Boat downstream speed D & upstream speed U given', 'Boat = (D + U) / 2 | Stream = (D - U) / 2', 'D = B + S; U = B - S'],
+            ['Mixture: x litres drawn & replaced n times from V litres', 'Pure liquid left = V × [1 - (x / V)]^n', 'Works for repeated dilution of milk/wine'],
+            ['Wire rebent from Circle (r) into Square (a)', 'Equate Perimeters: 2πr = 4a (Areas differ!)', 'Find a from perimeter, then Area = a²'],
+            ['Sphere/Cylinder melted & recast into n small cones/balls', 'Equate Volumes: V_big = n × V_small', 'π cancels out on both sides'],
+            ['Road of width w outside vs inside rectangle (l × b)', 'Outside = 2w(l + b + 2w) | Inside = 2w(l + b - 2w)', '+2w for outside, -2w for inside'],
+            ['Cylinder, Cone, Hemisphere of SAME radius r & height r', 'Volume Ratio = 3 : 1 : 2', 'Cone (1/3) : Hemisphere (2/3) : Cylinder (1)'],
+            ['Greatest number dividing a,b,c leaving same remainder r', 'HCF(a - r, b - r, c - r)', 'If remainder not given: HCF(|a-b|, |b-c|)'],
+            ['Smallest number divisible by x,y,z leaving remainder r', 'LCM(x, y, z) + r', 'Bells tolling / runners meeting = LCM'],
+            ['2 Dice thrown: probability of getting sum S', 'Favourable = (S - 1) if S ≤ 7; (13 - S) if S > 7', 'Divide favourable count by 36']
           ]
         },
         {
-          id: 'cs2', cat: 'Ind AS & Accts', title: '2. Special Accounts: Banking, Electricity, Co-op & Sch III',
-          verifyLabel: 'TNPSC 2025 PYQ PDF', verifyUrl: U.PYQ_2025,
+          id: 'cs9',
+          cat: 'p1',
+          title: 'Paper 1 GS, Polity & TN Unit 8–9: Scenario-to-Fact Triggers',
+          tag: 'Paper 1 • High-Yield GS Decision Table',
+          srcName: 'TN Samacheer & Constitution',
+          srcUrl: 'https://legislative.gov.in/constitution-of-india/',
+          headers: ['Question Scenario / Clue', 'Exact Article / Act / Fact to Pick', 'Quick Verification Note'],
           rows: [
-            ['Schedule III Divisions', 'Div I = AS companies; Div II = Ind AS companies; Div III = NBFCs (Ind AS).'],
-            ['Banking NPA Income', 'Performing Assets = Accrual basis. Non-Performing Assets (NPA) = Cash basis ONLY.'],
-            ['NPA Classification', 'Sub-standard (≤12 months NPA) -> Doubtful (>12m) -> Loss Asset (uncollectible).'],
-            ['Electricity Contingency Reserve', 'Appropriate min 0.25% (1/4%) to max 0.5% (1/2%) of original cost of fixed assets per year until reserve reaches 5%.'],
-            ['Co-op Society Share Limit', 'Single member (other than registered society) max 20% of share capital or Rs. 1,000 under Co-operative Societies Act.'],
-            ['ERP / Computerized Accts', 'CRM = Customer Relationship Management; RBAC = Role-Based Access Control.']
-          ]
-        },
-        {
-          id: 'cs3', cat: 'Audit & Law', title: '3. Auditing & Companies Act Sections (Unit II)',
-          verifyLabel: 'TNPSC Sep 2026 PYQ PDF', verifyUrl: U.PYQ_SEP26,
-          rows: [
-            ['Sec 139 (Auditor Appt)', '1st Auditor: 30 days by BOD (else 90 days by Members). Rotation: Individual = 1 term of 5 yrs; Firm = 2 terms of 5 yrs (5-yr cooling-off).'],
-            ['Sec 141(3) Disqualifications', 'Body corporate (except LLP), officer/employee, relative holding security >Rs. 1L, indebtedness >Rs. 5L, guarantee >Rs. 1L. Ceiling = 20 audits/partner.'],
-            ['Sec 143 (Fraud Reporting)', 'Fraud ≥ Rs. 1 Crore -> Report to Central Govt in Form ADT-4 (within 2 days to BOD/Audit Comm, 45 days reply, then 15 days to CG).'],
-            ['Sec 148 (Cost Audit)', 'CRA-1: Cost records; CRA-2: Appt within 180 days of FY start; CRA-3: Report within 180 days of FY close; CRA-4: File with CG within 30 days.'],
-            ['Sec 204 (Secretarial Audit)', 'Form MR-3 mandatory for: Listed Co., OR Paid-up ≥ Rs. 50 Cr, OR Turnover ≥ Rs. 250 Cr, OR Borrowings ≥ Rs. 100 Cr.'],
-            ['Key SAs (Standards)', 'SA 200 Overall Obj; SA 230 Documentation (retain 7 yrs); SA 300 Planning (continuous/iterative, NOT discrete); SA 315 Risk; SA 500 Evidence; SA 700/705/706 Report & Emphasis of Matter.']
-          ]
-        },
-        {
-          id: 'cs4', cat: 'Tax & GST', title: '4. Direct Tax & GST Thresholds (Unit IV)',
-          verifyLabel: 'CBIC E-Way Bill Rules', verifyUrl: U.CBIC_EWB,
-          rows: [
-            ['Residential Status (Ind)', 'Resident if in India ≥182 days in PY, OR ≥60 days in PY + ≥365 days in 4 preceding PYs.'],
-            ['Tax Audit (Sec 44AB)', 'Business > Rs. 1 Cr (Rs. 10 Cr if cash receipts & cash payments each ≤5%). Profession > Rs. 50 Lakh.'],
-            ['Key TDS Rates', '194A Interest (10%); 194C Contractor (1% Ind/HUF, 2% Others); 194H Commission (2%); 194I Rent (2% P&M, 10% L&B); 194J Prof (10%) / Tech (2%).'],
-            ['GST Registration', 'Rs. 40L (exclusive supply of goods); Rs. 20L (services/mixed); Rs. 10L (Special Category States).'],
-            ['E-Way Bill & E-Invoicing', 'E-Way Bill: Consignment > Rs. 50,000 (validity: 1 day per 200 km normal cargo). E-Invoicing: AATO > Rs. 5 Cr.'],
-            ['Composition Scheme', 'Turnover up to Rs. 1.5 Cr: 1% Mfr/Trader, 5% Restaurant, 6% Service provider (up to Rs. 50L).'],
-            ['GST Core Sections', 'Sec 9(3) Reverse Charge (RCM); Sec 12/13 Time of Supply (Goods/Services); Sec 17(5) Blocked ITC.']
-          ]
-        },
-        {
-          id: 'cs5', cat: 'Audit & Law', title: '5. Labour, Industrial, MSMED & Company Law Limits (Unit V)',
-          verifyLabel: 'Corp & Other Laws Marathon', verifyUrl: U.YT_LAW,
-          rows: [
-            ['Factories Act 1948', '≥10 workers with power / ≥20 without. Sec 48 Crèche (>30 women); Canteen (>250); Welfare Officer (≥500); Safety Officer (≥1000). Max 48 hrs/wk, 9 hrs/day.'],
-            ['Payment of Gratuity 1972', '≥10 employees; 5 yrs continuous service. Formula: (15/26) × Last Drawn Wages × Completed Yrs. Max ceiling Rs. 20 Lakh.'],
-            ['EPF Act 1952', '≥20 employees; 12% contribution; statutory wage ceiling Rs. 15,000/month.'],
-            ['ESI Act 1948', '≥10 employees; wage ceiling Rs. 21,000/month; Employee 0.75%, Employer 3.25%.'],
-            ['Payment of Bonus 1965', '≥20 employees; eligibility ceiling Rs. 21,000/month; Min Bonus 8.33%, Max 20%.'],
-            ['MSMED Act 2006', 'Micro: Inv ≤1Cr & TO ≤5Cr; Small: Inv ≤10Cr & TO ≤50Cr; Medium: Inv ≤50Cr & TO ≤250Cr. Max buyer payment period = 45 days.'],
-            ['CSR (Sec 135) & IBC 2016', 'CSR: NW ≥500Cr OR TO ≥1000Cr OR NP ≥5Cr -> spend 2% of avg 3-yr NP. IBC: CIRP 180+90=270 days (max 330 days); min default Rs. 1 Cr.']
-          ]
-        },
-        {
-          id: 'cs6', cat: 'FM & Valuation', title: '6. FM & Business Valuation Formulas (Units III & X)',
-          verifyLabel: 'Cap Budgeting Marathon', verifyUrl: U.YT_CAPB,
-          rows: [
-            ['Cost of Equity', 'CAPM: Ke = Rf + β(Rm − Rf). Gordon Model: Ke = (D1 / P0) + g.'],
-            ['Leverages', 'DOL = Contribution / EBIT; DFL = EBIT / EBT; DCL = DOL × DFL = Contribution / EBT.'],
-            ['EOQ & Ratios', 'EOQ = √(2AO / C). Ideal Current Ratio = 2:1; Quick Ratio = 1:1; ICR = EBIT / Interest.'],
-            ['Bond & Yield', 'Current Yield = Annual Coupon / Market Price. Puttable bond = holder can sell back to issuer on designated dates.'],
-            ['FCF & EVA', 'FCF = NOPAT − Net Investment (or OCF − CapEx). EVA = NOPAT − (WACC × Capital Employed).'],
-            ['Capital Budgeting & VaR', 'PI = PV of Inflows / Initial Outlay; IRR = rate where NPV = 0. VaR = max expected loss at given confidence level & horizon.'],
-            ['Goodwill Valuation', 'Goodwill = Purchase Consideration − Fair Value of Net Identifiable Assets acquired.']
-          ]
-        },
-        {
-          id: 'cs7', cat: 'Costing & SCM', title: '7. Costing, Variance & Performance Tools (Units VI–IX)',
-          verifyLabel: 'Std Costing Marathon', verifyUrl: U.YT_STD1,
-          rows: [
-            ['Marginal Costing / CVP', 'P/V Ratio = Contribution / Sales = ΔProfit / ΔSales. BEP (Rs.) = FC / P/V Ratio. MOS = Profit / P/V Ratio.'],
-            ['Material Variances', 'MCV = (SQ×SP) − (AQ×AP); MPV = AQ(SP − AP); MUV = SP(SQ − AQ).'],
-            ['Labour & VOH Variances', 'Labour Mix Variance = SR(RSH − AH). VOH Cost Variance = (Std VOH for actual output − Actual VOH).'],
-            ['Learning Curve & Throughput', 'Y = aX^b (doubling output reduces cumulative avg time by learning %). Throughput Accounting Ratio = Return/Factory Hr ÷ Cost/Factory Hr.'],
-            ['Performance Tools', 'Balanced Scorecard (Financial, Customer, Internal Process, Learning & Growth); Six Sigma (DMAIC, 3.4 DPMO); PDCA (Deming Cycle).'],
-            ['SCM & JIT', 'ATP = Available to Promise. JIT = material arrives only as and when needed; Kanban = pull-system signal card.']
-          ]
-        },
-        {
-          id: 'cs8', cat: 'Paper 1 GS/Apt', title: '8. Paper 1 Quick Reference (Aptitude + Polity + TN Unit 8/9)',
-          verifyLabel: 'TNPSC Aptitude Marathon', verifyUrl: U.YT_APT1,
-          rows: [
-            ['Aptitude Shortcuts', 'HCF × LCM = a × b; CI = P(1+r/100)^n − P; (CI − SI) for 2 yrs = P(r/100)²; Avg Speed = 2xy/(x+y); Work = 1/a + 1/b.'],
-            ['Key Polity Articles', 'Art 14 Equality; 17 Untouchability; 19 Freedoms; 21 Life; 32 Writs; 40 Panchayats; 44 UCC; 76 AG; 110 Money Bill; 148 CAG; 280 FC; 324 ECI; 352/356/360 Emergencies.'],
-            ['TN Unit 8 Milestones', 'Justice Party (1916); Vaikom Satyagraha (1924); Self-Respect Movement (1925, Periyar); Thirukkural = 1330 couplets, 133 chapters, 3 sections.'],
-            ['TN Unit 9 Schemes', 'Mid-Day Meal (Kamarajar, 1956); Nutritious Meal (MGR, 1982); 69% TN Reservation (76th Amendment, 1994, 9th Schedule).']
+            ['Money Bill vs Financial Bill vs Joint Sitting', 'Art 110 (Money) | Art 117 (Fin) | Art 108 (Joint)', 'No Joint Sitting for Money Bill or Const. Amend.'],
+            ['Writ to release illegal detainee vs public office usurper', 'Habeas Corpus (detention) | Quo Warranto (office)', 'Mandamus = public duty; Certiorari = quash order'],
+            ['Emergency: National vs President’s Rule vs Financial', 'Art 352 (National) | Art 356 (State) | Art 360 (Fin)', 'Art 20 & 21 can NEVER be suspended'],
+            ['Panchayat Raj vs Municipalities Constitutional Parts', 'Part IX (73rd Amend, 11th Sch) | Part IXA (74th, 12th)', 'Art 40 DPSP = Village Panchayats'],
+            ['Governor’s Ordinance vs President’s Ordinance', 'Art 213 (Governor) | Art 123 (President)', 'Max validity 6 months + 6 weeks'],
+            ['69% Reservation in Tamil Nadu protected under', 'TN Act 45 of 1994 -> 9th Schedule (76th Amend)', 'BC 26.5%, BCM 3.5%, MBC 20%, SC 15%, SCA 3%, ST 1%'],
+            ['Justice Party -> Self-Respect -> Dravidar Kazhagam', '1916 (SILF) -> 1925 (Periyar) -> 1944 (Salem Conf)', 'First communal GO issued in 1921'],
+            ['Thirukkural: Virtue, Wealth, Love & Chapter Count', 'Aram (38) + Porul (70) + Inbam (25) = 133 Ch / 1330', 'Porutpal (70 ch) covers statecraft & economy'],
+            ['RBI Inflation Control vs Recession Boost Tools', 'Inflation: Raise Repo/CRR/SLR | Recession: Cut them', 'Higher CRR/SLR absorbs bank liquidity'],
+            ['Five-Year Plans: Agriculture vs Heavy Industry vs Garibi', '1st (Harrod-Domar/Agri) | 2nd (Mahalanobis) | 5th (Poverty)', 'NITI Aayog replaced Planning Comm. on 1 Jan 2015']
           ]
         }
       ];
-
-      // =========================================================================
-      // 3. 75 VERIFIED FLASHCARDS (25+ REAL PYQs + 50 HIGH-YIELD)
-      // =========================================================================
-      const BUILTIN_CARDS = [
-        // --- 25 REAL TNPSC CODE 434 PYQ-DERIVED CARDS ---
-        { id:'c1', cat:'p2_1_5', pyq:'PYQ 2025', q:'[Ind AS 2] A dealer buys 1,000 cars on deferred payment (Rs. 25,000 × 12 = Rs. 3,00,000) while cash price is Rs. 2,80,000. Value of closing stock of 20 cars?', a:'Rs. 56,00,000 (20 × Rs. 2,80,000).', exp:'Under Ind AS 2, deferred credit beyond normal terms is valued at cash price equivalent; the Rs. 20,000 excess per car is interest expense.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c2', cat:'p2_1_5', pyq:'PYQ 2025', q:'[Electricity Accts] What is the annual appropriation range to Contingency Reserve by an Electricity Company?', a:'Min 0.25% (1/4%) to Max 0.5% (1/2%) of original cost of fixed assets per year, until it reaches 5%.', exp:'Classic TNPSC Code 434 repeat — especially relevant for TNPDCL AAO.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c3', cat:'p2_1_5', pyq:'PYQ 2025', q:'[Banking Accts] Under RBI norms, on what basis is income recognised on Non-Performing Assets (NPAs)?', a:'Cash basis only (realised basis).', exp:'Performing assets follow accrual basis; NPAs strictly follow cash basis.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c4', cat:'p2_1_5', pyq:'PYQ 2025', q:'[Branch Accts] Goods are invoiced to a branch at 20% less than list price, where list price is Cost + 100%. What is the invoice price as % of cost?', a:'160% of Cost.', exp:'Cost = 100 -> List Price = 200 -> Less 20% (40) = 160.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c5', cat:'p2_1_5', pyq:'PYQ 2025', q:'[FM] What is a Puttable Bond?', a:'A bond giving the bondholder the right to sell the bond back to the issuer at a specified price on designated dates.', exp:'Opposite of a Callable Bond (where issuer has the right to redeem early).', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c6', cat:'p2_6_10', pyq:'PYQ 2025', q:'[Valuation] How is Free Cash Flow (FCF) calculated from NOPAT?', a:'FCF = NOPAT − Net Investment (or Operating Cash Flow − CapEx).', exp:'Represents cash available to all capital providers after maintaining/expanding asset base.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c7', cat:'p2_6_10', pyq:'PYQ 2025', q:'[Valuation] How is Goodwill calculated in a business acquisition?', a:'Goodwill = Purchase Consideration − Fair Value of Net Identifiable Assets acquired.', exp:'If negative, it is recognised as Bargain Purchase Gain (Capital Reserve).', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c8', cat:'p2_6_10', pyq:'PYQ 2025', q:'[Cost Mgmt] In which system does material arrive only as and when needed for production?', a:'JIT (Just-In-Time).', exp:'Kanban is the visual signal card used within a JIT pull system.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c9', cat:'p2_1_5', pyq:'PYQ 2025', q:'[ERP] Expand CRM and RBAC in Computerized Accounting / ERP systems.', a:'CRM = Customer Relationship Management; RBAC = Role-Based Access Control.', exp:'Frequently tested 1-mark acronym questions in Unit I.', sl:'TNPSC 2025 PYQ PDF', su:U.PYQ_2025 },
-        { id:'c10', cat:'p2_1_5', pyq:'PYQ Sep 26', q:'[Auditing • Sec 148] What is the statutory tenure of a Cost Auditor?', a:'Till the expiry of 180 days from the closure of the financial year OR till submission of the cost audit report, whichever is earlier.', exp:'Appointed within 180 days of FY commencement via Form CRA-2.', sl:'TNPSC Sep 2026 PYQ PDF', su:U.PYQ_SEP26 },
-        { id:'c11', cat:'p2_1_5', pyq:'PYQ Sep 26', q:'[Auditing • SA 300] Is audit planning a discrete phase of an audit, and can one audit programme fit all businesses?', a:'NO. Audit planning is a continuous and iterative process; one standard audit programme cannot fit all businesses.', exp:'Direct conceptual question from SA 300 in Sep 2026 paper.', sl:'TNPSC Sep 2026 PYQ PDF', su:U.PYQ_SEP26 },
-        { id:'c12', cat:'p2_1_5', pyq:'PYQ Sep 26', q:'[Auditing • SA 706] Give 3 circumstances that trigger an "Emphasis of Matter" paragraph in an Audit Report.', a:'(1) Uncertainty of exceptional litigation/regulatory action, (2) Major catastrophe affecting financial position, (3) Significant subsequent event.', exp:'Does NOT modify the auditor\'s opinion.', sl:'TNPSC Sep 2026 PYQ PDF', su:U.PYQ_SEP26 },
-        { id:'c13', cat:'p2_1_5', pyq:'PYQ Sep 26', q:'[Co-op Accts] Under the Co-operative Societies Act, what is the maximum share capital a single individual member can hold?', a:'Not more than 20% of total share capital or Rs. 1,000 (as per Central Co-op Societies Act).', exp:'Prevents single-member control in co-operative societies.', sl:'TNPSC Sep 2026 PYQ PDF', su:U.PYQ_SEP26 },
-        { id:'c14', cat:'p2_1_5', pyq:'PYQ Mar 26', q:'[FM] Calculate the Current Yield of an 8% Bond (Face Value Rs. 100) currently selling at Rs. 80.', a:'10%.', exp:'Current Yield = Annual Coupon / Market Price = 8 / 80 = 10%.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c15', cat:'p2_1_5', pyq:'PYQ Mar 26', q:'[Factories Act • Sec 48] When is a Crèche mandatory in a factory?', a:'When more than 30 women workers are ordinarily employed.', exp:'Canteen >250 workers; Welfare Officer ≥500; Safety Officer ≥1000.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c16', cat:'p2_6_10', pyq:'PYQ Mar 26', q:'[SCM] Expand ATP in Supply Chain Management.', a:'Available to Promise.', exp:'Uncommitted portion of inventory and planned production maintained to support customer order promising.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c17', cat:'p2_6_10', pyq:'PYQ Mar 26', q:'[Costing] Which costing method adds fixed factory overheads to the value of closing inventory?', a:'Absorption Costing.', exp:'Marginal costing treats fixed factory overheads as period costs written off to P&L.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c18', cat:'p2_6_10', pyq:'PYQ Mar 26', q:'[Valuation] Which inventory valuation method is most suitable for a supermarket chain with thousands of fast-moving items?', a:'Retail Inventory Method.', exp:'Permitted under Ind AS 2 when results approximate cost.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c19', cat:'p2_6_10', pyq:'PYQ Mar 26', q:'[Valuation] Is a "Design Patent" classified as a Human Capital intangible asset?', a:'NO. A design patent is Intellectual Property / Structural Capital, NOT human capital.', exp:'Human capital includes employee skills, training, and know-how.', sl:'TNPSC Mar 2026 PYQ PDF', su:U.PYQ_MAR26 },
-        { id:'c20', cat:'p2_6_10', pyq:'PYQ Nov 24', q:'[Variance] Which variance measures the effect of a change in the composition of the standard labour group?', a:'Labour Mix Variance (Gang Composition Variance).', exp:'Formula: SR × (Revised Standard Hours − Actual Hours).', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-        { id:'c21', cat:'p2_6_10', pyq:'PYQ Nov 24', q:'[Marginal Costing] BEP = Rs. 20,000, Fixed Cost = Rs. 8,000. Find Profit when Sales = Rs. 40,000.', a:'Rs. 8,000.', exp:'P/V Ratio = FC/BEP = 8,000/20,000 = 40%. Profit = (40,000 × 40%) − 8,000 = 8,000.', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-        { id:'c22', cat:'p2_6_10', pyq:'PYQ Nov 24', q:'[Marginal Costing] Margin of Safety = Rs. 2,40,000 (40% of sales), P/V Ratio = 30%. Find Profit on Sales of Rs. 9,00,000.', a:'Rs. 1,62,000.', exp:'Total Sales = 2.4L/0.4 = 6L -> BEP = 3.6L -> FC = 3.6L × 30% = 1,08,000. Profit at 9L = (9L×30%) − 1,08,000 = 1,62,000.', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-        { id:'c23', cat:'p2_6_10', pyq:'PYQ Nov 24', q:'[Variance] Budgeted VOH = Rs. 4,000 for 2,000 hrs. Actual = 2,100 hrs, Actual VOH = Rs. 4,300. Find VOH Cost Variance.', a:'Rs. 100 (Adverse).', exp:'Std Rate = Rs. 2/hr. Std VOH for 2,100 hrs = 4,200. Variance = 4,200 − 4,300 = 100 (A).', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-        { id:'c24', cat:'p2_6_10', pyq:'PYQ Nov 24', q:'[Mgmt Acct] What is Horizontal Analysis of financial statements?', a:'Observing and comparing changes in financial variables across multiple years (trend/comparative analysis).', exp:'Vertical analysis compares items within a single year (common-size statements).', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-        { id:'c25', cat:'p2_1_5', pyq:'PYQ Nov 24', q:'[FM Ratios] Debt-Equity Ratio belongs to which category of financial ratios?', a:'Solvency (Long-term Leverage) Ratio.', exp:'Measures long-term financial stability and capital structure mix.', sl:'TNPSC Nov 2024 PYQ PDF', su:U.PYQ_NOV24 },
-
-        // --- 50 HIGH-YIELD PAPER 2 & PAPER 1 CARDS ---
-        { id:'c26', cat:'p2_1_5', pyq:'', q:'[Ind AS 2] Which cost formula is strictly PROHIBITED under Ind AS 2?', a:'LIFO (Last-In, First-Out).', exp:'Only Specific Identification, FIFO, and Weighted Average are permitted.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c27', cat:'p2_1_5', pyq:'', q:'[Ind AS 10] Dividends declared after the reporting period but before approval of financial statements are:', a:'Non-adjusting events (disclosed in notes, NOT recognised as liability at BS date).', exp:'No obligation exists at the reporting date.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c28', cat:'p2_1_5', pyq:'', q:'[Ind AS 16] How is the cost of a major inspection of PPE accounted for?', a:'Capitalised in the carrying amount of PPE, and any remaining carrying amount of the previous inspection is derecognised.', exp:'Day-to-day servicing/repairs are always expensed to P&L.', sl:'ICAI Ind AS 16 PPT', su:U.INDAS16 },
-        { id:'c29', cat:'p2_1_5', pyq:'', q:'[Ind AS 20] Can a Government Grant be credited directly to shareholders\' equity under Ind AS 20?', a:'NO. Ind AS 20 mandates the Income Approach only (systematic recognition in P&L).', exp:'Asset grants can be shown as Deferred Income or deducted from the asset cost.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c30', cat:'p2_1_5', pyq:'', q:'[Ind AS 21] At what rate are foreign currency MONETARY items translated at the balance sheet date?', a:'Closing rate, with exchange differences recognised in Profit or Loss.', exp:'Non-monetary items at historical cost remain at transaction date rate.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c31', cat:'p2_1_5', pyq:'', q:'[Ind AS 23] When must capitalisation of borrowing costs be suspended and when must it cease?', a:'Suspend during extended periods when active development is interrupted; cease when substantially all activities to prepare the asset are complete.', exp:'Applies only to Qualifying Assets.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c32', cat:'p2_1_5', pyq:'', q:'[Ind AS 37] State the 3 conditions for recognising a Provision.', a:'(1) Present obligation from past event, (2) Probable outflow (>50%), (3) Reliable estimate can be made.', exp:'Contingent assets are NEVER recognised until virtually certain.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c33', cat:'p2_1_5', pyq:'', q:'[Ind AS 38] How are Research costs and Internally Generated Goodwill treated?', a:'Research costs = always expensed. Internally generated goodwill = NEVER recognised as an asset.', exp:'Development costs are capitalised only when all 6 feasibility criteria are met.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c34', cat:'p2_1_5', pyq:'', q:'[Ind AS 115] List the 5 steps of Revenue Recognition under Ind AS 115.', a:'(1) Identify contract, (2) Performance obligations, (3) Transaction price, (4) Allocate price, (5) Recognise when control transfers.', exp:'Core principle: transfer of control, not merely risks & rewards.', sl:'ICAI Ind AS 115 Ed Mat', su:U.INDAS115 },
-        { id:'c35', cat:'p2_1_5', pyq:'', q:'[Schedule III] Which Division of Schedule III applies to Ind AS companies vs NBFCs?', a:'Division II = Ind AS companies; Division III = NBFCs (Ind AS); Division I = AS companies.', exp:'Very common 1-mark MCQ.', sl:'ICAI FR Chapter PDFs', su:U.ICAI_FR },
-        { id:'c36', cat:'p2_1_5', pyq:'', q:'[Auditing • Sec 139] What is the maximum rotation term for an Individual Auditor vs an Audit Firm?', a:'Individual: 1 term of 5 consecutive years. Firm: 2 terms of 5 consecutive years (10 yrs). Cooling-off: 5 years.', exp:'Applies to listed and specified classes of companies.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c37', cat:'p2_1_5', pyq:'', q:'[Auditing • Sec 141(3)] What are the monetary disqualification limits for an auditor\'s relative (securities), indebtedness, and guarantee?', a:'Relative securities > Rs. 1 Lakh; Indebtedness > Rs. 5 Lakh; Guarantee > Rs. 1 Lakh. Audit ceiling = 20 companies/partner.', exp:'Memorize 1L / 5L / 1L / 20.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c38', cat:'p2_1_5', pyq:'', q:'[Auditing • Sec 143(12)] Above what threshold must an auditor report fraud directly to the Central Government, and in which form?', a:'Rs. 1 Crore or more — reported in Form ADT-4.', exp:'Below Rs. 1 Crore: report to Audit Committee / Board within 2 days.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c39', cat:'p2_1_5', pyq:'', q:'[Auditing • Sec 204] What are the 3 financial thresholds for mandatory Secretarial Audit (Form MR-3) for public companies?', a:'Paid-up capital ≥ Rs. 50 Cr, OR Turnover ≥ Rs. 250 Cr, OR Outstanding loans/borrowings ≥ Rs. 100 Cr (plus all listed companies).', exp:'Conducted by a Practising Company Secretary.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c40', cat:'p2_1_5', pyq:'', q:'[Auditing • SA 230] For how many years must an auditor retain audit working papers (documentation)?', a:'Minimum 7 years from the date of the auditor\'s report.', exp:'Working papers are the property of the auditor.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c41', cat:'p2_1_5', pyq:'', q:'[Direct Tax • Sec 44AB] What is the Tax Audit turnover limit for business (standard vs digital)?', a:'Rs. 1 Crore standard; Rs. 10 Crore if aggregate cash receipts AND cash payments each do not exceed 5%. (Profession: Rs. 50 Lakh).', exp:'Frequently tested in Unit IV.', sl:'DT Marathon (BB Sir)', su:U.YT_DT1 },
-        { id:'c42', cat:'p2_1_5', pyq:'', q:'[Direct Tax • TDS] State TDS rates for 194C (Contractor), 194I (Rent), and 194J (Prof/Tech).', a:'194C: 1% Ind/HUF, 2% Others; 194I: 2% P&M, 10% Land/Bldg; 194J: 10% Prof, 2% Technical services.', exp:'194H Commission/Brokerage = 2%.', sl:'DT Marathon (BB Sir)', su:U.YT_DT1 },
-        { id:'c43', cat:'p2_1_5', pyq:'', q:'[Direct Tax] What are the two basic conditions for an Individual to be Resident in India?', a:'Stay ≥ 182 days in PY, OR ≥ 60 days in PY + ≥ 365 days in 4 preceding PYs.', exp:'For Indian citizen leaving for employment/crew, 60 days is replaced by 182 days.', sl:'DT Marathon (BB Sir)', su:U.YT_DT1 },
-        { id:'c44', cat:'p2_1_5', pyq:'', q:'[Direct Tax • ICDS] How many Income Computation and Disclosure Standards (ICDS) are notified?', a:'10 ICDS (ICDS I to ICDS X).', exp:'Applicable to assessees following mercantile system for PGBP / IFOS.', sl:'DT Super 25 (BB Sir)', su:U.YT_DT2 },
-        { id:'c45', cat:'p2_1_5', pyq:'', q:'[GST] What are the aggregate turnover thresholds for GST Registration?', a:'Rs. 40 Lakh (exclusive goods), Rs. 20 Lakh (services/mixed), Rs. 10 Lakh (Special Category States: Manipur, Mizoram, Nagaland, Tripura).', exp:'Compulsory registration under Sec 24 has no threshold.', sl:'GST Marathon (Akshansh)', su:U.YT_GST1 },
-        { id:'c46', cat:'p2_1_5', pyq:'', q:'[GST • E-Way Bill] What is the consignment value limit and validity period for an E-Way Bill (normal cargo)?', a:'Value > Rs. 50,000; Validity = 1 day for every 200 km (or part thereof).', exp:'For Over Dimensional Cargo (ODC): 1 day per 20 km.', sl:'CBIC E-Way Bill Rules', su:U.CBIC_EWB },
-        { id:'c47', cat:'p2_1_5', pyq:'', q:'[GST • E-Invoicing] What is the AATO threshold for mandatory E-Invoicing?', a:'Aggregate Annual Turnover (AATO) exceeding Rs. 5 Crore in any preceding FY from 2017–18 onwards.', exp:'Applies to B2B supplies and exports.', sl:'GST Marathon (Ramesh)', su:U.YT_GST2 },
-        { id:'c48', cat:'p2_1_5', pyq:'', q:'[GST • Composition] What are the Composition Scheme tax rates for Manufacturer/Trader, Restaurant, and Service Provider?', a:'1% Manufacturer/Trader (up to Rs. 1.5 Cr); 5% Restaurant; 6% Service provider (up to Rs. 50 Lakh).', exp:'Composition dealers cannot collect tax or claim ITC.', sl:'GST Marathon (Yashvant)', su:U.YT_GST3 },
-        { id:'c49', cat:'p2_1_5', pyq:'', q:'[GST • Sec 17(5)] Name 3 common items where Input Tax Credit (ITC) is BLOCKED.', a:'Motor vehicles for transport of persons (≤13 seats), food & beverages/outdoor catering, membership of club/health/fitness centre.', exp:'Exceptions exist when used for making further taxable supply of same category.', sl:'GST Marathon (Akshansh)', su:U.YT_GST1 },
-        { id:'c50', cat:'p2_1_5', pyq:'', q:'[GST • RCM] Which section governs Reverse Charge Mechanism (RCM) for notified goods/services?', a:'Section 9(3) of CGST Act (and Sec 5(3) of IGST Act).', exp:'Recipient is liable to pay GST directly to government in cash (cannot use ITC to pay RCM).', sl:'GST Marathon (Ramesh)', su:U.YT_GST2 },
-        { id:'c51', cat:'p2_1_5', pyq:'', q:'[Gratuity Act 1972] State the Gratuity formula and maximum statutory ceiling.', a:'(15 / 26) × Last Drawn Wages (Basic + DA) × Completed Years of Service; Max ceiling = Rs. 20 Lakh.', exp:'Requires ≥10 employees and 5 years continuous service.', sl:'ICMAI Study Materials', su:U.ICMAI_SM },
-        { id:'c52', cat:'p2_1_5', pyq:'', q:'[EPF & ESI] State the wage ceilings and contribution rates for EPF (1952) and ESI (1948).', a:'EPF: ≥20 emp, Rs. 15,000 ceiling, 12% each. ESI: ≥10 emp, Rs. 21,000 ceiling, Emp 0.75% / Employer 3.25%.', exp:'Classic comparative MCQ in Unit V.', sl:'ICMAI Study Materials', su:U.ICMAI_SM },
-        { id:'c53', cat:'p2_1_5', pyq:'', q:'[Bonus Act 1965] What is the eligibility wage ceiling and min/max bonus percentage?', a:'Eligibility ceiling: Rs. 21,000/month (≥20 emp). Minimum Bonus = 8.33%; Maximum Bonus = 20%.', exp:'Minimum 30 working days in the accounting year required.', sl:'ICMAI Study Materials', su:U.ICMAI_SM },
-        { id:'c54', cat:'p2_1_5', pyq:'', q:'[MSMED Act 2006] State the composite Investment & Turnover limits for Micro, Small, and Medium enterprises.', a:'Micro: ≤1Cr & ≤5Cr; Small: ≤10Cr & ≤50Cr; Medium: ≤50Cr & ≤250Cr. Max buyer payment period = 45 days.', exp:'Section 15 mandates payment within 45 days (15 days if no agreement).', sl:'ICMAI Study Materials', su:U.ICMAI_SM },
-        { id:'c55', cat:'p2_1_5', pyq:'', q:'[Companies Act • Sec 135] State the 3 CSR applicability thresholds and minimum spend.', a:'Net Worth ≥ Rs. 500 Cr, OR Turnover ≥ Rs. 1,000 Cr, OR Net Profit ≥ Rs. 5 Cr (preceding FY). Spend ≥ 2% of avg 3-yr Net Profit.', exp:'CSR Committee needs ≥3 directors (at least 1 independent).', sl:'Corp & Other Laws Marathon', su:U.YT_LAW },
-        { id:'c56', cat:'p2_1_5', pyq:'', q:'[IBC 2016] What is the CIRP time limit and minimum default threshold under IBC 2016?', a:'180 days (+ 90 days extension = 270 days; max 330 days including litigation). Minimum default = Rs. 1 Crore.', exp:'Adjudicating Authority for corporates = NCLT.', sl:'Corp & Other Laws Marathon', su:U.YT_LAW },
-        { id:'c57', cat:'p2_1_5', pyq:'', q:'[FM] State the CAPM and Gordon Dividend Growth formulas for Cost of Equity (Ke).', a:'CAPM: Ke = Rf + β(Rm − Rf). Gordon: Ke = (D1 / P0) + g.', exp:'β measures systematic (non-diversifiable) risk.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c58', cat:'p2_1_5', pyq:'', q:'[FM] State the formulas for DOL, DFL, and DCL.', a:'DOL = Contribution / EBIT; DFL = EBIT / EBT; DCL = DOL × DFL = Contribution / EBT.', exp:'High DOL = high fixed operating cost; High DFL = high fixed interest cost.', sl:'ICMAI Inter MCQ Bank', su:U.ICMAI_IMQ },
-        { id:'c59', cat:'p2_1_5', pyq:'', q:'[FM] State the EOQ (Economic Order Quantity) formula.', a:'EOQ = √(2 × A × O / C), where A = Annual demand, O = Ordering cost/order, C = Carrying cost/unit/year.', exp:'At EOQ, Total Ordering Cost = Total Carrying Cost.', sl:'ICMAI Inter MCQ Bank', su:U.ICMAI_IMQ },
-        { id:'c60', cat:'p2_1_5', pyq:'', q:'[FM] What does Value at Risk (VaR) measure?', a:'The maximum expected loss on a portfolio over a specified time horizon at a given confidence level (e.g., 95% or 99%).', exp:'Standard risk metric in Unit III.', sl:'Derivatives Marathon', su:U.YT_DERIV },
-        { id:'c61', cat:'p2_6_10', pyq:'', q:'[Valuation] What is the formula for Economic Value Added (EVA)?', a:'EVA = NOPAT − (WACC × Capital Employed).', exp:'Positive EVA indicates wealth creation above cost of capital.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c62', cat:'p2_6_10', pyq:'', q:'[Costing] State the Learning Curve equation and its core rule.', a:'Y = aX^b. Every time cumulative output DOUBLES, cumulative average time per unit drops to the learning % (e.g., 80%).', exp:'Applies to labour-intensive, repetitive, non-automated tasks.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c63', cat:'p2_6_10', pyq:'', q:'[Costing] What is the Throughput Accounting Ratio (TPAR) formula?', a:'TPAR = Return per Factory Hour ÷ Cost per Factory Hour.', exp:'Throughput = Sales − Direct Material Cost. TPAR > 1 is favourable.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c64', cat:'p2_6_10', pyq:'', q:'[Costing] What is Backflush Costing?', a:'A simplified costing system that delays recording journal entries until goods are completed or sold, then works backwards to flush costs.', exp:'Best suited for JIT environments with minimal WIP inventory.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c65', cat:'p2_6_10', pyq:'', q:'[Perf Eval] What are the 4 perspectives of the Balanced Scorecard (Kaplan & Norton)?', a:'(1) Financial, (2) Customer, (3) Internal Business Process, (4) Learning & Growth.', exp:'Links strategy to both financial and non-financial KPIs.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c66', cat:'p2_6_10', pyq:'', q:'[Perf Eval] What is the Six Sigma defect limit and its 5-step improvement cycle?', a:'3.4 defects per million opportunities (DPMO). Cycle: DMAIC (Define, Measure, Analyze, Improve, Control).', exp:'DMADV is used for designing new processes.', sl:'ICMAI Final MCQ Bank', su:U.ICMAI_FMQ },
-        { id:'c67', cat:'p2_6_10', pyq:'', q:'[Variance] State Material Price Variance (MPV) and Material Usage Variance (MUV).', a:'MPV = AQ × (SP − AP); MUV = SP × (SQ − AQ).', exp:'MCV = MPV + MUV = (SQ×SP) − (AQ×AP).', sl:'Std Costing Marathon', su:U.YT_STD1 },
-        { id:'c68', cat:'p1', pyq:'', q:'[Paper 1 • Aptitude] Shortcut formula for (CI − SI) for 2 years on Principal P at rate r%?', a:'CI − SI = P × (r / 100)².', exp:'Saves 60 seconds in TNPSC Aptitude.', sl:'TNPSC Aptitude Marathon', su:U.YT_APT1 },
-        { id:'c69', cat:'p1', pyq:'', q:'[Paper 1 • Aptitude] If a person travels A to B at x km/h and returns at y km/h, what is the Average Speed?', a:'2xy / (x + y).', exp:'Do NOT take simple average (x+y)/2.', sl:'TNPSC Aptitude Marathon', su:U.YT_APT1 },
-        { id:'c70', cat:'p1', pyq:'', q:'[Paper 1 • Polity] Which Article is called the "Heart and Soul of the Constitution" by Dr. B.R. Ambedkar?', a:'Article 32 (Right to Constitutional Remedies — 5 Writs).', exp:'Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto.', sl:'TNPSC Aptitude & GS', su:U.YT_APT2 },
-        { id:'c71', cat:'p1', pyq:'', q:'[Paper 1 • Polity] Match Articles: 110, 148, 280, and 324.', a:'110 = Money Bill; 148 = CAG of India; 280 = Finance Commission; 324 = Election Commission of India.', exp:'High-frequency TNPSC Polity quartet.', sl:'TNPSC Aptitude & GS', su:U.YT_APT2 },
-        { id:'c72', cat:'p1', pyq:'', q:'[Paper 1 • TN Unit 8] When was the Justice Party founded and when did Periyar launch the Self-Respect Movement?', a:'Justice Party: Nov 1916 (Madras). Self-Respect Movement: 1925 by E.V. Ramasamy (Periyar).', exp:'Core TNPSC Unit 8 milestones.', sl:'TNPSC Aptitude & GS', su:U.YT_APT2 },
-        { id:'c73', cat:'p1', pyq:'', q:'[Paper 1 • TN Unit 8] State the structure of Thirukkural.', a:'1,330 couplets (Kurals), 133 chapters (Adhikarams of 10 each), 3 sections (Aram, Porul, Inbam).', exp:'Authored by Thiruvalluvar; tested in almost every TNPSC Paper 1.', sl:'TNPSC Aptitude & GS', su:U.YT_APT2 },
-        { id:'c74', cat:'p1', pyq:'', q:'[Paper 1 • TN Unit 9] What is Tamil Nadu\'s reservation percentage and which Constitutional Amendment placed it in the 9th Schedule?', a:'69% total reservation; 76th Constitutional Amendment Act, 1994.', exp:'BC 26.5%, BCM 3.5%, MBC/DNC 20%, SC 15%, SCA 3%, ST 1%.', sl:'TNPSC Aptitude & GS', su:U.YT_APT2 },
-        { id:'c75', cat:'p1', pyq:'', q:'[Paper 1 • Tamil Qualify] What is the minimum qualifying score in Paper 1 Part A (Tamil Eligibility Test)?', a:'40% = 60 marks out of 150 (100 questions).', exp:'Mandatory gate: Paper 2 is evaluated ONLY if you clear Part A.', sl:'TNPSC Syllabus PDF', su:U.SYLLABUS }
-      ];
-
-      // =========================================================================
-      // 4. 31 VERIFIED DIRECT LINKS (EXACT URLs ONLY)
-      // =========================================================================
-      const DEFAULT_LINKS = [
-        { id:'l1', cat:'TNPSC PYQ PDFs', tag:'Sep 2026', title:'TNPSC Code 434 PYQ PDF (Sep 2026 Exam — Tentative Key)', url:U.PYQ_SEP26 },
-        { id:'l2', cat:'TNPSC PYQ PDFs', tag:'Mar 2026', title:'TNPSC Code 434 PYQ PDF (Mar 2026 Exam — Tentative Key)', url:U.PYQ_MAR26 },
-        { id:'l3', cat:'TNPSC PYQ PDFs', tag:'2025 Exam', title:'TNPSC Code 434 PYQ PDF (2025 Exam — Tentative Key)', url:U.PYQ_2025 },
-        { id:'l4', cat:'TNPSC PYQ PDFs', tag:'Nov 2024', title:'TNPSC Code 434 PYQ PDF (Nov 2024 Exam — Tentative Key)', url:U.PYQ_NOV24 },
-        { id:'l5', cat:'TNPSC PYQ PDFs', tag:'Syllabus', title:'TNPSC Official Code 434 Syllabus PDF', url:U.SYLLABUS },
-
-        { id:'l6', cat:'Ind AS & ICAI/ICMAI', tag:'Unit I', title:'ICAI Final Paper 1 FR — Direct Chapter PDFs (Ind AS 2, 16, 20, 23, 38, 115 & Sch III)', url:U.ICAI_FR },
-        { id:'l7', cat:'Ind AS & ICAI/ICMAI', tag:'Ind AS 16', title:'ICAI Ind AS 16 (PPE) Direct Revision PPT PDF', url:U.INDAS16 },
-        { id:'l8', cat:'Ind AS & ICAI/ICMAI', tag:'2025–26', title:'ICAI Ind AS Compendium Vol I (2025–26, Ind AS 101–117)', url:U.INDAS_CMP },
-        { id:'l9', cat:'Ind AS & ICAI/ICMAI', tag:'Ind AS 115', title:'ICAI Educational Material on Ind AS 115 (Revenue)', url:U.INDAS115 },
-        { id:'l10', cat:'Ind AS & ICAI/ICMAI', tag:'MCQ Bank', title:'ICMAI Final Official MCQ Bank (Syllabus 2022 — All Papers)', url:U.ICMAI_FMQ },
-        { id:'l11', cat:'Ind AS & ICAI/ICMAI', tag:'MCQ Bank', title:'ICMAI Intermediate Official MCQ Bank (Syllabus 2022)', url:U.ICMAI_IMQ },
-        { id:'l12', cat:'Ind AS & ICAI/ICMAI', tag:'Study Mat', title:'ICMAI Final Official Study Materials (Syllabus 2022)', url:U.ICMAI_SM },
-        { id:'l13', cat:'Ind AS & ICAI/ICMAI', tag:'GST EWB', title:'CBIC Official E-Way Bill Rules & Validity Limits', url:U.CBIC_EWB },
-        { id:'l14', cat:'Ind AS & ICAI/ICMAI', tag:'GST PDF', title:'CBIC Circular 64/38/2018-GST (E-Way Bill Direct PDF)', url:U.CBIC_C64 },
-
-        { id:'l15', cat:'YouTube Marathons', tag:'Ind AS 2', title:'Ind AS 2 Quick Revision in 8 Minutes (CA Sandesh)', url:U.YT_IND2_1 },
-        { id:'l16', cat:'YouTube Marathons', tag:'Ind AS 2', title:'Ind AS 2 Complete Revision Video (CA Parveen Sharma)', url:U.YT_IND2_2 },
-        { id:'l17', cat:'YouTube Marathons', tag:'Ind AS 2', title:'Ind AS 2 Marathon Revision (CA Karan Angarkar / JK Shah)', url:U.YT_IND2_3 },
-        { id:'l18', cat:'YouTube Marathons', tag:'Ind AS 115', title:'Ind AS 115 & 116 Marathon Revision (CA Pratik Jagati)', url:U.YT_IND115 },
-        { id:'l19', cat:'YouTube Marathons', tag:'Costing', title:'Standard Costing 8-Hr Maha Marathon (PK Sir — CMA Final)', url:U.YT_STD1 },
-        { id:'l20', cat:'YouTube Marathons', tag:'Costing', title:'Standard Costing Full Lecture (CA CMA Ashutosh Lata AIR-1)', url:U.YT_STD2 },
-        { id:'l21', cat:'YouTube Marathons', tag:'GST', title:'GST & Customs Full Exam Marathon (CA Akshansh Garg)', url:U.YT_GST1 },
-        { id:'l22', cat:'YouTube Marathons', tag:'GST', title:'GST 75% Coverage Marathon Part 1 (CA Ramesh Soni)', url:U.YT_GST2 },
-        { id:'l23', cat:'YouTube Marathons', tag:'GST', title:'GST & Customs Full Revision (CA Yashvant Mangal)', url:U.YT_GST3 },
-        { id:'l24', cat:'YouTube Marathons', tag:'Direct Tax', title:'Direct Tax Marathon — Total Income (CA Bhanwar Borana)', url:U.YT_DT1 },
-        { id:'l25', cat:'YouTube Marathons', tag:'Direct Tax', title:'Direct Tax Super 25 Questions Marathon (CA Bhanwar Borana)', url:U.YT_DT2 },
-        { id:'l26', cat:'YouTube Marathons', tag:'Audit', title:'Corporate Accounting & Audit Marathon (Varma Sir)', url:U.YT_AUD },
-        { id:'l27', cat:'YouTube Marathons', tag:'Law', title:'Corporate & Other Laws Marathon (CA Shubham Singhal)', url:U.YT_LAW },
-        { id:'l28', cat:'YouTube Marathons', tag:'FM', title:'Advanced Capital Budgeting Revision Marathon (CA Pratik Jagati)', url:U.YT_CAPB },
-        { id:'l29', cat:'YouTube Marathons', tag:'FM / Risk', title:'Derivatives Detailed Revision Marathon (CA Pratik Jagati)', url:U.YT_DERIV },
-
-        { id:'l30', cat:'Paper 1', tag:'Aptitude', title:'TNPSC Paper 1 Complete Aptitude & Mental Ability Marathon (AIM TN — Grp 1)', url:U.YT_APT1 },
-        { id:'l31', cat:'Paper 1', tag:'Aptitude', title:'TNPSC Paper 1 Aptitude & Mental Ability Live Marathon (AIM TN — Grp 4)', url:U.YT_APT2 }
-      ];
-
-      // =========================================================================
-      // 5. DAILY PLAN SLOTS
-      // =========================================================================
-      const PLAN_SLOTS = {
-        weekday: [
-          { id:'wd1', time:'Morning • 5:30–6:45 AM (75m)', title:'Paper 2 Core (Units I–IV)', desc:'High-weight Accounting, Auditing, FM & Tax/GST concepts + formulas.' },
-          { id:'wd2', time:'Commute / Lunch • 45m', title:'Flashcard Drill + Built-In Cheats', desc:'Hit 15 cards in Drill Tab + revise 1 Cheat Sheet table on mobile.' },
-          { id:'wd3', time:'Night • 9:30–10:30 PM (60m)', title:'Paper 1 Aptitude/GS + Tamil', desc:'10 Aptitude Qs + Polity / TN Unit 8–9 + quick Tamil qualifying check.' }
-        ],
-        weekend: [
-          { id:'we1', time:'Morning • 2 hrs', title:'Timed PYQ Mock (2024–2026 PDFs)', desc:'Solve 100–200 Qs under exam clock from the Links tab PYQ PDFs.' },
-          { id:'we2', time:'Afternoon • 2 hrs', title:'Mistake Review + Weak Unit Marathon', desc:'Zero out Mistake Bank in Drill + watch 1 targeted YouTube marathon.' },
-          { id:'we3', time:'Evening • 1.5–2 hrs', title:'Paper 1 Full Revision + Cheat Notes', desc:'Drill TN Unit 8/9, Polity Articles & update your personal unit notes.' }
-        ]
-      };
-
-      // =========================================================================
-      // 6. STATE & LOCALSTORAGE
-      // =========================================================================
-      const STORE_KEY = 'aao434_hub_v3';
-      const todayISO = () => new Date().toISOString().slice(0, 10);
-
-      const DEF_STATE = {
-        examDate: '2027-02-20',
-        statuses: {},
-        notes: {},
-        xp: 0,
-        streak: 0,
-        lastDate: '',
-        todayCards: 0,
-        todayDate: '',
-        mistakes: [],
-        externalCards: [],
-        customCards: [],
-        links: DEFAULT_LINKS,
-        dayMode: 'weekday',
-        checks: {}
-      };
-
-      let S = JSON.parse(JSON.stringify(DEF_STATE));
-
-      // UI state
-      let curPaper = 'p2', curTF = 'all', openUnits = new Set(['p2_u1']), openNotes = new Set();
-      let curCF = 'all', cheatQuery = '', openCheats = new Set(['cs1']);
-      let curDF = 'all', drillQueue = [], flipped = false;
-      let curLF = 'all', linkQuery = '';
-
-      function load() {
-        try {
-          const raw = localStorage.getItem(STORE_KEY);
-          if (raw) {
-            const p = JSON.parse(raw);
-            S = {
-              ...DEF_STATE, ...p,
-              statuses: p.statuses || {},
-              notes: p.notes || {},
-              mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
-              externalCards: Array.isArray(p.externalCards) ? p.externalCards : [],
-              customCards: Array.isArray(p.customCards) ? p.customCards : [],
-              links: Array.isArray(p.links) && p.links.length ? p.links : [...DEFAULT_LINKS],
-              checks: p.checks || {}
-            };
-          }
-          if (S.todayDate !== todayISO()) { S.todayDate = todayISO(); S.todayCards = 0; }
-        } catch (e) { console.error(e); }
+// ... existing code ...
+      function autoLoadExternalDecks() {
+        fetch('decks/index.json', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(files => {
+            if (!Array.isArray(files) || !files.length) return;
+            Promise.all(files.map(fn => {
+              const path = (fn.startsWith('decks/') || fn.startsWith('http')) ? fn : ('decks/' + fn);
+              return fetch(path, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+            }))
+              .then(lists => {
+                const flat = lists.flat();
+                if (flat.length) {
+                  const res = mergeExternalCards(flat);
+                  if (res.added > 0) {
+                    save();
+                    renderAll();
+                    if (typeof restoreSavedTab === 'function') restoreSavedTab();
+                    toast(`Loaded ${res.added} cards from decks/`);
+                  }
+                }
+              });
+          })
+          .catch(() => { /* No external decks folder present — use built-in + localStorage */ });
       }
-
-      function save() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { console.error(e); }
-      }
-
-      const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-      let toastT = null;
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastT);
-        toastT = setTimeout(() => el.classList.remove('show'), 2000);
-      }
-
-      function openModal(id) { document.getElementById(id).classList.add('open'); }
-      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-      function renderHeader() {
-        const t = new Date((S.examDate || '2027-02-20') + 'T00:00:00');
-        const n = new Date(); n.setHours(0,0,0,0);
-        const d = Math.max(0, Math.ceil((t - n) / 86400000));
-        document.getElementById('hdr-days').textContent = d + 'd';
-        document.getElementById('hdr-streak').textContent = S.streak;
-        document.getElementById('hdr-xp').textContent = S.xp;
-        document.getElementById('nav-dot').classList.toggle('show', S.mistakes.length > 0);
-      }
-
-      // =========================================================================
-      // TAB 1: TRACK (450-MARK RANKING + TAMIL QUALIFYING)
-      // =========================================================================
-      function unitProgress(u) {
-        let pts = 0;
-        u.subs.forEach((_, i) => {
-          const st = S.statuses[`${u.id}_${i}`] || 0;
-          pts += st === 2 ? 1 : (st === 1 ? 0.5 : 0);
-        });
-        const ratio = u.subs.length ? pts / u.subs.length : 0;
-        return { ratio, earnedMarks: ratio * u.marks, mastered: ratio >= 1 };
-      }
-
-      function renderTrack() {
-        let p2Earned = 0, p1Earned = 0, tamilPct = 0;
-        SYLLABUS.forEach(u => {
-          const pr = unitProgress(u);
-          if (u.id === 'p1_tamil') tamilPct = Math.round(pr.ratio * 100);
-          else if (u.paper === 'p2') p2Earned += pr.earnedMarks;
-          else if (u.rank) p1Earned += pr.earnedMarks;
-        });
-
-        const totalEarned = p2Earned + p1Earned;
-        const totalPct = Math.round((totalEarned / 450) * 100);
-        document.getElementById('stat-total-marks').textContent = totalEarned.toFixed(1);
-        document.getElementById('stat-total-pct').textContent = totalPct + '%';
-        document.getElementById('stat-total-bar').style.width = totalPct + '%';
-        document.getElementById('stat-p2').textContent = `${p2Earned.toFixed(1)} / 300m`;
-        document.getElementById('stat-p1').textContent = `${p1Earned.toFixed(1)} / 150m`;
-        document.getElementById('stat-tamil').textContent = `${tamilPct}% (≥60m)`;
-
-        document.querySelectorAll('#paper-switcher .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.paper === curPaper));
-        document.querySelectorAll('#track-filters .chip').forEach(b => b.classList.toggle('active', b.dataset.tf === curTF));
-
-        const list = document.getElementById('units-list');
-        const filtered = SYLLABUS.filter(u => {
-          if (u.paper !== curPaper) return false;
-          const pr = unitProgress(u);
-          if (curTF === 'high' && !u.high) return false;
-          if (curTF === 'fast' && !u.fast) return false;
-          if (curTF === 'pending' && pr.mastered) return false;
-          return true;
-        });
-
-        if (!filtered.length) {
-          list.innerHTML = '<div class="card" style="text-align:center;"><div class="section-title">No units match this filter</div><div class="muted" style="margin-top:4px;">Switch filter pills above to view all units.</div></div>';
-          return;
+// ... existing code ...
+      function normalizeCardUrl(c) {
+        const src = String(c.src || '');
+        const u = String(c.url || '').trim();
+        if (src.includes('Sep 26') || src.includes('Sep 2026')) {
+          return 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf';
         }
-
-        const stLabels = ['To Do', 'Revised', 'MCQs Done'];
-        list.innerHTML = filtered.map(u => {
-          const pr = unitProgress(u);
-          const pct = Math.round(pr.ratio * 100);
-          const isOpen = openUnits.has(u.id);
-          const isNoteOpen = openNotes.has(u.id);
-          const noteVal = S.notes[u.id] || '';
-          return `
-            <div class="unit-card ${pr.mastered ? 'mastered' : ''}">
-              <button class="unit-head" data-toggle-unit="${u.id}" type="button">
-                <div style="flex:1;min-width:0;">
-                  <div class="row-wrap">
-                    <span class="badge ${u.rank ? 'b-indigo' : 'b-amber'}">${esc(u.code)}</span>
-                    <span class="badge b-slate">${u.qs} Qs • ${u.marks}m</span>
-                    ${u.high ? '<span class="badge b-rose">High Wt</span>' : ''}
-                    ${u.fast ? '<span class="badge b-emerald">CMA Fast-Win</span>' : ''}
-                  </div>
-                  <div class="section-title" style="margin-top:5px;">${esc(u.title)}</div>
-                  <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
-                    <div class="pbar" style="flex:1;height:6px;"><div class="pbar-fill ${pr.mastered ? 'emerald' : ''}" style="width:${pct}%"></div></div>
-                    <span class="muted" style="font-weight:800;">${pct}%</span>
-                  </div>
-                </div>
-                <span style="font-size:12px;color:var(--muted);">${isOpen ? '▲' : '▼'}</span>
-              </button>
-              ${isOpen ? `
-                <div class="unit-body">
-                  ${u.subs.map((sub, idx) => {
-                    const st = S.statuses[`${u.id}_${idx}`] || 0;
-                    return `
-                      <div class="sub-row">
-                        <span class="sub-text ${st === 2 ? 'done' : ''}">${esc(sub)}</span>
-                        <button class="cycle-btn ${st === 1 ? 'st-1' : st === 2 ? 'st-2' : ''}" data-cycle="${u.id}_${idx}" type="button">${stLabels[st]}</button>
-                      </div>`;
-                  }).join('')}
-                  <div style="margin-top:4px;">
-                    <button class="btn btn-outline btn-sm" style="width:100%;min-height:34px;" data-toggle-note="${u.id}" type="button">
-                      📝 ${isNoteOpen ? 'Hide' : (noteVal ? 'Edit' : 'Add')} Formula / Cheat Notes
-                    </button>
-                    ${isNoteOpen ? `<textarea class="textarea" rows="3" style="margin-top:6px;" data-note-unit="${u.id}" placeholder="Auto-saves your section numbers, formulas & traps...">${esc(noteVal)}</textarea>` : ''}
-                  </div>
-                </div>` : ''}
-            </div>`;
-        }).join('');
-      }
-
-      // =========================================================================
-      // TAB 2: CHEATS (8 MASTER DECKS)
-      // =========================================================================
-      function renderCheats() {
-        document.querySelectorAll('#cheat-filters .chip').forEach(b => b.classList.toggle('active', b.dataset.cf === curCF));
-        const q = cheatQuery.trim().toLowerCase();
-        const list = document.getElementById('cheats-list');
-
-        const decks = CHEAT_SHEETS.map(d => {
-          if (curCF !== 'all' && d.cat !== curCF) return null;
-          if (!q) return { ...d, matchedRows: d.rows };
-          const titleHit = (d.title + ' ' + d.cat).toLowerCase().includes(q);
-          const matchedRows = titleHit ? d.rows : d.rows.filter(r => (r[0] + ' ' + r[1]).toLowerCase().includes(q));
-          return matchedRows.length ? { ...d, matchedRows } : null;
-        }).filter(Boolean);
-
-        if (!decks.length) {
-          list.innerHTML = '<div class="card" style="text-align:center;"><div class="section-title">No cheat sheet entries found</div><div class="muted" style="margin-top:4px;">Try another keyword like Ind AS, 148, Gratuity, or EVA.</div></div>';
-          return;
+        if (src.includes('2025') && (!u || u === 'https://tnpsc.gov.in' || u === 'https://tnpsc.gov.in/')) {
+          return 'https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf';
         }
-
-        list.innerHTML = decks.map(d => {
-          const isOpen = q ? true : openCheats.has(d.id);
-          return `
-            <div class="cheat-card">
-              <button class="cheat-head" data-toggle-cheat="${d.id}" type="button">
-                <div style="flex:1;min-width:0;">
-                  <span class="badge b-indigo">${esc(d.cat)}</span>
-                  <div class="section-title" style="margin-top:4px;">${esc(d.title)}</div>
-                </div>
-                <span style="font-size:12px;color:var(--muted);">${isOpen ? '▲' : '▼'}</span>
-              </button>
-              ${isOpen ? `
-                <div class="cheat-body">
-                  <table class="cheat-table">
-                    <thead><tr><th>Topic / Rule</th><th>Exam-Ready Cheat Note</th></tr></thead>
-                    <tbody>
-                      ${d.matchedRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
-                    </tbody>
-                  </table>
-                  <div><a class="verify-link" href="${esc(d.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify Source: ${esc(d.verifyLabel)} ↗</a></div>
-                </div>` : ''}
-            </div>`;
-        }).join('');
+        return u;
       }
 
-      // =========================================================================
-      // TAB 3: DRILL (75+ CARDS + EXTERNAL DECK LOADER + MISTAKE BANK)
-      // =========================================================================
-      const allCards = () => [...S.customCards, ...S.externalCards, ...BUILTIN_CARDS];
-
-      const normQ = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-      function mapCategoryBucket(cat) {
-        const c = String(cat || '').toLowerCase();
-        if (c === 'p2_1_5' || c === 'p2_6_10' || c === 'p1') return c;
-        if (c.includes('paper 1') || c.includes('p1') || c.includes('aptitude') || c.includes('polity') || c.includes('tamil') || c.includes('gs')) return 'p1';
-        if (c.includes('unit vi') || c.includes('unit vii') || c.includes('unit viii') || c.includes('unit ix') || c.includes('unit x') || c.includes('cost') || c.includes('valuation') || c.includes('variance')) return 'p2_6_10';
-        return 'p2_1_5';
-      }
-
-      function normalizeCard(item, prefix, idx) {
-        if (!item || !item.q || !item.a) return null;
-        return {
-          id: item.id ? String(item.id) : `${prefix}_${Date.now()}_${idx}`,
-          cat: mapCategoryBucket(item.cat),
-          pyq: item.pyq ? String(item.pyq) : '',
-          q: String(item.q).trim(),
-          a: String(item.a).trim(),
-          exp: item.exp ? String(item.exp).trim() : '',
-          sl: String(item.sl || item.src || 'External Source').trim(),
-          su: String(item.su || item.url || '').trim()
+      function normalizeCard(raw, idx) {
+        const c = {
+          id: raw.id || ('ext_' + Date.now() + '_' + idx),
+          cat: raw.cat || raw.u || 'p2_1_5',
+          pyq: raw.pyq || '',
+          q: String(raw.q || '').trim(),
+          a: String(raw.a || '').trim(),
+          exp: String(raw.exp || '').trim(),
+          src: String(raw.src || 'Custom / Imported').trim(),
+          url: normalizeCardUrl(raw)
         };
+        return c;
       }
 
-      function mergeDeckCards(rawArray, targetBucket) {
-        if (!Array.isArray(rawArray)) return 0;
-        const existingIds = new Set(allCards().map(c => c.id));
-        const existingQs = new Set(allCards().map(c => normQ(c.q)));
-        let added = 0;
-        rawArray.forEach((item, idx) => {
-          const card = normalizeCard(item, targetBucket === 'external' ? 'ext' : 'cb', idx);
-          if (!card) return;
-          const nq = normQ(card.q);
-          if (existingIds.has(card.id) || existingQs.has(nq)) return;
-          existingIds.add(card.id);
-          existingQs.add(nq);
-          if (targetBucket === 'external') S.externalCards.unshift(card);
-          else S.customCards.unshift(card);
+      function allCards() {
+        return [...DEFAULT_CARDS, ...S.externalCards, ...S.customCards].map((c, i) => normalizeCard(c, i));
+      }
+
+      function mergeExternalCards(list) {
+        const existingQ = new Set(allCards().map(c => c.q.toLowerCase()));
+        let added = 0, skipped = 0;
+        list.forEach((raw, idx) => {
+          if (!raw || !raw.q || !raw.a) return;
+          const key = String(raw.q).trim().toLowerCase();
+          if (existingQ.has(key)) { skipped++; return; }
+          existingQ.add(key);
+          S.externalCards.push(normalizeCard(raw, idx));
           added++;
         });
-        return added;
+        return { added, skipped };
       }
-
-      async function autoLoadExternalDecks() {
-        if (location.protocol === 'file:') return;
-        try {
-          const res = await fetch('./decks/index.json', { cache: 'no-store' });
-          if (!res.ok) return;
-          const files = await res.json();
-          if (!Array.isArray(files) || !files.length) return;
-          let totalAdded = 0;
-          for (const fname of files) {
-            try {
-              const r = await fetch('./decks/' + fname, { cache: 'no-store' });
-              if (!r.ok) continue;
-              const data = await r.json();
-              const arr = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : []);
-              totalAdded += mergeDeckCards(arr, 'external');
-            } catch (e) { /* skip missing/bad deck */ }
-          }
-          if (totalAdded > 0) {
-            save();
-            buildQueue();
-            renderDrill();
-            toast(`Loaded ${totalAdded} external deck cards`);
-          }
-        } catch (e) { /* gracefully ignore 404 when running standalone */ }
-      }
-
-      function buildQueue() {
-        const mSet = new Set(S.mistakes);
-        const pool = allCards().filter(c => {
-          if (curDF === 'all') return true;
-          if (curDF === 'mistakes') return mSet.has(c.id);
-          if (curDF === 'pyq') return !!c.pyq;
-          return c.cat === curDF;
-        });
-        const first = pool.filter(c => mSet.has(c.id));
-        const rest = pool.filter(c => !mSet.has(c.id));
-        drillQueue = [...first, ...rest].map(c => c.id);
-        flipped = false;
-      }
-
-      function markDailyActivity() {
-        const t = todayISO();
-        if (S.todayDate !== t) { S.todayDate = t; S.todayCards = 0; }
-        S.todayCards++;
-        if (S.lastDate !== t) {
-          const y = new Date(); y.setDate(y.getDate() - 1);
-          S.streak = S.lastDate === y.toISOString().slice(0, 10) ? S.streak + 1 : 1;
-          S.lastDate = t;
+// ... existing code ...
+      function shuffleDrillDeck() {
+        if (drillQueue.length < 2) { toast('Need at least 2 cards to shuffle'); return; }
+        for (let i = drillQueue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
         }
+        flipped = false;
+        curCardId = drillQueue[0] || '';
+        saveUI();
+        renderDrill();
+        toast('Deck shuffled!');
       }
 
       function renderDrill() {
-        renderHeader();
         const totalBank = allCards().length;
-        const extCount = S.externalCards.length;
-        const custCount = S.customCards.length;
-        document.getElementById('d-streak').textContent = S.streak;
-        document.getElementById('d-xp').textContent = S.xp;
-        document.getElementById('d-mistakes').textContent = S.mistakes.length;
-        document.getElementById('df-mcount').textContent = S.mistakes.length;
-        document.getElementById('df-allcount').textContent = totalBank;
-        document.getElementById('d-bank-stats').textContent = `${totalBank} Cards Loaded • ${extCount} External • ${custCount} Custom`;
-        document.getElementById('btn-clear-extra').classList.toggle('hidden', extCount === 0 && custCount === 0);
-        const gPct = Math.min(100, Math.round((S.todayCards / 15) * 100));
-        document.getElementById('d-goal-txt').textContent = S.todayCards + ' / 15';
-        document.getElementById('d-goal-bar').style.width = gPct + '%';
-
-        document.querySelectorAll('#drill-filters .chip').forEach(b => {
-          b.classList.remove('active', 'rose-active');
-          if (b.dataset.df === curDF) b.classList.add(curDF === 'mistakes' ? 'rose-active' : 'active');
-        });
-
-        const map = new Map(allCards().map(c => [c.id, c]));
-        drillQueue = drillQueue.filter(id => map.has(id));
+        const mCount = S.mistakes.length;
+        document.getElementById('drill-stats').innerHTML = `
+          <span class="badge b-blue">Bank: ${totalBank}</span>
+          <span class="badge b-emerald">Today: ${S.todayCards}</span>
+          <span class="badge ${mCount ? 'b-rose' : 'b-slate'}">Mistakes: ${mCount}</span>
+        `;
         const stage = document.getElementById('drill-stage');
-
         if (!drillQueue.length) {
           stage.innerHTML = `
-            <div class="card" style="text-align:center;padding:24px 16px;">
-              <div style="font-size:32px;margin-bottom:6px;">${curDF === 'mistakes' ? '🎉' : '🏆'}</div>
-              <div class="section-title">${curDF === 'mistakes' ? 'Mistake Bank Cleared!' : 'Deck Complete!'}</div>
-              <p class="muted" style="margin:6px 0 14px;">${curDF === 'mistakes' ? 'Zero pending mistakes.' : 'Great session! Ready for another round?'}</p>
-              <button id="btn-drill-restart" class="btn btn-primary btn-sm" type="button">${curDF === 'mistakes' ? 'Practice All Cards' : 'Restart Deck'}</button>
+            <div class="card center" style="padding:28px 16px;">
+              <div style="font-size:28px;margin-bottom:6px;">🎉</div>
+              <div style="font-weight:800;font-size:15px;">No cards in this filter!</div>
+              <div class="muted" style="margin:6px 0 12px;">Switch filter above, shuffle, or load more PYQ JSON decks.</div>
+              <div class="row" style="justify-content:center;gap:8px;">
+                <button id="btn-reset-drill" class="btn btn-primary btn-sm" type="button">Reset Filter</button>
+              </div>
             </div>`;
           return;
         }
-
+        const map = new Map(allCards().map(c => [c.id, c]));
         const c = map.get(drillQueue[0]);
+        if (!c) { drillQueue.shift(); renderDrill(); return; }
+        if (c.id !== curCardId) { curCardId = c.id; saveUI(); }
         const isM = S.mistakes.includes(c.id);
+        const catLabel = CAT_NAMES[c.cat] || c.cat;
+
         stage.innerHTML = `
-          <div class="flashcard ${isM ? 'mistake-ring' : ''}">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="muted">Remaining in queue: <strong>${drillQueue.length}</strong></span>
+            <button id="btn-shuffle" class="btn btn-outline btn-sm" style="min-height:32px;padding:4px 10px;font-size:11.5px;" type="button">🔀 Shuffle</button>
+          </div>
+          <div class="flashcard">
             <div class="row-between">
-              <div class="row-wrap">
-                ${c.pyq ? `<span class="badge b-amber">★ ${esc(c.pyq)}</span>` : '<span class="badge b-indigo">High-Yield</span>'}
-                ${isM ? '<span class="badge b-rose">Retry — Mistake Bank</span>' : ''}
+              <div class="row" style="flex-wrap:wrap;">
+                <span class="badge b-blue">${esc(catLabel)}</span>
+                ${c.pyq ? `<span class="badge b-amber">★ ${esc(c.pyq)}</span>` : ''}
+                ${isM ? `<span class="badge b-rose">Mistake Bank</span>` : ''}
               </div>
-              <span class="muted" style="font-weight:700;">${drillQueue.length} left</span>
+              <span class="muted">#${esc(c.id)}</span>
             </div>
-
-            <div class="fc-q" id="fc-tap-area">${esc(c.q)}</div>
-
+            <div class="fc-q">${esc(c.q)}</div>
             ${!flipped ? `
-              <button id="btn-flip" class="btn btn-primary" type="button">Tap to Show Answer</button>
+              <button id="btn-flip" class="btn btn-primary w-full" type="button">Show Answer</button>
             ` : `
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div class="fc-ans-box">
-                  <div style="font-weight:800;color:var(--primary-dark);margin-bottom:4px;">${esc(c.a)}</div>
-                  ${c.exp ? `<div style="font-size:11.5px;color:#475569;">${esc(c.exp)}</div>` : ''}
+              <div class="fc-ans">
+                <div style="font-weight:800;color:#065F46;font-size:14px;margin-bottom:4px;">${esc(c.a)}</div>
+                ${c.exp ? `<div style="font-size:12.5px;color:#334155;line-height:1.45;">${esc(c.exp)}</div>` : ''}
+                <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px dashed #CBD5E1;flex-wrap:wrap;gap:6px;">
+                  <span class="muted" style="font-weight:700;">📄 Ref: ${esc(c.src)}</span>
+                  ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="min-height:30px;padding:4px 10px;font-size:11px;">Open PDF ↗</a>` : ''}
                 </div>
-                ${c.su ? `<div><a class="verify-link" href="${esc(c.su)}" target="_blank" rel="noopener noreferrer">Verify Source: ${esc(c.sl || 'Official Link')} ↗</a></div>` : ''}
-                <div class="grid-2">
-                  <button id="btn-missed" class="btn btn-rose" type="button">Missed It (Ask Again)</button>
-                  <button id="btn-gotit" class="btn btn-emerald" type="button">Got It (+10 XP)</button>
-                </div>
+              </div>
+              <div class="grid-2" style="margin-top:10px;">
+                <button id="btn-miss" class="btn btn-rose" type="button">✗ Missed It (Ask Again)</button>
+                <button id="btn-got" class="btn btn-emerald" type="button">✓ Got It (+10 XP)</button>
               </div>
             `}
-          </div>`;
+          </div>
+        `;
       }
-
-      // =========================================================================
-      // TAB 4: LINKS (31 VERIFIED + CUSTOM MANAGER)
-      // =========================================================================
-      function renderLinks() {
-        document.querySelectorAll('#link-filters .chip').forEach(b => b.classList.toggle('active', b.dataset.lf === curLF));
-        const q = linkQuery.trim().toLowerCase();
-        const list = document.getElementById('links-list');
-
-        const items = S.links.filter(l => {
-          if (curLF !== 'all' && l.cat !== curLF) return false;
-          if (q && !(l.title + ' ' + l.tag + ' ' + l.cat).toLowerCase().includes(q)) return false;
-          return true;
-        });
-
-        if (!items.length) {
-          list.innerHTML = '<div class="card" style="text-align:center;"><div class="section-title">No links found</div><div class="muted" style="margin-top:4px;">Try another keyword or tap "+ Add Link".</div></div>';
-          return;
-        }
-
-        list.innerHTML = items.map(l => {
-          const bCls = l.cat === 'YouTube Marathons' ? 'b-rose'
-            : l.cat === 'TNPSC PYQ PDFs' ? 'b-indigo'
-            : l.cat === 'Paper 1' ? 'b-amber' : 'b-emerald';
-          return `
-            <div class="link-card">
-              <a class="link-main" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
-                <div class="row-wrap">
-                  <span class="badge ${bCls}">${esc(l.cat)}</span>
-                  ${l.tag ? `<span class="badge b-slate">${esc(l.tag)}</span>` : ''}
-                </div>
-                <div class="link-title">${esc(l.title)} ↗</div>
-              </a>
-              <div class="link-actions">
-                <button class="mini-icon" data-edit-lk="${l.id}" type="button" title="Edit">✏️</button>
-                <button class="mini-icon" data-del-lk="${l.id}" type="button" title="Delete">🗑️</button>
-              </div>
-            </div>`;
-        }).join('');
-      }
-
-      // =========================================================================
-      // TAB 5: PLAN & FOCUS TIMER
-      // =========================================================================
-      function renderPlan() {
-        const m = S.dayMode || 'weekday';
-        document.querySelectorAll('#day-switcher .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.day === m));
-        const slots = PLAN_SLOTS[m];
-        let done = 0;
-        document.getElementById('plan-slots').innerHTML = slots.map(sl => {
-          const ck = !!S.checks[sl.id];
-          if (ck) done++;
-          return `
-            <button class="slot-btn ${ck ? 'checked' : ''}" data-slot="${sl.id}" type="button">
-              <div class="chk-box">${ck ? '✓' : ''}</div>
-              <div style="flex:1;min-width:0;">
-                <div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;">${sl.time}</div>
-                <div class="section-title" style="font-size:12.5px;margin-top:2px;${ck ? 'text-decoration:line-through;color:#94A3B8;' : ''}">${sl.title}</div>
-                <div class="muted" style="margin-top:2px;">${sl.desc}</div>
-              </div>
-            </button>`;
-        }).join('');
-        document.getElementById('plan-bar').style.width = Math.round((done / slots.length) * 100) + '%';
-        document.getElementById('plan-txt').textContent = done + '/' + slots.length;
-      }
-
-      let tTotal = 1500, tLeft = 1500, tInt = null;
-      function updateTimer() {
-        const mm = String(Math.floor(tLeft / 60)).padStart(2, '0');
-        const ss = String(tLeft % 60).padStart(2, '0');
-        document.getElementById('timer-display').textContent = mm + ':' + ss;
-        document.getElementById('timer-bar').style.width = ((tLeft / tTotal) * 100) + '%';
-        document.getElementById('timer-toggle').textContent = tInt ? 'Pause' : 'Start';
-      }
-      function setPreset(min) {
-        clearInterval(tInt); tInt = null;
-        tTotal = min * 60; tLeft = tTotal;
-        document.querySelectorAll('.timer-preset').forEach(b => b.classList.toggle('active', Number(b.dataset.min) === min));
-        updateTimer();
-      }
-
-      // =========================================================================
-      // EVENTS & NAVIGATION
-      // =========================================================================
-      function switchTab(name) {
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-        if (name === 'drill' && !drillQueue.length) { buildQueue(); renderDrill(); }
-      }
-
-      function bind() {
-        document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
-
-        // Date modal
-        document.getElementById('btn-date').addEventListener('click', () => {
-          document.getElementById('inp-date').value = S.examDate || '2027-02-20';
-          openModal('modal-date');
-        });
-        document.getElementById('save-date').addEventListener('click', () => {
-          const v = document.getElementById('inp-date').value;
-          if (v) { S.examDate = v; save(); renderHeader(); toast('Target date saved'); }
-          closeModal('modal-date');
-        });
-
-        // Backup modal
-        document.getElementById('btn-backup').addEventListener('click', () => openModal('modal-backup'));
-        document.getElementById('btn-export').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-          const u = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = u; a.download = 'aao434-backup-' + todayISO() + '.json'; a.click();
-          URL.revokeObjectURL(u);
-          toast('Backup exported');
-        });
-        document.getElementById('inp-import').addEventListener('change', e => {
-          const f = e.target.files[0]; if (!f) return;
-          const r = new FileReader();
-          r.onload = () => {
-            try {
-              const p = JSON.parse(r.result);
-              S = {
-                ...DEF_STATE, ...p,
-                statuses: p.statuses || {},
-                notes: p.notes || {},
-                mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
-                externalCards: Array.isArray(p.externalCards) ? p.externalCards : [],
-                customCards: Array.isArray(p.customCards) ? p.customCards : [],
-                links: Array.isArray(p.links) && p.links.length ? p.links : [...DEFAULT_LINKS],
-                checks: p.checks || {}
-              };
-              save(); closeModal('modal-backup'); renderAll(); toast('Backup restored!');
-            } catch (err) { toast('Invalid backup JSON'); }
-          };
-          r.readAsText(f);
-          e.target.value = '';
-        });
-
-        // Track events
-        document.getElementById('paper-switcher').addEventListener('click', e => {
-          const b = e.target.closest('.seg-btn'); if (!b) return;
-          curPaper = b.dataset.paper; renderTrack();
-        });
-        document.getElementById('track-filters').addEventListener('click', e => {
-          const b = e.target.closest('.chip'); if (!b) return;
-          curTF = b.dataset.tf; renderTrack();
-        });
-        document.getElementById('units-list').addEventListener('click', e => {
-          const tg = e.target.closest('[data-toggle-unit]');
-          if (tg) {
-            const id = tg.dataset.toggleUnit;
-            openUnits.has(id) ? openUnits.delete(id) : openUnits.add(id);
-            renderTrack(); return;
-          }
-          const cy = e.target.closest('[data-cycle]');
-          if (cy) {
-            const k = cy.dataset.cycle;
-            S.statuses[k] = ((S.statuses[k] || 0) + 1) % 3;
-            save(); renderTrack(); return;
-          }
-          const nt = e.target.closest('[data-toggle-note]');
-          if (nt) {
-            const id = nt.dataset.toggleNote;
-            openNotes.has(id) ? openNotes.delete(id) : openNotes.add(id);
-            renderTrack();
-          }
-        });
-        document.getElementById('units-list').addEventListener('input', e => {
-          const ta = e.target.closest('[data-note-unit]');
-          if (!ta) return;
-          S.notes[ta.dataset.noteUnit] = ta.value;
-          save();
-        });
-
-        // Cheats events
-        document.getElementById('cheat-search').addEventListener('input', e => { cheatQuery = e.target.value; renderCheats(); });
-        document.getElementById('cheat-filters').addEventListener('click', e => {
-          const b = e.target.closest('.chip'); if (!b) return;
-          curCF = b.dataset.cf; renderCheats();
-        });
-        document.getElementById('cheats-list').addEventListener('click', e => {
-          const tg = e.target.closest('[data-toggle-cheat]'); if (!tg) return;
-          const id = tg.dataset.toggleCheat;
-          openCheats.has(id) ? openCheats.delete(id) : openCheats.add(id);
-          renderCheats();
-        });
-
+// ... existing code ...
         // Drill events
         document.getElementById('drill-filters').addEventListener('click', e => {
           const b = e.target.closest('.chip'); if (!b) return;
-          curDF = b.dataset.df; buildQueue(); renderDrill();
+          curDF = b.dataset.df; curCardId = ''; saveUI(); buildQueue(); renderDrill();
         });
         document.getElementById('drill-stage').addEventListener('click', e => {
-          if (e.target.closest('#btn-flip') || (!flipped && e.target.closest('#fc-tap-area'))) {
-            flipped = true; renderDrill(); return;
-          }
-          if (e.target.closest('#btn-drill-restart')) {
-            if (curDF === 'mistakes') curDF = 'all';
+          if (e.target.closest('#btn-shuffle')) { shuffleDrillDeck(); return; }
+          if (e.target.closest('#btn-reset-drill')) {
+            curDF = 'all'; curCardId = ''; saveUI();
+            document.querySelectorAll('#drill-filters .chip').forEach(x => x.classList.toggle('active', x.dataset.df === 'all'));
             buildQueue(); renderDrill(); return;
           }
-          if (e.target.closest('#btn-missed')) {
-            const cid = drillQueue.shift();
-            if (cid) {
-              if (!S.mistakes.includes(cid)) S.mistakes.push(cid);
-              drillQueue.splice(Math.min(2, drillQueue.length), 0, cid);
-              markDailyActivity(); save();
+          if (e.target.closest('#btn-flip')) { flipped = true; renderDrill(); return; }
+          if (e.target.closest('#btn-miss')) {
+            const id = drillQueue.shift();
+            if (id) {
+              if (!S.mistakes.includes(id)) S.mistakes.push(id);
+              const pos = Math.min(2, drillQueue.length);
+              drillQueue.splice(pos, 0, id);
+              save();
             }
-            flipped = false; renderDrill(); toast('Logged to Mistake Bank'); return;
-          }
-          if (e.target.closest('#btn-gotit')) {
-            const cid = drillQueue.shift();
-            if (cid) {
-              S.mistakes = S.mistakes.filter(id => id !== cid);
-              S.xp += 10;
-              markDailyActivity(); save();
-            }
-            flipped = false; renderDrill(); toast('+10 XP!');
-          }
-        });
-
-        // Add Card & Load Deck Modal (Upload JSON / Fetch URL / Bulk Paste)
-        document.getElementById('btn-add-card').addEventListener('click', () => { document.getElementById('form-card').reset(); openModal('modal-card'); });
-        document.getElementById('form-card').addEventListener('submit', e => {
-          e.preventDefault();
-          const card = {
-            id: 'cc_' + Date.now(),
-            cat: document.getElementById('fc-cat').value,
-            pyq: '',
-            q: document.getElementById('fc-q').value.trim(),
-            a: document.getElementById('fc-a').value.trim(),
-            exp: document.getElementById('fc-e').value.trim(),
-            sl: document.getElementById('fc-sl').value.trim() || 'Custom Source',
-            su: document.getElementById('fc-su').value.trim()
-          };
-          if (!card.q || !card.a) return;
-          S.customCards.unshift(card); save(); closeModal('modal-card'); buildQueue(); renderDrill(); toast('Card added!');
-        });
-
-        document.getElementById('btn-load-deck').addEventListener('click', () => {
-          document.getElementById('bulk-input').value = '';
-          document.getElementById('deck-url-input').value = '';
-          openModal('modal-deck');
-        });
-
-        // Two-tap clear for External & Custom cards (no confirm() dialog)
-        let clearArmTimer = null;
-        document.getElementById('btn-clear-extra').addEventListener('click', function () {
-          if (this.dataset.armed !== '1') {
-            this.dataset.armed = '1';
-            this.textContent = 'Tap Again to Clear';
-            clearTimeout(clearArmTimer);
-            clearArmTimer = setTimeout(() => { this.dataset.armed = '0'; this.textContent = 'Clear Added'; }, 3000);
+            flipped = false; renderDrill();
+            toast('Added to Mistake Bank — will re-ask shortly');
             return;
           }
-          this.dataset.armed = '0';
-          this.textContent = 'Clear Added';
-          S.externalCards = [];
-          S.customCards = [];
-          save(); buildQueue(); renderDrill(); toast('Cleared external & custom cards');
-        });
-
-        // 1. Multi-file .json upload
-        document.getElementById('deck-file-input').addEventListener('change', async e => {
-          const files = Array.from(e.target.files || []);
-          if (!files.length) return;
-          let added = 0;
-          for (const f of files) {
-            try {
-              const text = await f.text();
-              const data = JSON.parse(text);
-              const arr = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : []);
-              added += mergeDeckCards(arr, 'external');
-            } catch (err) { toast('Invalid JSON in ' + f.name); }
-          }
-          e.target.value = '';
-          if (added > 0) { save(); closeModal('modal-deck'); buildQueue(); renderDrill(); toast(`Imported ${added} new cards!`); }
-          else toast('No new unique cards found');
-        });
-
-        // 2. Fetch Deck URL
-        document.getElementById('btn-fetch-deck').addEventListener('click', async () => {
-          const url = document.getElementById('deck-url-input').value.trim();
-          if (!url) return;
-          try {
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            const arr = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : []);
-            const added = mergeDeckCards(arr, 'external');
-            if (added > 0) { save(); closeModal('modal-deck'); buildQueue(); renderDrill(); toast(`Fetched ${added} new cards!`); }
-            else toast('No new unique cards found');
-          } catch (err) { toast('Fetch failed (check URL/CORS)'); }
-        });
-
-        // 3a. Copy JSON Schema (iframe-safe execCommand)
-        document.getElementById('btn-copy-schema').addEventListener('click', () => {
-          const schema = JSON.stringify([{
-            id: 'u1-01',
-            cat: 'Unit I: Accounting',
-            q: 'Question text here...',
-            a: 'Concise answer here...',
-            exp: 'Optional explanation...',
-            src: 'ICAI Ind AS 2',
-            url: 'https://www.icai.org/post/19165',
-            pyq: 'PYQ 2025'
-          }], null, 2);
-          const ta = document.createElement('textarea');
-          ta.value = schema;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); toast('JSON schema copied!'); }
-          catch (e) { toast('Copy failed'); }
-          document.body.removeChild(ta);
-        });
-
-        // 3b. Bulk Paste (JSON or TSV)
-        document.getElementById('btn-run-bulk').addEventListener('click', () => {
-          const raw = document.getElementById('bulk-input').value.trim();
-          if (!raw) return;
-          let added = 0;
-          try {
-            if (raw.startsWith('[') || raw.startsWith('{')) {
-              const data = JSON.parse(raw);
-              const arr = Array.isArray(data) ? data : (Array.isArray(data.cards) ? data.cards : []);
-              added = mergeDeckCards(arr, 'custom');
-            } else {
-              const parsed = [];
-              raw.split('\n').forEach(line => {
-                const parts = line.split('\t');
-                if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
-                  parsed.push({
-                    q: parts[0].trim(),
-                    a: parts[1].trim(),
-                    cat: (parts[2] || 'p2_1_5').trim(),
-                    url: (parts[3] || '').trim(),
-                    src: parts[3] ? 'Imported Source' : 'Custom'
-                  });
-                }
-              });
-              added = mergeDeckCards(parsed, 'custom');
+          if (e.target.closest('#btn-got')) {
+            const id = drillQueue.shift();
+            if (id) {
+              S.mistakes = S.mistakes.filter(x => x !== id);
+              S.xp += 10;
+              const t = todayISO();
+              if (S.todayDate !== t) { S.todayDate = t; S.todayCards = 0; }
+              S.todayCards += 1;
+              if (S.lastDate !== t) {
+                const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+                S.streak = (S.lastDate === yest) ? (S.streak + 1) : 1;
+                S.lastDate = t;
+              }
+              save();
+              renderHeader();
             }
-          } catch (err) { toast('Check JSON or Tab format'); return; }
-          if (added) { save(); closeModal('modal-deck'); buildQueue(); renderDrill(); toast(added + ' cards imported!'); }
-          else toast('No new unique cards found');
-        });
-
-        // Links
-        document.getElementById('link-search').addEventListener('input', e => { linkQuery = e.target.value; renderLinks(); });
-        document.getElementById('link-filters').addEventListener('click', e => {
-          const b = e.target.closest('.chip'); if (!b) return;
-          curLF = b.dataset.lf; renderLinks();
-        });
-        document.getElementById('btn-add-link').addEventListener('click', () => {
-          document.getElementById('ml-title').textContent = 'Add Study Link';
-          document.getElementById('lk-id').value = '';
-          document.getElementById('form-link').reset();
-          openModal('modal-link');
-        });
-        document.getElementById('form-link').addEventListener('submit', e => {
-          e.preventDefault();
-          const id = document.getElementById('lk-id').value;
-          const obj = {
-            title: document.getElementById('lk-title').value.trim(),
-            url: document.getElementById('lk-url').value.trim(),
-            cat: document.getElementById('lk-cat').value,
-            tag: document.getElementById('lk-tag').value.trim()
-          };
-          if (!obj.title || !obj.url) return;
-          if (id) { S.links = S.links.map(x => x.id === id ? { ...x, ...obj } : x); toast('Link updated'); }
-          else { S.links.unshift({ id: 'ul_' + Date.now(), ...obj }); toast('Link added'); }
-          save(); closeModal('modal-link'); renderLinks();
-        });
-        document.getElementById('links-list').addEventListener('click', e => {
-          const ed = e.target.closest('[data-edit-lk]');
-          if (ed) {
-            const it = S.links.find(x => x.id === ed.dataset.editLk); if (!it) return;
-            document.getElementById('ml-title').textContent = 'Edit Study Link';
-            document.getElementById('lk-id').value = it.id;
-            document.getElementById('lk-title').value = it.title;
-            document.getElementById('lk-url').value = it.url;
-            document.getElementById('lk-cat').value = it.cat;
-            document.getElementById('lk-tag').value = it.tag || '';
-            openModal('modal-link'); return;
+            flipped = false; renderDrill();
+            return;
           }
-          const dl = e.target.closest('[data-del-lk]');
-          if (dl) { S.links = S.links.filter(x => x.id !== dl.dataset.delLk); save(); renderLinks(); toast('Link deleted'); }
         });
 
-        // Plan & Timer
-        document.getElementById('day-switcher').addEventListener('click', e => {
-          const b = e.target.closest('.seg-btn'); if (!b) return;
-          S.dayMode = b.dataset.day; save(); renderPlan();
-        });
-        document.getElementById('plan-slots').addEventListener('click', e => {
-          const b = e.target.closest('[data-slot]'); if (!b) return;
-          S.checks[b.dataset.slot] = !S.checks[b.dataset.slot]; save(); renderPlan();
-        });
-        document.getElementById('btn-reset-day').addEventListener('click', () => {
-          PLAN_SLOTS[S.dayMode || 'weekday'].forEach(sl => { S.checks[sl.id] = false; });
-          save(); renderPlan(); toast('Day reset');
-        });
-        document.querySelectorAll('.timer-preset').forEach(b => b.addEventListener('click', () => setPreset(Number(b.dataset.min))));
-        document.getElementById('timer-toggle').addEventListener('click', () => {
-          if (tInt) { clearInterval(tInt); tInt = null; }
-          else {
-            if (tLeft <= 0) tLeft = tTotal;
-            tInt = setInterval(() => {
-              tLeft--;
-              if (tLeft <= 0) { tLeft = 0; clearInterval(tInt); tInt = null; toast('Focus session complete!'); }
-              updateTimer();
-            }, 1000);
+        // Persist & restore active tab across refreshes (URL hash + sessionStorage + localStorage)
+        const VALID_TABS = ['track', 'cheats', 'drill', 'links', 'plan', 'guide'];
+        const TAB_KEY = 'aao434_active_tab_v1';
+
+        function getSavedTab() {
+          const fromHash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+          if (VALID_TABS.includes(fromHash)) return fromHash;
+          try {
+            const fromSess = sessionStorage.getItem(TAB_KEY);
+            if (VALID_TABS.includes(fromSess)) return fromSess;
+            const fromLoc = localStorage.getItem(TAB_KEY);
+            if (VALID_TABS.includes(fromLoc)) return fromLoc;
+          } catch (e) {}
+          return null;
+        }
+
+        function persistTab(tab) {
+          if (!VALID_TABS.includes(tab)) return;
+          try {
+            sessionStorage.setItem(TAB_KEY, tab);
+            localStorage.setItem(TAB_KEY, tab);
+          } catch (e) {}
+          if (window.location.hash !== '#' + tab) {
+            try { history.replaceState(null, '', '#' + tab); } catch (e) { window.location.hash = tab; }
           }
-          updateTimer();
+        }
+
+        function activateTab(tab, shouldPersist = true) {
+          if (!VALID_TABS.includes(tab)) return;
+          if (typeof curTab !== 'undefined') curTab = tab;
+          document.querySelectorAll('[data-tab]').forEach(b => {
+            const isMatch = b.dataset.tab === tab;
+            b.classList.toggle('active', isMatch);
+            b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-panel], .tab-panel, .page-sec').forEach(sec => {
+            const secTab = sec.dataset.panel || (sec.id || '').replace(/^(tab-|sec-|panel-)/, '');
+            if (VALID_TABS.includes(secTab)) {
+              const show = secTab === tab;
+              sec.classList.toggle('active', show);
+              sec.style.display = show ? '' : 'none';
+            }
+          });
+          if (shouldPersist) persistTab(tab);
+          if (typeof saveUI === 'function') saveUI();
+        }
+
+        function restoreSavedTab() {
+          const saved = getSavedTab();
+          if (saved) activateTab(saved, true);
+        }
+
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('[data-tab]');
+          if (btn && VALID_TABS.includes(btn.dataset.tab)) {
+            persistTab(btn.dataset.tab);
+            queueMicrotask(() => activateTab(btn.dataset.tab, true));
+          }
+        }, true);
+
+        window.addEventListener('hashchange', () => {
+          const h = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+          if (VALID_TABS.includes(h)) activateTab(h, false);
         });
-        document.getElementById('timer-reset').addEventListener('click', () => { clearInterval(tInt); tInt = null; tLeft = tTotal; updateTimer(); });
-      }
 
-      function renderAll() {
-        renderHeader();
-        renderTrack();
-        renderCheats();
-        buildQueue();
-        renderDrill();
-        renderLinks();
-        renderPlan();
-        setPreset(25);
-      }
-
-      load();
-      bind();
-      renderAll();
-      autoLoadExternalDecks();
-    })();
-  </script>
-</body>
-</html>
+        restoreSavedTab();
+        setTimeout(restoreSavedTab, 50);
