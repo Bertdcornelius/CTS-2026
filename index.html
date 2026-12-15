@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1621,4 +1620,651 @@
           return;
         }
 
-        const map 
+        const map = new Map(allCards().map(c => [c.id, c]));
+        const c = map.get(drillQueue[0]);
+        if (!c) {
+          drillQueue.shift();
+          renderDrill();
+          return;
+        }
+
+        const isM = S.mistakes.includes(c.id);
+        const catLabel = CAT_NAMES[c.cat] || c.cat;
+
+        stage.innerHTML = `
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="muted">Remaining in queue: <strong>${drillQueue.length}</strong></span>
+            <button type="button" id="btn-shuffle" class="btn btn-outline btn-sm">🔀 Shuffle</button>
+          </div>
+          <div class="flashcard">
+            <div class="row-between">
+              <div class="row wrap">
+                <span class="badge b-blue">${esc(catLabel)}</span>
+                ${c.pyq ? `<span class="badge b-amber">★ ${esc(c.pyq)}</span>` : ''}
+                ${isM ? `<span class="badge b-rose">Mistake Bank</span>` : ''}
+              </div>
+              <span class="muted">#${esc(c.id)}</span>
+            </div>
+            <div class="fc-q">${esc(c.q)}</div>
+            ${!flipped ? `
+              <button type="button" id="btn-flip" class="btn btn-primary w-full">Show Answer</button>
+            ` : `
+              <div class="fc-ans">
+                <div style="font-weight:800;color:#065F46;font-size:14px;margin-bottom:4px;">${esc(c.a)}</div>
+                ${c.exp ? `<div style="font-size:12.5px;color:#334155;line-height:1.45;">${esc(c.exp)}</div>` : ''}
+                <div class="row-between wrap" style="margin-top:10px;padding-top:8px;border-top:1px dashed #CBD5E1;gap:6px;">
+                  <span class="muted" style="font-weight:700;">📄 Ref: ${esc(c.src)}</span>
+                  ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open PDF ↗</a>` : ''}
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:10px;">
+                <button type="button" id="btn-miss" class="btn btn-rose">✗ Missed It (Ask Again)</button>
+                <button type="button" id="btn-got" class="btn btn-emerald">✓ Got It (+10 XP)</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function autoLoadExternalDecks() {
+        fetch('decks/index.json', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(files => {
+            if (!Array.isArray(files) || !files.length) return;
+            return Promise.all(files.map(fn => {
+              const clean = String(fn || '').trim().replace(/^\.?\//, '');
+              const path = (clean.startsWith('decks/') || clean.startsWith('http://') || clean.startsWith('https://'))
+                ? clean
+                : ('decks/' + clean);
+              return fetch(path, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+            }));
+          })
+          .then(lists => {
+            if (!lists) return;
+            const flat = lists.flat();
+            if (flat.length) {
+              const res = mergeExternalCards(flat);
+              if (res.added > 0) {
+                save();
+                buildQueue();
+                renderDrill();
+                setTab(curTab);
+                toast(`Loaded ${res.added} PYQ cards from decks/`);
+              }
+            }
+          })
+          .catch(() => {});
+      }
+
+      // =========================================================================
+      // 12. LINKS RENDERER
+      // =========================================================================
+      let curLF = 'all';
+
+      function renderLinks() {
+        const q = (document.getElementById('inp-link-search').value || '').trim().toLowerCase();
+        const combined = [
+          ...S.customLinks.map(l => Object.assign({}, l, { isCustom: true })),
+          ...DEFAULT_LINKS.map(l => Object.assign({}, l, { isCustom: false }))
+        ];
+
+        const items = combined.filter(l => {
+          if (curLF === 'custom' && !l.isCustom) return false;
+          if (curLF !== 'all' && curLF !== 'custom' && l.cat !== curLF) return false;
+          if (!q) return true;
+          return (l.title + ' ' + (l.note || '') + ' ' + l.cat).toLowerCase().includes(q);
+        });
+
+        document.getElementById('links-list').innerHTML = items.map(l => `
+          <div class="card">
+            <div class="row-between wrap" style="margin-bottom:4px;">
+              <div style="font-weight:800;font-size:13.5px;flex:1;">${esc(l.title)}</div>
+              <span class="badge ${l.isCustom ? 'b-emerald' : 'b-slate'}">${esc(l.isCustom ? 'Custom' : l.cat.toUpperCase())}</span>
+            </div>
+            ${l.note ? `<div class="muted" style="margin-bottom:8px;">${esc(l.note)}</div>` : ''}
+            <div class="row-between">
+              <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Resource ↗</a>
+              ${l.isCustom ? `
+                <div class="row">
+                  <button type="button" class="btn btn-outline btn-sm btn-edit-link" data-id="${esc(l.id)}">Edit</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-del-link" data-id="${esc(l.id)}" style="color:var(--rose);">Delete</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `).join('') || '<div class="card center muted">No resource links match your filter.</div>';
+      }
+
+      // =========================================================================
+      // 13. DAILY PLAN & FOCUS TIMER
+      // =========================================================================
+      let timerSec = 25 * 60;
+      let timerInterval = null;
+
+      function updateTimerDisp() {
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('timer-disp').textContent = `${m}:${s}`;
+      }
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 660;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+
+      function renderPlan() {
+        const renderSlotList = (arr, targetId) => {
+          document.getElementById(targetId).innerHTML = arr.map(sl => {
+            const checked = Boolean(S.slots[sl.id]);
+            return `
+              <label class="slot-row">
+                <input type="checkbox" class="slot-chk" data-sid="${sl.id}" ${checked ? 'checked' : ''} />
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:var(--primary);">${esc(sl.time)}</div>
+                  <div style="font-size:13px;" class="${checked ? 'done-text' : ''}">${esc(sl.text)}</div>
+                </div>
+              </label>
+            `;
+          }).join('');
+        };
+        renderSlotList(WEEKDAY_SLOTS, 'weekday-slots');
+        renderSlotList(WEEKEND_SLOTS, 'weekend-slots');
+      }
+
+      // =========================================================================
+      // 14. EVENT LISTENERS & MODALS
+      // =========================================================================
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+      }
+
+      function parseBulkCards(raw) {
+        const text = raw.trim();
+        if (!text) return [];
+        if (text.startsWith('[') || text.startsWith('{')) {
+          const parsed = JSON.parse(text);
+          return Array.isArray(parsed) ? parsed : [parsed];
+        }
+        return text.split(/\r?\n/).map(line => {
+          const parts = line.split('\t');
+          if (parts.length < 2) return null;
+          return {
+            cat: 'p2_1_5',
+            q: parts[0].trim(),
+            a: parts[1].trim(),
+            src: (parts[2] || 'Bulk Imported').trim(),
+            url: (parts[3] || '').trim()
+          };
+        }).filter(Boolean);
+      }
+
+      function init() {
+        renderHeader();
+        renderTrack();
+        renderCheats();
+        buildQueue();
+        renderDrill();
+        renderLinks();
+        renderPlan();
+        setTab(getSavedTab());
+
+        // Bottom Nav Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => setTab(btn.dataset.tab));
+        });
+        window.addEventListener('hashchange', () => setTab(getSavedTab()));
+
+        // Exam Date
+        document.getElementById('inp-exam-date').addEventListener('change', e => {
+          S.examDate = e.target.value;
+          save();
+          renderHeader();
+          toast('Exam target date updated');
+        });
+
+        // Backup & Restore
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `AAO434_Backup_${todayISO()}.json`;
+          a.click();
+          toast('Backup JSON downloaded');
+        });
+
+        document.getElementById('inp-import').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result || '{}'));
+              S = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), data);
+              save();
+              renderHeader();
+              renderTrack();
+              buildQueue();
+              renderDrill();
+              renderLinks();
+              renderPlan();
+              toast('Backup restored successfully');
+            } catch (err) {
+              toast('Invalid JSON backup file');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Tracker Events
+        document.getElementById('track-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curTF = b.dataset.tf;
+          document.querySelectorAll('#track-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderTrack();
+        });
+
+        document.getElementById('track-list').addEventListener('click', e => {
+          const pill = e.target.closest('.status-pill');
+          if (!pill) return;
+          const key = `${pill.dataset.uid}:${pill.dataset.idx}`;
+          const next = ((Number(S.topics[key] || 0)) + 1) % 3;
+          S.topics[key] = next;
+          if (next === 2) S.xp += 5;
+          save();
+          renderHeader();
+          renderTrack();
+        });
+
+        document.getElementById('track-list').addEventListener('input', e => {
+          const ta = e.target.closest('.unit-note');
+          if (!ta) return;
+          S.notes[ta.dataset.uid] = ta.value;
+          save();
+        });
+
+        // Cheat Sheet Events
+        document.getElementById('inp-cheat-search').addEventListener('input', renderCheats);
+        document.getElementById('cheat-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curCF = b.dataset.cf;
+          document.querySelectorAll('#cheat-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderCheats();
+        });
+
+        // Drill Events
+        document.getElementById('drill-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curDF = b.dataset.df;
+          document.querySelectorAll('#drill-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          buildQueue();
+          renderDrill();
+        });
+
+        document.getElementById('drill-stage').addEventListener('click', e => {
+          if (e.target.closest('#btn-shuffle')) { shuffleDrillDeck(); return; }
+          if (e.target.closest('#btn-reset-drill')) {
+            curDF = 'all';
+            document.querySelectorAll('#drill-filters .chip').forEach(x => x.classList.toggle('active', x.dataset.df === 'all'));
+            buildQueue();
+            renderDrill();
+            return;
+          }
+          if (e.target.closest('#btn-flip')) { flipped = true; renderDrill(); return; }
+          if (e.target.closest('#btn-miss')) {
+            const id = drillQueue.shift();
+            if (id) {
+              if (!S.mistakes.includes(id)) S.mistakes.push(id);
+              drillQueue.splice(Math.min(2, drillQueue.length), 0, id);
+              save();
+            }
+            flipped = false;
+            renderDrill();
+            toast('Added to Mistake Bank — will re-ask shortly');
+            return;
+          }
+          if (e.target.closest('#btn-got')) {
+            const id = drillQueue.shift();
+            if (id) {
+              S.mistakes = S.mistakes.filter(x => x !== id);
+              S.xp += 10;
+              const t = todayISO();
+              if (S.todayDate !== t) { S.todayDate = t; S.todayCards = 0; }
+              S.todayCards += 1;
+              if (S.lastDate !== t) {
+                const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+                S.streak = (S.lastDate === yest) ? (S.streak + 1) : 1;
+                S.lastDate = t;
+              }
+              save();
+              renderHeader();
+            }
+            flipped = false;
+            renderDrill();
+            return;
+          }
+        });
+
+        // Deck Loader Modal
+        document.getElementById('btn-open-deck').addEventListener('click', () => openModal('modal-deck'));
+        document.getElementById('inp-deck-files').addEventListener('change', async e => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          let totalAdded = 0;
+          for (const f of files) {
+            try {
+              const txt = await f.text();
+              const arr = parseBulkCards(txt);
+              totalAdded += mergeExternalCards(arr).added;
+            } catch (err) {}
+          }
+          save();
+          buildQueue();
+          renderDrill();
+          closeAllModals();
+          toast(`Imported ${totalAdded} new cards`);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-fetch-deck').addEventListener('click', async () => {
+          const url = document.getElementById('inp-deck-url').value.trim();
+          if (!url) { toast('Enter a JSON URL first'); return; }
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            const data = await res.json();
+            const added = mergeExternalCards(Array.isArray(data) ? data : [data]).added;
+            save();
+            buildQueue();
+            renderDrill();
+            closeAllModals();
+            toast(`Fetched ${added} new cards`);
+          } catch (err) {
+            toast('Failed to fetch JSON URL');
+          }
+        });
+
+        document.getElementById('btn-copy-schema').addEventListener('click', () => {
+          const sample = JSON.stringify([
+            { cat: 'p2_1_5', pyq: 'PYQ Sep 26', q: '[Q1] Sample question?', a: 'Sample answer.', exp: 'Short note.', src: 'TNPSC Sep 2026 PDF — Q1', url: 'https://tnpsc.gov.in/tentative/document/04_2026_FIN_COST_ACC_434.pdf' }
+          ], null, 2);
+          navigator.clipboard?.writeText(sample);
+          toast('Sample JSON schema copied');
+        });
+
+        document.getElementById('btn-import-paste').addEventListener('click', () => {
+          try {
+            const arr = parseBulkCards(document.getElementById('inp-deck-paste').value);
+            if (!arr.length) { toast('No valid cards found'); return; }
+            const added = mergeExternalCards(arr).added;
+            save();
+            buildQueue();
+            renderDrill();
+            document.getElementById('inp-deck-paste').value = '';
+            closeAllModals();
+            toast(`Imported ${added} new cards`);
+          } catch (err) {
+            toast('Invalid JSON or Tab-separated format');
+          }
+        });
+
+        document.getElementById('btn-clear-ext').addEventListener('click', () => {
+          S.externalCards = [];
+          save();
+          buildQueue();
+          renderDrill();
+          toast('Cleared external imported cards');
+        });
+
+        // Add Custom Flashcard Modal
+        document.getElementById('btn-open-addcard').addEventListener('click', () => openModal('modal-card'));
+        document.getElementById('btn-save-card').addEventListener('click', () => {
+          const q = document.getElementById('fc-in-q').value.trim();
+          const a = document.getElementById('fc-in-a').value.trim();
+          if (!q || !a) { toast('Question and Answer are required'); return; }
+          S.customCards.unshift({
+            id: 'cust_' + Date.now(),
+            cat: document.getElementById('fc-in-cat').value,
+            pyq: 'Custom',
+            q,
+            a,
+            exp: document.getElementById('fc-in-exp').value.trim(),
+            src: document.getElementById('fc-in-src').value.trim() || 'My Note',
+            url: document.getElementById('fc-in-url').value.trim()
+          });
+          save();
+          buildQueue();
+          renderDrill();
+          ['fc-in-q', 'fc-in-a', 'fc-in-exp', 'fc-in-src', 'fc-in-url'].forEach(id => { document.getElementById(id).value = ''; });
+          closeAllModals();
+          toast('Custom flashcard saved');
+        });
+
+        // Links Events
+        document.getElementById('inp-link-search').addEventListener('input', renderLinks);
+        document.getElementById('link-filters').addEventListener('click', e => {
+          const b = e.target.closest('.chip');
+          if (!b) return;
+          curLF = b.dataset.lf;
+          document.querySelectorAll('#link-filters .chip').forEach(x => x.classList.toggle('active', x === b));
+          renderLinks();
+        });
+
+        document.getElementById('btn-open-addlink').addEventListener('click', () => {
+          document.getElementById('lk-edit-id').value = '';
+          document.getElementById('modal-link-title').textContent = '➕ Add Study Resource Link';
+          ['lk-in-title', 'lk-in-url', 'lk-in-note'].forEach(id => { document.getElementById(id).value = ''; });
+          openModal('modal-link');
+        });
+
+        document.getElementById('btn-save-link').addEventListener('click', () => {
+          const title = document.getElementById('lk-in-title').value.trim();
+          const url = document.getElementById('lk-in-url').value.trim();
+          if (!title || !url) { toast('Title and URL are required'); return; }
+          const editId = document.getElementById('lk-edit-id').value;
+          const obj = {
+            id: editId || ('clk_' + Date.now()),
+            title,
+            url,
+            cat: document.getElementById('lk-in-cat').value,
+            note: document.getElementById('lk-in-note').value.trim()
+          };
+          if (editId) {
+            const idx = S.customLinks.findIndex(x => x.id === editId);
+            if (idx >= 0) S.customLinks[idx] = obj;
+          } else {
+            S.customLinks.unshift(obj);
+          }
+          save();
+          renderLinks();
+          closeAllModals();
+          toast('Resource link saved');
+        });
+
+        document.getElementById('links-list').addEventListener('click', e => {
+          const ed = e.target.closest('.btn-edit-link');
+          if (ed) {
+            const item = S.customLinks.find(x => x.id === ed.dataset.id);
+            if (!item) return;
+            document.getElementById('lk-edit-id').value = item.id;
+            document.getElementById('modal-link-title').textContent = '✏️ Edit Resource Link';
+            document.getElementById('lk-in-title').value = item.title;
+            document.getElementById('lk-in-url').value = item.url;
+            document.getElementById('lk-in-cat').value = item.cat;
+            document.getElementById('lk-in-note').value = item.note || '';
+            openModal('modal-link');
+            return;
+          }
+          const del = e.target.closest('.btn-del-link');
+          if (del) {
+            S.customLinks = S.customLinks.filter(x => x.id !== del.dataset.id);
+            save();
+            renderLinks();
+            toast('Link removed');
+          }
+        });
+
+        // Plan & Focus Timer Events
+        document.getElementById('panel-plan').addEventListener('change', e => {
+          const chk = e.target.closest('.slot-chk');
+          if (!chk) return;
+          S.slots[chk.dataset.sid] = chk.checked;
+          if (chk.checked) S.xp += 15;
+          save();
+          renderHeader();
+          renderPlan();
+        });
+
+        document.getElementById('btn-reset-day').addEventListener('click', () => {
+          S.slots = {};
+          save();
+          renderPlan();
+          toast('Daily checklist reset');
+        });
+
+        document.querySelectorAll('.timer-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerSec = Number(btn.dataset.min) * 60;
+            updateTimerDisp();
+          });
+        });
+
+        document.getElementById('btn-timer-start').addEventListener('click', () => {
+          if (timerInterval) return;
+          timerInterval = setInterval(() => {
+            if (timerSec > 0) {
+              timerSec--;
+              updateTimerDisp();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              S.xp += 25;
+              save();
+              renderHeader();
+              playChime();
+              toast('Focus session complete! +25 XP');
+            }
+          }, 1000);
+        });
+
+        document.getElementById('btn-timer-pause').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        });
+
+        document.getElementById('btn-timer-reset').addEventListener('click', () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerSec = 25 * 60;
+          updateTimerDisp();
+        });
+
+        // GitHub Gist Sync Modal
+        document.getElementById('btn-open-sync').addEventListener('click', () => {
+          try {
+            const cfg = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
+            document.getElementById('sync-token').value = cfg.token || '';
+            document.getElementById('sync-gist-id').value = cfg.gistId || '';
+          } catch (e) {}
+          openModal('modal-sync');
+        });
+
+        document.getElementById('btn-sync-push').addEventListener('click', async () => {
+          const token = document.getElementById('sync-token').value.trim();
+          let gistId = document.getElementById('sync-gist-id').value.trim();
+          if (!token) { toast('Enter GitHub Gist token'); return; }
+          try {
+            const payload = {
+              description: 'AAO 434 Prep Hub Progress Sync',
+              public: false,
+              files: { 'aao434-state.json': { content: JSON.stringify(S) } }
+            };
+            const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+            const res = await fetch(url, {
+              method: gistId ? 'PATCH' : 'POST',
+              headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Sync failed');
+            const data = await res.json();
+            gistId = data.id;
+            document.getElementById('sync-gist-id').value = gistId;
+            localStorage.setItem(SYNC_KEY, JSON.stringify({ token, gistId }));
+            toast('Pushed progress to Gist!');
+          } catch (err) {
+            toast('Gist push failed — check token scope');
+          }
+        });
+
+        document.getElementById('btn-sync-pull').addEventListener('click', async () => {
+          const token = document.getElementById('sync-token').value.trim();
+          const gistId = document.getElementById('sync-gist-id').value.trim();
+          if (!token || !gistId) { toast('Token and Gist ID required'); return; }
+          try {
+            const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+              headers: { 'Authorization': `token ${token}` }
+            });
+            if (!res.ok) throw new Error('Pull failed');
+            const data = await res.json();
+            const content = data.files && data.files['aao434-state.json'] && data.files['aao434-state.json'].content;
+            if (!content) throw new Error('Empty gist');
+            S = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(content));
+            localStorage.setItem(SYNC_KEY, JSON.stringify({ token, gistId }));
+            save();
+            renderHeader();
+            renderTrack();
+            buildQueue();
+            renderDrill();
+            renderLinks();
+            renderPlan();
+            closeAllModals();
+            toast('Pulled progress from Gist!');
+          } catch (err) {
+            toast('Gist pull failed');
+          }
+        });
+
+        document.getElementById('btn-sync-clear').addEventListener('click', () => {
+          localStorage.removeItem(SYNC_KEY);
+          document.getElementById('sync-token').value = '';
+          document.getElementById('sync-gist-id').value = '';
+          toast('Cloud sync disconnected');
+        });
+
+        // Close modals
+        document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
+        document.querySelectorAll('.modal-backdrop').forEach(bg => {
+          bg.addEventListener('click', e => { if (e.target === bg) closeAllModals(); });
+        });
+
+        // Auto-load external decks from decks/index.json
+        autoLoadExternalDecks();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
