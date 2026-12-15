@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="pwa-manifest" rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>AAO 434 Prep Hub • TNPSC Post Code 3740</title>
   <style>
     :root {
@@ -740,22 +742,30 @@
     (function () {
       'use strict';
 
-      // Dynamic PWA Manifest
-      try {
-        const manifest = {
-          name: 'AAO 434 Prep Hub',
-          short_name: 'AAO 434',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#f1f5f9',
-          theme_color: '#0f172a'
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
+      // Fallback Dynamic PWA Manifest if manifest.json is not yet uploaded to repo root
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (manifestEl) {
+        manifestEl.addEventListener('error', function () {
+          try {
+            const pageUrl = window.location.origin + window.location.pathname;
+            const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='256' y='245' font-family='sans-serif' font-size='150' font-weight='800' fill='%23ffffff' text-anchor='middle'%3E434%3C/text%3E%3Ctext x='256' y='355' font-family='sans-serif' font-size='76' font-weight='700' fill='%2334d399' text-anchor='middle'%3EAAO%3C/text%3E%3C/svg%3E";
+            const fallback = {
+              id: pageUrl,
+              name: 'AAO 434 Prep Hub',
+              short_name: 'AAO 434',
+              start_url: pageUrl,
+              scope: pageUrl.substring(0, pageUrl.lastIndexOf('/') + 1),
+              display: 'standalone',
+              background_color: '#f1f5f9',
+              theme_color: '#0f172a',
+              icons: [
+                { src: svgIcon, sizes: '192x192 512x512', type: 'image/svg+xml', purpose: 'any' }
+              ]
+            };
+            manifestEl.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(fallback));
+          } catch (e) {}
+        }, { once: true });
+      }
 
       const STORAGE_KEY = 'aao434_hub_state_v4';
       const SYNC_KEY = 'aao434_gist_cfg_v1';
