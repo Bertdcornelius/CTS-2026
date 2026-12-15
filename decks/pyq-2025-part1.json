@@ -1,902 +1,102 @@
 [
-  {
-    "id": "p25-1",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q1] Free cash flow is the difference between?",
-    "a": "NOPAT - Net Investment + Depreciation (as per TNPSC 2025 key; note: standard formula is NOPAT - Net Investment, or Operating Cash Flow - CapEx).",
-    "src": "TNPSC Code 434 (2025) Q1",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-2",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q2] Risk-free return = 8%, Beta = 1.25, Market return = 12%. What is the cost of equity under CAPM?",
-    "a": "13% (Ke = Rf + Beta × (Rm - Rf) = 8% + 1.25 × (12% - 8%) = 8% + 5% = 13%).",
-    "src": "TNPSC Code 434 (2025) Q2",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-3",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q3] To increase the given present value, how should the discount rate be adjusted?",
-    "a": "Downward (Present value and discount rate have an inverse relationship).",
-    "src": "TNPSC Code 434 (2025) Q3",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-4",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q4] Which bond gives the bondholder the right to sell the instrument back to the issuer at a specified price on designated dates?",
-    "a": "Puttable bond.",
-    "src": "TNPSC Code 434 (2025) Q4",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-5",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q5] Which method is considered appropriate while valuing intangible assets (Multiple / Relative / Consistent / Exclusive)?",
-    "a": "Relative (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q5",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-6",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q6] How is Goodwill calculated in an acquisition?",
-    "a": "Goodwill = Purchase consideration in an acquisition less fair value of net assets acquired.",
-    "src": "TNPSC Code 434 (2025) Q6",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-7",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q7] Which models are generally used in valuation of Human Resources under the Income approach?",
-    "a": "Lev and Schwartz model, and Flamholtz's Stochastic Rewards valuation model.",
-    "src": "TNPSC Code 434 (2025) Q7",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-8",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q8] Which approach stipulates that material should arrive at the factory only as and when needed?",
-    "a": "JIT (Just In Time).",
-    "src": "TNPSC Code 434 (2025) Q8",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-9",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q9] What is the impact on net income when opening inventory is overstated (other things remaining constant)?",
-    "a": "Net income for the accounting period will be understated (overstated opening stock increases COGS, reducing profit).",
-    "src": "TNPSC Code 434 (2025) Q9",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-10",
-    "u": "U10",
-    "pyq": "2025",
-    "q": "[Q10] In which situation would a company likely have the need for business valuation?",
-    "a": "When deciding the appropriate price to pay in a takeover.",
-    "src": "TNPSC Code 434 (2025) Q10",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-11",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q11] What is E.R.P. covering functional areas like logistics, production, finance, and HR?",
-    "a": "Fully integrated business management system.",
-    "src": "TNPSC Code 434 (2025) Q11",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-12",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q12] What does C.R.M. stand for in E.R.P.?",
-    "a": "Customer Relationship Management.",
-    "src": "TNPSC Code 434 (2025) Q12",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-13",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q13] What does R.B.A.C. stand for in ERP?",
-    "a": "Role Based Access Control.",
-    "src": "TNPSC Code 434 (2025) Q13",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-14",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q14] In ERP, issue of raw material from stores to production units is done by which module?",
-    "a": "Production Planning (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q14",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-15",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q15] In ERP, asset accounting activity is done by which module?",
-    "a": "FA (Financial Accounting).",
-    "src": "TNPSC Code 434 (2025) Q15",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-16",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q16] Life Insurance policy of a sole proprietor matured for Rs. 1,00,000 and was retained in the business. How is it treated?",
-    "a": "Additional capital.",
-    "src": "TNPSC Code 434 (2025) Q16",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-17",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q17] Which of the following is NOT referred to as a Non-Profit Organisation (Social Club / Private Medical Organisations / Trade Unions / Charitable Trusts)?",
-    "a": "Private Medical Organisations.",
-    "src": "TNPSC Code 434 (2025) Q17",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-18",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q18] Surplus on publication of brochure is Rs. 45,000 (I&E a/c). Advt charges yet to be received = Rs. 5,500. What appears in Receipts & Payments a/c?",
-    "a": "Rs. 39,500 as receipts (45,000 - 5,500 accrued income not yet received in cash).",
-    "src": "TNPSC Code 434 (2025) Q18",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-19",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q19] Which matches are correct? (1) Receipts & Payments a/c - Real a/c (2) Income & Expenditure a/c - Has opening balance (3) Branch adjustment a/c - Nominal a/c",
-    "a": "(1) and (3) are correct (I&E a/c is a nominal account and has no opening balance).",
-    "src": "TNPSC Code 434 (2025) Q19",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-20",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q20] Opening capital Rs. 1,00,000. Closing stock Rs. 60,000, Closing cash Rs. 20,000. Drawings Rs. 5,000/month. Profit or loss?",
-    "a": "Rs. 40,000 profit (Closing Capital 80,000 + Drawings 60,000 - Opening Capital 1,00,000 = 40,000).",
-    "src": "TNPSC Code 434 (2025) Q20",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-21",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q21] Goods returned by Madurai Branch on 28th March (Rs. 10,000) not yet received by HO on 31st March. Journal entry in HO books?",
-    "a": "Debit Goods in Transit a/c, Credit Madurai Branch a/c.",
-    "src": "TNPSC Code 434 (2025) Q21",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-22",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q22] Under Stock and Debtors system, Branch Adjustment Account is prepared for finding ____ and it is a ____ account.",
-    "a": "Gross profit; Nominal account.",
-    "src": "TNPSC Code 434 (2025) Q22",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-23",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q23] Under Debtors system, when goods supplied by HO are not received by branch at year-end, what is the entry?",
-    "a": "Debit Goods in Transit a/c, Credit Branch a/c.",
-    "src": "TNPSC Code 434 (2025) Q23",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-24",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q24] HO invoices goods to branch at 20% less than list price, which is cost plus 100%. What is invoice price as % of cost?",
-    "a": "160% of cost price (List price = 200% of cost; less 20% of 200 = 40 -> 160%).",
-    "src": "TNPSC Code 434 (2025) Q24",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-25",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q25] How is Computer Software classified under Schedule III of Companies Act 2013?",
-    "a": "Other Intangible assets.",
-    "src": "TNPSC Code 434 (2025) Q25",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-26",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q26] On what basis are Advertising expenses apportioned between departments?",
-    "a": "Sales amount (Turnover ratio).",
-    "src": "TNPSC Code 434 (2025) Q26",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-27",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q27] Which section of the Co-operative Societies Act, 1912 contains provisions for auditing and checking of accounts?",
-    "a": "Section 17.",
-    "src": "TNPSC Code 434 (2025) Q27",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-28",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q28] Who appoints the auditor of a co-operative society?",
-    "a": "Registrar of Co-operative Societies.",
-    "src": "TNPSC Code 434 (2025) Q28",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-29",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q29] As per RBI norms, on what basis must every bank recognise income on Non-Performing Assets (NPAs)?",
-    "a": "Cash basis (only on actual receipt).",
-    "src": "TNPSC Code 434 (2025) Q29",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-30",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q30] Electricity companies appropriate 1/4% to 1/2% of original cost of fixed assets each year (up to 5%) to which reserve?",
-    "a": "Contingency Reserve.",
-    "src": "TNPSC Code 434 (2025) Q30",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-31",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q31] Under which head is 'Calls in advance' classified in Schedule III Balance Sheet?",
-    "a": "Other current liability.",
-    "src": "TNPSC Code 434 (2025) Q31",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-32",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q32] Under which head are 'Acceptances, endorsements and other obligations' shown in a Banking Company's Balance Sheet?",
-    "a": "Contingent Liabilities (Schedule 12).",
-    "src": "TNPSC Code 434 (2025) Q32",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-33",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q33] How is 'Debenture Interest paid' by a Non-Investment Company classified in Cash Flow Statement?",
-    "a": "Cash outflow from financing activity.",
-    "src": "TNPSC Code 434 (2025) Q33",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-34",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q34] Schedule III of Companies Act 2013 has three divisions. Division III is applicable only to?",
-    "a": "Non-Banking Financial Companies (NBFCs) whose financial statements are drawn up in compliance with Ind AS.",
-    "src": "TNPSC Code 434 (2025) Q34",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-35",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q35] Under Schedule III Balance Sheet, 'Deferred Tax Liabilities' are shown under?",
-    "a": "Non-current liabilities.",
-    "src": "TNPSC Code 434 (2025) Q35",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-36",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q36] As per Ind AS 2, where specific identification is not applicable, cost of inventories is valued by?",
-    "a": "First-in, First-out (FIFO) and Weighted Average Cost formula (LIFO is prohibited).",
-    "src": "TNPSC Code 434 (2025) Q36",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-37",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q37] Voluntary Retirement Scheme (VRS) is a type of which employee benefit under Ind AS 19?",
-    "a": "Terminal (Termination) benefits.",
-    "src": "TNPSC Code 434 (2025) Q37",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-38",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q38] Ind AS 16 (PPE) does NOT apply to which assets?",
-    "a": "Biological assets related to agricultural activity, Non-regenerative resources (mineral rights/reserves), and Non-current assets classified as held for sale.",
-    "src": "TNPSC Code 434 (2025) Q38",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-39",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q39] Which of the following is NOT excluded from the cost of inventory (Selling cost / Admin cost / Abnormal loss / Carriage inward and freight)?",
-    "a": "Carriage inward and freight (included in cost of purchase under Ind AS 2).",
-    "src": "TNPSC Code 434 (2025) Q39",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-40",
-    "u": "U1",
-    "pyq": "2025",
-    "q": "[Q40] Dealer bought 1,000 cars costing Rs. 2,80,000 each on deferred payment of Rs. 25,000/month × 12 months. Cost of 20 cars closing stock under Ind AS 2?",
-    "a": "Rs. 56,00,000 (20 × Rs. 2,80,000 cash price; the extra Rs. 20,000/car is financing/interest cost, not inventory cost).",
-    "src": "TNPSC Code 434 (2025) Q40",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-41",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q41] College received Rs. 1 cr Govt project grant. Evaluate: (i) Study grant letter conditions (ii) Trace receipt in bank statement (iii) Check if fund account is shown as asset in BS.",
-    "a": "True, True, False (Project fund account is shown as a Liability, not an Asset).",
-    "src": "TNPSC Code 434 (2025) Q41",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-42",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q42] Who appoints the statutory auditor for Regional Rural Banks (RRBs)?",
-    "a": "The Bank itself with the approval of the Central Government.",
-    "src": "TNPSC Code 434 (2025) Q42",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-43",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q43] Match appointment of auditors: (a) Nationalised bank (b) Co-operative society (c) Trusts (d) Banking companies.",
-    "a": "Nationalised bank -> RBI (approval); Co-op society -> Registrar; Trusts -> Board of Trustees; Banking companies -> Shareholders.",
-    "src": "TNPSC Code 434 (2025) Q43",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-44",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q44] Fees condonation reconciliation, deposit certificate interest verification, and grant papers checking are special steps in which audit?",
-    "a": "Audit of educational institutions.",
-    "src": "TNPSC Code 434 (2025) Q44",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-45",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q45] Who appoints the first auditor of a Multi-State Co-operative Society?",
-    "a": "Board of the Society (within 1 month of registration).",
-    "src": "TNPSC Code 434 (2025) Q45",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-46",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q46] Installed capacity under Cost Audit is determined based on which factors?",
-    "a": "Manufacturer's technical specifications and Number of shifts (normal time lost in batch changeover is excluded from installed capacity).",
-    "src": "TNPSC Code 434 (2025) Q46",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-47",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q47] Which form is used for filing a Cost Audit Report with the Central Government?",
-    "a": "CRA-4 (within 30 days of receipt of CRA-3 by the company).",
-    "src": "TNPSC Code 434 (2025) Q47",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-48",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q48] Which item appears ONLY in cost records (not in financial accounts)?",
-    "a": "Notional interest on capital.",
-    "src": "TNPSC Code 434 (2025) Q48",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-49",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q49] Which of these are Non-Regulated sectors under Cost Audit: (1) Turbo jets (2) Fertilisers (3) Sugar & industrial alcohol (4) Arms & ammunitions (5) Iron & steel?",
-    "a": "(1) Turbo jets, (4) Arms & ammunitions, and (5) Iron & steel (Fertilisers and Sugar are Regulated sectors).",
-    "src": "TNPSC Code 434 (2025) Q49",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-50",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q50] True/False: (1) Unqualified report has no qualification/reservation. (2) In qualified report, auditor forms an opinion that conflicts with FS view on a matter.",
-    "a": "Both (1) and (2) are True.",
-    "src": "TNPSC Code 434 (2025) Q50",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-51",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q51] Identify Key Audit Matters: (1) Impairment assessment (2) Provisions for losses/contingencies (3) Valuation of financial instruments (4) Revenue recognition (5) Very small issues.",
-    "a": "(1), (2), (3) and (4) are Key Audit Matters.",
-    "src": "TNPSC Code 434 (2025) Q51",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-52",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q52] To draw users' attention to a matter presented/disclosed in the financial statements, what paragraph does the auditor include?",
-    "a": "Emphasis of Matter paragraph (SA 706).",
-    "src": "TNPSC Code 434 (2025) Q52",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-53",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q53] Which work of the internal audit function can be used by the external auditor (SA 610)?",
-    "a": "Substantive procedures involving limited judgment.",
-    "src": "TNPSC Code 434 (2025) Q53",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-54",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q54] Who is responsible for maintaining effective Internal Financial Controls (IFC)?",
-    "a": "Management.",
-    "src": "TNPSC Code 434 (2025) Q54",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-55",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q55] Arrange steps in a Risk-Based Internal Audit plan: (1) Derive residual risk rating (2) Derive frequency of audit (3) Assess control environment (4) Develop audit plan.",
-    "a": "(3) Assess control environment -> (1) Derive residual risk rating -> (2) Derive frequency of audit -> (4) Develop audit plan.",
-    "src": "TNPSC Code 434 (2025) Q55",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-56",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q56] Employees answer a set of internal control questions followed by discussion with the audit team. What evaluation method is this?",
-    "a": "Internal Control Questionnaire (ICQ).",
-    "src": "TNPSC Code 434 (2025) Q56",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-57",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q57] What are the objectives of audit of local bodies?",
-    "a": "All 5: fairness of FS presentation, strength/weakness of financial control, legal/administrative adherence, value for money spent, and detection/prevention of error, fraud & misuse.",
-    "src": "TNPSC Code 434 (2025) Q57",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-58",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q58] What are the key elements of an Internal Audit Report?",
-    "a": "All 4: Objective/scope/approach overview, compliance with Standards on Internal Audit (SIA), executive summary of key observations, and summary of corrective actions.",
-    "src": "TNPSC Code 434 (2025) Q58",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-59",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q59] What provides the most persuasive audit evidence of ownership of properties?",
-    "a": "Asking management for registration documents (title deeds) and inspecting/verifying them.",
-    "src": "TNPSC Code 434 (2025) Q59",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-60",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q60] What methods are generally used for obtaining audit evidence?",
-    "a": "All 4: Inspection, Observation, Inquiry and confirmation, and Computation & analytical review.",
-    "src": "TNPSC Code 434 (2025) Q60",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-61",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q61] External confirmation from a trade receivable proves existence, rights, and proper recording—what does it NOT prove?",
-    "a": "That the trade receivable is properly valued (e.g., collectibility / provision for doubtful debts).",
-    "src": "TNPSC Code 434 (2025) Q61",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-62",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q62] Which are essential characteristics of a good audit report: (1) Brevity (2) Firmness (3) Partiality (4) Subjectivity?",
-    "a": "(1) Brevity and (2) Firmness only.",
-    "src": "TNPSC Code 434 (2025) Q62",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-63",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q63] Under SA 701, which area should an auditor NOT take into account solely as reported to determine a Key Audit Matter?",
-    "a": "Areas of high risk as assessed and reported by management's expert (auditor considers areas of higher assessed risk of material misstatement per SA 315).",
-    "src": "TNPSC Code 434 (2025) Q63",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-64",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q64] Which of the following is NOT an advantage of an audit?",
-    "a": "It enhances risk of management bias (actually audit reduces management bias).",
-    "src": "TNPSC Code 434 (2025) Q64",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-65",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q65] What is the detailed set of instructions given to assistants in an engagement team called?",
-    "a": "Audit programme.",
-    "src": "TNPSC Code 434 (2025) Q65",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-66",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q66] Which is the odd one out regarding documentation of risk of material misstatement?",
-    "a": "Precise calculation of risk of material misstatements has to be documented (audit risk is a matter of judgment, not precise mathematical calculation).",
-    "src": "TNPSC Code 434 (2025) Q66",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-67",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q67] Number & location of branches, financial reporting framework, and expected time of completion are primarily relevant for?",
-    "a": "Establishing overall audit strategy (SA 300).",
-    "src": "TNPSC Code 434 (2025) Q67",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-68",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q68] 'There is no requirement for Audit working papers while conducting an audit and they only result in loss of time.' This statement is?",
-    "a": "Incorrect (SA 230 mandates audit documentation).",
-    "src": "TNPSC Code 434 (2025) Q68",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-69",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q69] Limited assurance engagement: (I) Obtains sufficient appropriate evidence for reasonable conclusions. (II) Review of interim financial info is an example.",
-    "a": "Statement I is incorrect, Statement II is correct (limited assurance gives moderate/lower assurance, not reasonable assurance).",
-    "src": "TNPSC Code 434 (2025) Q69",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-70",
-    "u": "U2",
-    "pyq": "2025",
-    "q": "[Q70] Which are types of assurance engagements?",
-    "a": "All 4: Reasonable assurance, Limited assurance, Assurance on projections/assumptions, and Assurance on design & operation of controls.",
-    "src": "TNPSC Code 434 (2025) Q70",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-71",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q71] Under GST Act 2017, a factor, broker, commission agent, or arhatia supplying/receiving goods or services on behalf of another is called?",
-    "a": "Agent (Sec 2(5) CGST Act).",
-    "src": "TNPSC Code 434 (2025) Q71",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-72",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q72] Supply of goods/services including digital products over digital or electronic networks is termed as?",
-    "a": "Electronic commerce (Sec 2(44) CGST Act).",
-    "src": "TNPSC Code 434 (2025) Q72",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-73",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q73] Which statements define Supply under GST? (1) Employee to employer services (2) Court/tribunal services (3) Supply of goods/services/both (4) For consideration in course/furtherance of business.",
-    "a": "(3) and (4) are correct ((1) and (2) are in Schedule III — neither goods nor services).",
-    "src": "TNPSC Code 434 (2025) Q73",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-74",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q74] Supplier suppressed a sale and paid GST later against a fraud SCN u/s 74 CGST Act. Can the recipient distributor claim ITC?",
-    "a": "ITC Not allowed (blocked under Section 17(5)(i) of CGST Act).",
-    "src": "TNPSC Code 434 (2025) Q74",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-75",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q75] A supply comprising two or more naturally bundled supplies, one of which is a principal supply, is treated as?",
-    "a": "Composite supply (taxed at the rate of the principal supply).",
-    "src": "TNPSC Code 434 (2025) Q75",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-76",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q76] Chennai comedian hosts a birthday comedy show in Singapore for a recipient living in Mumbai. What is the Place of Supply?",
-    "a": "Mumbai (Sec 12(7) IGST: if an event is held outside India, PoS is the location of the recipient).",
-    "src": "TNPSC Code 434 (2025) Q76",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-77",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q77] Which item is EXCLUDED from 'Aggregate Turnover' under GST?",
-    "a": "Inward supplies on which tax is payable under Reverse Charge Mechanism (RCM).",
-    "src": "TNPSC Code 434 (2025) Q77",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-78",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q78] A gift pack comprising Chocolates, Candies, Sweets, and Balloons sold for a single price is what type of supply?",
-    "a": "Mixed supply (taxed at the highest applicable GST rate among the items).",
-    "src": "TNPSC Code 434 (2025) Q78",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-79",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q79] What is the quantum of penalty for under-reported income under Section 270A(7) of the Income Tax Act?",
-    "a": "50% of the amount of tax payable on under-reported income (200% for misreporting).",
-    "src": "TNPSC Code 434 (2025) Q79",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-80",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q80] Under the Customs Act, 1962, the rule-making power (Sec 156) is delegated to?",
-    "a": "Central Government (CBIC makes Regulations u/s 157).",
-    "src": "TNPSC Code 434 (2025) Q80",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-81",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q81] Passenger buys lunch on a New Delhi–Kolkata flight; food was loaded onto the aircraft at New Delhi. Place of Supply?",
-    "a": "New Delhi (Sec 10(1)(e) IGST: location where goods are taken on board the conveyance).",
-    "src": "TNPSC Code 434 (2025) Q81",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-82",
-    "u": "U3",
-    "pyq": "2025",
-    "q": "[Q82] A 3% Rs. 1,000 bond with 5 years left was purchased for Rs. 800 (prevailing rate 8% -> 9%). What was the TNPSC 2025 keyed yield answer?",
-    "a": "10.4% (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q82",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-83",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q83] Which statement is correct for destroyed goods under Sec 23 of Customs Act, 1962?",
-    "a": "The importer is not required to pay duty on such goods (remission of duty if lost/destroyed before clearance for home consumption).",
-    "src": "TNPSC Code 434 (2025) Q83",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-84",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q84] E-Commerce Operator handles Rs. 1,50,000 intra-state taxable supplies in Oct 2023. What TDS/TCS applies?",
-    "a": "TCS: CGST Rs. 750 (0.5%) and SGST Rs. 750 (0.5%) (note: w.e.f. 10.07.2024 TCS rate was reduced to 0.25% CGST + 0.25% SGST).",
-    "src": "TNPSC Code 434 (2025) Q84",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-85",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q85] Imported goods value = Rs. 10,00,000; BCD = 10%; SWS = 10% of BCD. Compute value for payment of IGST.",
-    "a": "Rs. 11,10,000 (10,00,000 + BCD 1,00,000 + SWS 10,000).",
-    "src": "TNPSC Code 434 (2025) Q85",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-86",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q86] On which securities is TDS u/s 193 NOT applicable: (i) National Development Bonds (ii) 7-year NSC (iii) Listed debentures (iv) 8% Saving bonds > Rs. 10,000?",
-    "a": "(i) National Development Bonds and (ii) 7-year National Savings Certificates.",
-    "src": "TNPSC Code 434 (2025) Q86",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-87",
-    "u": "U5",
-    "pyq": "2025",
-    "q": "[Q87] Under MSME 2020 definition (w.e.f. 1.7.2020), what are the investment and turnover limits for a Small enterprise?",
-    "a": "Investment up to Rs. 10 crore and Turnover up to Rs. 50 crore (note: Budget 2025 proposed raising Small limits to Rs. 25 cr / Rs. 100 cr).",
-    "src": "TNPSC Code 434 (2025) Q87",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-88",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q88] Co-op society income: Processing w/ power 10k, Collective labour 15k, Interest from another co-op 30k, HP 80k, Other business 61k. Taxable income?",
-    "a": "Rs. 1,01,000 (Total 1,96,000 minus Sec 80P deductions: 15,000 labour + 30,000 co-op interest + 50,000 general business = 95,000).",
-    "src": "TNPSC Code 434 (2025) Q88",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-89",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q89] Mr. X (resident) wins exactly Rs. 10,000 in a lottery. What TDS applies?",
-    "a": "No tax is deductible at source (Sec 194B applies only when winnings exceed Rs. 10,000).",
-    "src": "TNPSC Code 434 (2025) Q89",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-90",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q90] What is the maximum exemption for Compensatory Field Area Allowance under the old tax regime?",
-    "a": "Rs. 2,600 per month.",
-    "src": "TNPSC Code 434 (2025) Q90",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-91",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q91] Resident receives Rs. 4.10L on LIC policy taken on 31.03.2012 (Sum assured Rs. 3.70L, annual premium Rs. 30,100). TDS u/s 194DA?",
-    "a": "No tax is to be deducted u/s 194DA (Policy issued before 1.4.2012; premium Rs. 30,100 <= 20% of Rs. 3.70L, so exempt u/s 10(10D)).",
-    "src": "TNPSC Code 434 (2025) Q91",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-92",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q92] AoP (J 60%, K 40%) has income Rs. 10L (PY 2023-24). Members' own incomes: J Rs. 1L, K Rs. 2.7L. Tax rate applicable to AoP?",
-    "a": "42.744% (MMR: since member K's income exceeds basic exemption limit of Rs. 2.5L, AoP is taxed at Maximum Marginal Rate).",
-    "src": "TNPSC Code 434 (2025) Q92",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-93",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q93] What conditions must be satisfied for presumptive taxation of mineral oil exploration u/s 44BB?",
-    "a": "Assessee is a Non-Resident, may be an Indian or foreign citizen, and is engaged in providing services/facilities for exploration of mineral oils.",
-    "src": "TNPSC Code 434 (2025) Q93",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-94",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q94] What penalty is levied on a charitable trust failing to file ITR within due date (Sec 272A(2)(e))?",
-    "a": "Rs. 100 per day during which such failure continues (as per TNPSC 2025 key).",
-    "src": "TNPSC Code 434 (2025) Q94",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-95",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q95] Mr. A gifts Rs. 1L to brother's wife Mrs. B; Mr. B gifts Rs. 1L to Mrs. A. Mrs. A earns Rs. 10,000 FD interest. In whose income is it clubbed?",
-    "a": "Mr. A (Cross-transfer clubbing under Sec 64(1)(iv)).",
-    "src": "TNPSC Code 434 (2025) Q95",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-96",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q96] Which condition is IRRELEVANT (false) for 'Deemed to be Resident' in India u/s 6(1A)?",
-    "a": "He is liable to tax in any other country by reason of domicile/residence (actual condition: he must NOT be liable to tax in any other country).",
-    "src": "TNPSC Code 434 (2025) Q96",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-97",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q97] Resident receives Rs. 4.10L on 31.03.24 for LIC policy taken on 31.03.2012 (Sum assured Rs. 3.70L, premium Rs. 30,100). Is Sec 194DA applicable?",
-    "a": "u/s 194DA not applicable (sum is exempt u/s 10(10D)).",
-    "src": "TNPSC Code 434 (2025) Q97",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-98",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q98] Section 192A provides for TDS at what rate on premature taxable withdrawal from EPF?",
-    "a": "10% (if PAN is furnished; MMR if PAN is not furnished).",
-    "src": "TNPSC Code 434 (2025) Q98",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-99",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q99] Under Sec 115BBJ (online games winnings): (1) Flat 30% + surcharge + 4% cess (2) No expenses allowed (3) No Ch VI-A deduction (4) Basic exemption adjustment allowed.",
-    "a": "(1), (2) and (3) are true; (4) is false (no unexhausted basic exemption adjustment is allowed).",
-    "src": "TNPSC Code 434 (2025) Q99",
-    "url": "https://tnpsc.gov.in"
-  },
-  {
-    "id": "p25-100",
-    "u": "U4",
-    "pyq": "2025",
-    "q": "[Q100] Penalty u/s 271B for failure to get accounts audited or furnish tax audit report?",
-    "a": "0.5% of total sales/turnover/gross receipts, subject to a maximum of Rs. 1.5 lakhs (note: TNPSC option B had a typo 'One and Half percent, Rs. 1.5 lakhs').",
-    "src": "TNPSC Code 434 (2025) Q100",
-    "url": "https://tnpsc.gov.in"
-  }
+{"id":"p25-1","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q1] Free cash flow is the difference between?","a":"NOPAT - Net Investment + Depreciation (as per TNPSC 2025 key; standard formula is NOPAT - Net Investment, or Operating Cash Flow - CapEx).","src":"TNPSC 2025 PDF — Q1","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-2","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q2] Risk-free return = 8%, Beta = 1.25, Market return = 12%. What is the cost of equity under CAPM?","a":"13% (Ke = Rf + Beta × (Rm - Rf) = 8% + 1.25 × (12% - 8%) = 8% + 5% = 13%).","src":"TNPSC 2025 PDF — Q2","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-3","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q3] To increase the given present value, how should the discount rate be adjusted?","a":"Downward (Present value and discount rate have an inverse relationship).","src":"TNPSC 2025 PDF — Q3","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-4","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q4] Which bond gives the bondholder the right to sell the instrument back to the issuer at a specified price on designated dates?","a":"Puttable bond.","src":"TNPSC 2025 PDF — Q4","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-5","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q5] Which method is considered appropriate while valuing intangible assets (Multiple / Relative / Consistent / Exclusive)?","a":"Relative (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q5","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-6","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q6] How is Goodwill calculated in an acquisition?","a":"Goodwill = Purchase consideration in an acquisition less fair value of net assets acquired.","src":"TNPSC 2025 PDF — Q6","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-7","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q7] Which models are generally used in valuation of Human Resources under the Income approach?","a":"Lev and Schwartz model, and Flamholtz's Stochastic Rewards valuation model.","src":"TNPSC 2025 PDF — Q7","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-8","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q8] Which approach stipulates that material should arrive at the factory only as and when needed?","a":"JIT (Just In Time).","src":"TNPSC 2025 PDF — Q8","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-9","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q9] What is the impact on net income when opening inventory is overstated (other things remaining constant)?","a":"Net income for the accounting period will be understated (overstated opening stock increases COGS, reducing profit).","src":"TNPSC 2025 PDF — Q9","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-10","cat":"p2_6_10","pyq":"PYQ 2025","q":"[Q10] In which situation would a company likely have the need for business valuation?","a":"When deciding the appropriate price to pay in a takeover.","src":"TNPSC 2025 PDF — Q10","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-11","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q11] What is E.R.P. covering functional areas like logistics, production, finance, and HR?","a":"Fully integrated business management system.","src":"TNPSC 2025 PDF — Q11","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-12","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q12] What does C.R.M. stand for in E.R.P.?","a":"Customer Relationship Management.","src":"TNPSC 2025 PDF — Q12","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-13","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q13] What does R.B.A.C. stand for in ERP?","a":"Role Based Access Control.","src":"TNPSC 2025 PDF — Q13","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-14","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q14] In ERP, issue of raw material from stores to production units is done by which module?","a":"Production Planning (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q14","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-15","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q15] In ERP, asset accounting activity is done by which module?","a":"FA (Financial Accounting).","src":"TNPSC 2025 PDF — Q15","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-16","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q16] Life Insurance policy of a sole proprietor matured for Rs. 1,00,000 and was retained in the business. How is it treated?","a":"Additional capital.","src":"TNPSC 2025 PDF — Q16","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-17","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q17] Which of the following is NOT referred to as a Non-Profit Organisation (Social Club / Private Medical Organisations / Trade Unions / Charitable Trusts)?","a":"Private Medical Organisations.","src":"TNPSC 2025 PDF — Q17","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-18","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q18] Surplus on publication of brochure is Rs. 45,000 (I&E a/c). Advt charges yet to be received = Rs. 5,500. What appears in Receipts & Payments a/c?","a":"Rs. 39,500 as receipts (45,000 - 5,500 accrued income not yet received in cash).","src":"TNPSC 2025 PDF — Q18","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-19","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q19] Which matches are correct? (1) Receipts & Payments a/c - Real a/c (2) Income & Expenditure a/c - Has opening balance (3) Branch adjustment a/c - Nominal a/c","a":"(1) and (3) are correct (I&E a/c is a nominal account and has no opening balance).","src":"TNPSC 2025 PDF — Q19","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-20","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q20] Opening capital Rs. 1,00,000. Closing stock Rs. 60,000, Closing cash Rs. 20,000. Drawings Rs. 5,000/month. Profit or loss?","a":"Rs. 40,000 profit (Closing Capital 80,000 + Drawings 60,000 - Opening Capital 1,00,000 = 40,000).","src":"TNPSC 2025 PDF — Q20","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-21","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q21] Goods returned by Madurai Branch on 28th March (Rs. 10,000) not yet received by HO on 31st March. Journal entry in HO books?","a":"Debit Goods in Transit a/c, Credit Madurai Branch a/c.","src":"TNPSC 2025 PDF — Q21","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-22","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q22] Under Stock and Debtors system, Branch Adjustment Account is prepared for finding ____ and it is a ____ account.","a":"Gross profit; Nominal account.","src":"TNPSC 2025 PDF — Q22","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-23","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q23] Under Debtors system, when goods supplied by HO are not received by branch at year-end, what is the entry?","a":"Debit Goods in Transit a/c, Credit Branch a/c.","src":"TNPSC 2025 PDF — Q23","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-24","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q24] HO invoices goods to branch at 20% less than list price, which is cost plus 100%. What is invoice price as % of cost?","a":"160% of cost price (List price = 200% of cost; less 20% of 200 = 40 -> 160%).","src":"TNPSC 2025 PDF — Q24","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-25","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q25] How is Computer Software classified under Schedule III of Companies Act 2013?","a":"Other Intangible assets.","src":"TNPSC 2025 PDF — Q25","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-26","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q26] On what basis are Advertising expenses apportioned between departments?","a":"Sales amount (Turnover ratio).","src":"TNPSC 2025 PDF — Q26","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-27","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q27] Which section of the Co-operative Societies Act, 1912 contains provisions for auditing and checking of accounts?","a":"Section 17.","src":"TNPSC 2025 PDF — Q27","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-28","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q28] Who appoints the auditor of a co-operative society?","a":"Registrar of Co-operative Societies.","src":"TNPSC 2025 PDF — Q28","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-29","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q29] As per RBI norms, on what basis must every bank recognise income on Non-Performing Assets (NPAs)?","a":"Cash basis (only on actual receipt).","src":"TNPSC 2025 PDF — Q29","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-30","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q30] Electricity companies appropriate 1/4% to 1/2% of original cost of fixed assets each year (up to 5%) to which reserve?","a":"Contingency Reserve.","src":"TNPSC 2025 PDF — Q30","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-31","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q31] Under which head is 'Calls in advance' classified in Schedule III Balance Sheet?","a":"Other current liability.","src":"TNPSC 2025 PDF — Q31","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-32","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q32] Under which head are 'Acceptances, endorsements and other obligations' shown in a Banking Company's Balance Sheet?","a":"Contingent Liabilities (Schedule 12).","src":"TNPSC 2025 PDF — Q32","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-33","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q33] How is 'Debenture Interest paid' by a Non-Investment Company classified in Cash Flow Statement?","a":"Cash outflow from financing activity.","src":"TNPSC 2025 PDF — Q33","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-34","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q34] Schedule III of Companies Act 2013 has three divisions. Division III is applicable only to?","a":"Non-Banking Financial Companies (NBFCs) whose financial statements are drawn up in compliance with Ind AS.","src":"TNPSC 2025 PDF — Q34","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-35","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q35] Under Schedule III Balance Sheet, 'Deferred Tax Liabilities' are shown under?","a":"Non-current liabilities.","src":"TNPSC 2025 PDF — Q35","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-36","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q36] As per Ind AS 2, where specific identification is not applicable, cost of inventories is valued by?","a":"First-in, First-out (FIFO) and Weighted Average Cost formula (LIFO is prohibited).","src":"TNPSC 2025 PDF — Q36","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-37","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q37] Voluntary Retirement Scheme (VRS) is a type of which employee benefit under Ind AS 19?","a":"Terminal (Termination) benefits.","src":"TNPSC 2025 PDF — Q37","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-38","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q38] Ind AS 16 (PPE) does NOT apply to which assets?","a":"Biological assets related to agricultural activity, Non-regenerative resources (mineral rights/reserves), and Non-current assets classified as held for sale.","src":"TNPSC 2025 PDF — Q38","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-39","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q39] Which of the following is NOT excluded from the cost of inventory (Selling cost / Admin cost / Abnormal loss / Carriage inward and freight)?","a":"Carriage inward and freight (included in cost of purchase under Ind AS 2).","src":"TNPSC 2025 PDF — Q39","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-40","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q40] Dealer bought 1,000 cars costing Rs. 2,80,000 each on deferred payment of Rs. 25,000/month × 12 months. Cost of 20 cars closing stock under Ind AS 2?","a":"Rs. 56,00,000 (20 × Rs. 2,80,000 cash price; the extra Rs. 20,000/car is financing/interest cost, not inventory cost).","src":"TNPSC 2025 PDF — Q40","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-41","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q41] College received Rs. 1 cr Govt project grant. Evaluate: (i) Study grant letter conditions (ii) Trace receipt in bank statement (iii) Check if fund account is shown as asset in BS.","a":"True, True, False (Project fund account is shown as a Liability, not an Asset).","src":"TNPSC 2025 PDF — Q41","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-42","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q42] Who appoints the statutory auditor for Regional Rural Banks (RRBs)?","a":"The Bank itself with the approval of the Central Government.","src":"TNPSC 2025 PDF — Q42","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-43","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q43] Match appointment of auditors: (a) Nationalised bank (b) Co-operative society (c) Trusts (d) Banking companies.","a":"Nationalised bank -> RBI (approval); Co-op society -> Registrar; Trusts -> Board of Trustees; Banking companies -> Shareholders.","src":"TNPSC 2025 PDF — Q43","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-44","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q44] Fees condonation reconciliation, deposit certificate interest verification, and grant papers checking are special steps in which audit?","a":"Audit of educational institutions.","src":"TNPSC 2025 PDF — Q44","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-45","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q45] Who appoints the first auditor of a Multi-State Co-operative Society?","a":"Board of the Society (within 1 month of registration).","src":"TNPSC 2025 PDF — Q45","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-46","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q46] Installed capacity under Cost Audit is determined based on which factors?","a":"Manufacturer's technical specifications and Number of shifts (normal time lost in batch changeover is excluded from installed capacity).","src":"TNPSC 2025 PDF — Q46","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-47","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q47] Which form is used for filing a Cost Audit Report with the Central Government?","a":"CRA-4 (within 30 days of receipt of CRA-3 by the company).","src":"TNPSC 2025 PDF — Q47","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-48","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q48] Which item appears ONLY in cost records (not in financial accounts)?","a":"Notional interest on capital.","src":"TNPSC 2025 PDF — Q48","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-49","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q49] Which of these are Non-Regulated sectors under Cost Audit: (1) Turbo jets (2) Fertilisers (3) Sugar & industrial alcohol (4) Arms & ammunitions (5) Iron & steel?","a":"(1) Turbo jets, (4) Arms & ammunitions, and (5) Iron & steel (Fertilisers and Sugar are Regulated sectors).","src":"TNPSC 2025 PDF — Q49","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-50","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q50] True/False: (1) Unqualified report has no qualification/reservation. (2) In qualified report, auditor forms an opinion that conflicts with FS view on a matter.","a":"Both (1) and (2) are True.","src":"TNPSC 2025 PDF — Q50","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-51","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q51] Identify Key Audit Matters: (1) Impairment assessment (2) Provisions for losses/contingencies (3) Valuation of financial instruments (4) Revenue recognition (5) Very small issues.","a":"(1), (2), (3) and (4) are Key Audit Matters.","src":"TNPSC 2025 PDF — Q51","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-52","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q52] To draw users' attention to a matter presented/disclosed in the financial statements, what paragraph does the auditor include?","a":"Emphasis of Matter paragraph (SA 706).","src":"TNPSC 2025 PDF — Q52","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-53","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q53] Which work of the internal audit function can be used by the external auditor (SA 610)?","a":"Substantive procedures involving limited judgment.","src":"TNPSC 2025 PDF — Q53","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-54","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q54] Who is responsible for maintaining effective Internal Financial Controls (IFC)?","a":"Management.","src":"TNPSC 2025 PDF — Q54","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-55","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q55] Arrange steps in a Risk-Based Internal Audit plan: (1) Derive residual risk rating (2) Derive frequency of audit (3) Assess control environment (4) Develop audit plan.","a":"(3) Assess control environment -> (1) Derive residual risk rating -> (2) Derive frequency of audit -> (4) Develop audit plan.","src":"TNPSC 2025 PDF — Q55","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-56","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q56] Employees answer a set of internal control questions followed by discussion with the audit team. What evaluation method is this?","a":"Internal Control Questionnaire (ICQ).","src":"TNPSC 2025 PDF — Q56","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-57","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q57] What are the objectives of audit of local bodies?","a":"All 5: fairness of FS presentation, strength/weakness of financial control, legal/administrative adherence, value for money spent, and detection/prevention of error, fraud & misuse.","src":"TNPSC 2025 PDF — Q57","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-58","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q58] What are the key elements of an Internal Audit Report?","a":"All 4: Objective/scope/approach overview, compliance with Standards on Internal Audit (SIA), executive summary of key observations, and summary of corrective actions.","src":"TNPSC 2025 PDF — Q58","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-59","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q59] What provides the most persuasive audit evidence of ownership of properties?","a":"Asking management for registration documents (title deeds) and inspecting/verifying them.","src":"TNPSC 2025 PDF — Q59","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-60","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q60] What methods are generally used for obtaining audit evidence?","a":"All 4: Inspection, Observation, Inquiry and confirmation, and Computation & analytical review.","src":"TNPSC 2025 PDF — Q60","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-61","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q61] External confirmation from a trade receivable proves existence, rights, and proper recording—what does it NOT prove?","a":"That the trade receivable is properly valued (e.g., collectibility / provision for doubtful debts).","src":"TNPSC 2025 PDF — Q61","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-62","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q62] Which are essential characteristics of a good audit report: (1) Brevity (2) Firmness (3) Partiality (4) Subjectivity?","a":"(1) Brevity and (2) Firmness only.","src":"TNPSC 2025 PDF — Q62","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-63","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q63] Under SA 701, which area should an auditor NOT take into account solely as reported to determine a Key Audit Matter?","a":"Areas of high risk as assessed and reported by management's expert (auditor considers areas of higher assessed risk of material misstatement per SA 315).","src":"TNPSC 2025 PDF — Q63","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-64","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q64] Which of the following is NOT an advantage of an audit?","a":"It enhances risk of management bias (actually audit reduces management bias).","src":"TNPSC 2025 PDF — Q64","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-65","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q65] What is the detailed set of instructions given to assistants in an engagement team called?","a":"Audit programme.","src":"TNPSC 2025 PDF — Q65","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-66","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q66] Which is the odd one out regarding documentation of risk of material misstatement?","a":"Precise calculation of risk of material misstatements has to be documented (audit risk is a matter of judgment, not precise mathematical calculation).","src":"TNPSC 2025 PDF — Q66","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-67","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q67] Number & location of branches, financial reporting framework, and expected time of completion are primarily relevant for?","a":"Establishing overall audit strategy (SA 300).","src":"TNPSC 2025 PDF — Q67","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-68","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q68] 'There is no requirement for Audit working papers while conducting an audit and they only result in loss of time.' This statement is?","a":"Incorrect (SA 230 mandates audit documentation).","src":"TNPSC 2025 PDF — Q68","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-69","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q69] Limited assurance engagement: (I) Obtains sufficient appropriate evidence for reasonable conclusions. (II) Review of interim financial info is an example.","a":"Statement I is incorrect, Statement II is correct (limited assurance gives moderate/lower assurance, not reasonable assurance).","src":"TNPSC 2025 PDF — Q69","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-70","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q70] Which are types of assurance engagements?","a":"All 4: Reasonable assurance, Limited assurance, Assurance on projections/assumptions, and Assurance on design & operation of controls.","src":"TNPSC 2025 PDF — Q70","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-71","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q71] Under GST Act 2017, a factor, broker, commission agent, or arhatia supplying/receiving goods or services on behalf of another is called?","a":"Agent (Sec 2(5) CGST Act).","src":"TNPSC 2025 PDF — Q71","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-72","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q72] Supply of goods/services including digital products over digital or electronic networks is termed as?","a":"Electronic commerce (Sec 2(44) CGST Act).","src":"TNPSC 2025 PDF — Q72","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-73","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q73] Which statements define Supply under GST? (1) Employee to employer services (2) Court/tribunal services (3) Supply of goods/services/both (4) For consideration in course/furtherance of business.","a":"(3) and (4) are correct ((1) and (2) are in Schedule III — neither goods nor services).","src":"TNPSC 2025 PDF — Q73","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-74","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q74] Supplier suppressed a sale and paid GST later against a fraud SCN u/s 74 CGST Act. Can the recipient distributor claim ITC?","a":"ITC Not allowed (blocked under Section 17(5)(i) of CGST Act).","src":"TNPSC 2025 PDF — Q74","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-75","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q75] A supply comprising two or more naturally bundled supplies, one of which is a principal supply, is treated as?","a":"Composite supply (taxed at the rate of the principal supply).","src":"TNPSC 2025 PDF — Q75","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-76","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q76] Chennai comedian hosts a birthday comedy show in Singapore for a recipient living in Mumbai. What is the Place of Supply?","a":"Mumbai (Sec 12(7) IGST: if an event is held outside India, PoS is the location of the recipient).","src":"TNPSC 2025 PDF — Q76","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-77","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q77] Which item is EXCLUDED from 'Aggregate Turnover' under GST?","a":"Inward supplies on which tax is payable under Reverse Charge Mechanism (RCM).","src":"TNPSC 2025 PDF — Q77","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-78","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q78] A gift pack comprising Chocolates, Candies, Sweets, and Balloons sold for a single price is what type of supply?","a":"Mixed supply (taxed at the highest applicable GST rate among the items).","src":"TNPSC 2025 PDF — Q78","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-79","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q79] What is the quantum of penalty for under-reported income under Section 270A(7) of the Income Tax Act?","a":"50% of the amount of tax payable on under-reported income (200% for misreporting).","src":"TNPSC 2025 PDF — Q79","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-80","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q80] Under the Customs Act, 1962, the rule-making power (Sec 156) is delegated to?","a":"Central Government (CBIC makes Regulations u/s 157).","src":"TNPSC 2025 PDF — Q80","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-81","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q81] Passenger buys lunch on a New Delhi–Kolkata flight; food was loaded onto the aircraft at New Delhi. Place of Supply?","a":"New Delhi (Sec 10(1)(e) IGST: location where goods are taken on board the conveyance).","src":"TNPSC 2025 PDF — Q81","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-82","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q82] A 3% Rs. 1,000 bond with 5 years left was purchased for Rs. 800 (prevailing rate 8% -> 9%). What was the TNPSC 2025 keyed yield answer?","a":"10.4% (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q82","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-83","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q83] Which statement is correct for destroyed goods under Sec 23 of Customs Act, 1962?","a":"The importer is not required to pay duty on such goods (remission of duty if lost/destroyed before clearance for home consumption).","src":"TNPSC 2025 PDF — Q83","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-84","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q84] E-Commerce Operator handles Rs. 1,50,000 intra-state taxable supplies in Oct 2023. What TDS/TCS applies?","a":"TCS: CGST Rs. 750 (0.5%) and SGST Rs. 750 (0.5%) (w.e.f. 10.07.2024 TCS rate was reduced to 0.25% CGST + 0.25% SGST).","src":"TNPSC 2025 PDF — Q84","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-85","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q85] Imported goods value = Rs. 10,00,000; BCD = 10%; SWS = 10% of BCD. Compute value for payment of IGST.","a":"Rs. 11,10,000 (10,00,000 + BCD 1,00,000 + SWS 10,000).","src":"TNPSC 2025 PDF — Q85","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-86","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q86] On which securities is TDS u/s 193 NOT applicable: (i) National Development Bonds (ii) 7-year NSC (iii) Listed debentures (iv) 8% Saving bonds > Rs. 10,000?","a":"(i) National Development Bonds and (ii) 7-year National Savings Certificates.","src":"TNPSC 2025 PDF — Q86","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-87","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q87] Under MSME 2020 definition (w.e.f. 1.7.2020), what are the investment and turnover limits for a Small enterprise?","a":"Investment up to Rs. 10 crore and Turnover up to Rs. 50 crore (Budget 2025 proposed raising Small limits to Rs. 25 cr / Rs. 100 cr).","src":"TNPSC 2025 PDF — Q87","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-88","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q88] Co-op society income: Processing w/ power 10k, Collective labour 15k, Interest from another co-op 30k, HP 80k, Other business 61k. Taxable income?","a":"Rs. 1,01,000 (Total 1,96,000 minus Sec 80P deductions: 15,000 labour + 30,000 co-op interest + 50,000 general business = 95,000).","src":"TNPSC 2025 PDF — Q88","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-89","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q89] Mr. X (resident) wins exactly Rs. 10,000 in a lottery. What TDS applies?","a":"No tax is deductible at source (Sec 194B applies only when winnings exceed Rs. 10,000).","src":"TNPSC 2025 PDF — Q89","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-90","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q90] What is the maximum exemption for Compensatory Field Area Allowance under the old tax regime?","a":"Rs. 2,600 per month.","src":"TNPSC 2025 PDF — Q90","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-91","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q91] Resident receives Rs. 4.10L on LIC policy taken on 31.03.2012 (Sum assured Rs. 3.70L, annual premium Rs. 30,100). TDS u/s 194DA?","a":"No tax is to be deducted u/s 194DA (Policy issued before 1.4.2012; premium Rs. 30,100 <= 20% of Rs. 3.70L, so exempt u/s 10(10D)).","src":"TNPSC 2025 PDF — Q91","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-92","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q92] AoP (J 60%, K 40%) has income Rs. 10L (PY 2023-24). Members' own incomes: J Rs. 1L, K Rs. 2.7L. Tax rate applicable to AoP?","a":"42.744% (MMR: since member K's income exceeds basic exemption limit of Rs. 2.5L, AoP is taxed at Maximum Marginal Rate).","src":"TNPSC 2025 PDF — Q92","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-93","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q93] What conditions must be satisfied for presumptive taxation of mineral oil exploration u/s 44BB?","a":"Assessee is a Non-Resident, may be an Indian or foreign citizen, and is engaged in providing services/facilities for exploration of mineral oils.","src":"TNPSC 2025 PDF — Q93","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-94","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q94] What penalty is levied on a charitable trust failing to file ITR within due date (Sec 272A(2)(e))?","a":"Rs. 100 per day during which such failure continues (as per TNPSC 2025 key).","src":"TNPSC 2025 PDF — Q94","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-95","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q95] Mr. A gifts Rs. 1L to brother's wife Mrs. B; Mr. B gifts Rs. 1L to Mrs. A. Mrs. A earns Rs. 10,000 FD interest. In whose income is it clubbed?","a":"Mr. A (Cross-transfer clubbing under Sec 64(1)(iv)).","src":"TNPSC 2025 PDF — Q95","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-96","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q96] Which condition is IRRELEVANT (false) for 'Deemed to be Resident' in India u/s 6(1A)?","a":"He is liable to tax in any other country by reason of domicile/residence (actual condition: he must NOT be liable to tax in any other country).","src":"TNPSC 2025 PDF — Q96","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-97","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q97] Resident receives Rs. 4.10L on 31.03.24 for LIC policy taken on 31.03.2012 (Sum assured Rs. 3.70L, premium Rs. 30,100). Is Sec 194DA applicable?","a":"u/s 194DA not applicable (sum is exempt u/s 10(10D)).","src":"TNPSC 2025 PDF — Q97","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-98","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q98] Section 192A provides for TDS at what rate on premature taxable withdrawal from EPF?","a":"10% (if PAN is furnished; MMR if PAN is not furnished).","src":"TNPSC 2025 PDF — Q98","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-99","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q99] Under Sec 115BBJ (online games winnings): (1) Flat 30% + surcharge + 4% cess (2) No expenses allowed (3) No Ch VI-A deduction (4) Basic exemption adjustment allowed.","a":"(1), (2) and (3) are true; (4) is false (no unexhausted basic exemption adjustment is allowed).","src":"TNPSC 2025 PDF — Q99","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"},
+{"id":"p25-100","cat":"p2_1_5","pyq":"PYQ 2025","q":"[Q100] Penalty u/s 271B for failure to get accounts audited or furnish tax audit report?","a":"0.5% of total sales/turnover/gross receipts, subject to a maximum of Rs. 1.5 lakhs (TNPSC option B had a typo 'One and Half percent, Rs. 1.5 lakhs').","src":"TNPSC 2025 PDF — Q100","url":"https://tnpsc.gov.in/tentative/document/434_09_2025_Financial_Cost_Accountancy_FINAL.pdf"}
 ]
